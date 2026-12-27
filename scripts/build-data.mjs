@@ -16,6 +16,7 @@ const CATEGORIES = [
   { slug: "download-manager", name: "下载工具", q: "download manager" },
   { slug: "pdf-tool", name: "PDF 工具", q: "pdf tool" },
   { slug: "note-taking", name: "笔记工具", q: "note taking" },
+  { slug: "open-models", name: "开源模型", q: "large language model" },
   { slug: "wallpaper", name: "壁纸", q: "wallpaper" },
 ];
 
