@@ -4,143 +4,270 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光屿开源下载 · GitHub 中文搜索与下载（非官方）</title>
-<meta name="description" content="中文搜索 GitHub 开源项目，一键找到最新版下载。下载走 GitHub 官方链接，本站只提供搜索与便利。">
+<meta name="description" content="用中文搜索 GitHub 开源项目，一键直达官方下载：自动标注 Windows/macOS/Linux/Android 版本与文件大小。非官方便利工具，文件来自 GitHub 官方。">
 <style>
-  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0d0d10;color:#f2ead8}
-  main{max-width:820px;margin:0 auto;padding:44px 20px}
-  h1{font-size:28px;margin:0 0 8px} .sub{color:#b8ad94;margin:0 0 24px;line-height:1.6}
-  .card{background:#17171c;border:1px solid #2c2a24;border-radius:14px;padding:18px;margin:14px 0}
-  input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3a372c;background:#0d0d10;color:#f2ead8;font-size:15px}
-  button{margin-top:12px;padding:11px 20px;border:0;border-radius:10px;background:#d4af37;color:#171307;font-weight:700;cursor:pointer}
-  button.ghost{background:transparent;color:#e8c766;border:1px solid #3a372c;margin-right:8px}
-  .chips button{margin:6px 6px 0 0;padding:7px 13px;font-size:13px}
-  a{color:#e8c766} .meta{color:#b8ad94;font-size:13px;line-height:1.7}
-  .repo b{font-size:17px} .assets{margin-top:10px;line-height:2;word-break:break-all}
-  .badge{border:1px solid #3a372c;border-radius:20px;padding:1px 9px;font-size:12px;color:#e8c766}
-  .tools{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:560px){.tools{grid-template-columns:1fr}}
-  .tool{display:block;text-decoration:none;color:inherit} .tool b{display:block;margin-bottom:6px}
-  .tool span{color:#b8ad94;font-size:14px;line-height:1.5}
-  .note{color:#8a8170;font-size:13px;line-height:1.7} #status{color:#b8ad94;margin:14px 0}
+:root{--bg:#0d1117;--header:#010409;--border:#30363d;--border2:#21262d;--text:#e6edf3;--muted:#8b949e;--link:#58a6ff;--btn:#21262d;--btn-hover:#30363d;--green:#238636;--green-hover:#2ea043;--accent-bg:rgba(56,139,253,.15);--topic-bg:rgba(56,139,253,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:var(--header);border-bottom:1px solid var(--border2);padding:12px 16px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;font-size:16px;white-space:nowrap}
+.logo:hover{text-decoration:none}
+.badge{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:0 7px;line-height:18px;font-weight:400}
+.hsearch{flex:1;max-width:420px;display:flex}
+.hsearch input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:5px 12px;font-size:14px;outline:none}
+.hsearch input:focus{border-color:#1f6feb;box-shadow:0 0 0 3px rgba(31,111,235,.3)}
+nav{display:flex;gap:16px;margin-left:auto;white-space:nowrap}
+nav a{color:var(--text);font-weight:600;font-size:14px}
+@media(max-width:760px){nav{display:none}.hsearch{max-width:none}}
+.hero{border-bottom:1px solid var(--border2);background:radial-gradient(900px 320px at 50% -80px,rgba(56,139,253,.16),transparent 65%)}
+.hero-in{max-width:1012px;margin:0 auto;padding:56px 16px 40px;text-align:center}
+.hero h1{font-size:40px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+.hero p{color:var(--muted);font-size:17px;margin:14px auto 26px;max-width:640px}
+.bigsearch{display:flex;gap:8px;max-width:680px;margin:0 auto}
+.bigsearch input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px 14px;font-size:16px;outline:none;min-width:0}
+.bigsearch input:focus{border-color:#1f6feb;box-shadow:0 0 0 3px rgba(31,111,235,.3)}
+.btn{background:var(--btn);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 16px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-block}
+.btn:hover{background:var(--btn-hover);text-decoration:none}
+.btn-green{background:var(--green);border-color:rgba(240,246,252,.1);color:#fff}
+.btn-green:hover{background:var(--green-hover)}
+.btn-lg{padding:10px 22px;font-size:16px}
+.hot{margin-top:16px;color:var(--muted);font-size:13px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--border);border-radius:999px;padding:2px 12px;color:var(--link);cursor:pointer;background:transparent;font-size:13px}
+.chip:hover{background:var(--accent-bg)}
+.wrap{max-width:1012px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:32px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border2);margin-bottom:4px;overflow-x:auto}
+.tab{padding:8px 14px;color:var(--text);cursor:pointer;border:0;background:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{border-bottom-color:var(--border)}
+.tab.on{font-weight:600;border-bottom-color:#f78166}
+.repo{padding:20px 0;border-bottom:1px solid var(--border2)}
+.repo-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.repo-head svg{color:var(--muted);flex:none}
+.repo-name{font-size:18px;font-weight:600}
+.repo-name .owner{font-weight:400}
+.public{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:0 7px;line-height:18px}
+.repo-desc{color:var(--muted);margin:6px 0 8px;max-width:640px}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.topic{background:var(--topic-bg);color:var(--link);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:500;cursor:pointer;border:0}
+.topic:hover{background:#1f6feb;color:#fff}
+.meta{display:flex;gap:16px;color:var(--muted);font-size:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dl{margin-top:14px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.dl-head{background:#161b22;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border2)}
+.osfilter{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.osf{font-size:12px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:1px 10px;cursor:pointer}
+.osf.on{color:var(--text);background:var(--accent-bg);border-color:#1f6feb}
+.asset{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border2)}
+.asset:last-child{border-bottom:0}
+.asset svg{color:var(--muted);flex:none}
+.asset .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asset .sz{color:var(--muted);font-size:12px;white-space:nowrap}
+.os-tag{font-size:11px;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:0 7px;white-space:nowrap}
+.side h3{font-size:14px;margin:4px 0 12px}
+.side .box{border:1px solid var(--border2);border-radius:6px;padding:16px;margin-bottom:20px}
+.side .box p{color:var(--muted);font-size:13px}
+.trend{list-style:none}
+.trend li{padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px}
+.trend li:last-child{border-bottom:0}
+.trend .stars{color:var(--muted);font-size:12px}
+.status{color:var(--muted);padding:28px 0;text-align:center}
+.linktool input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;font-size:14px;outline:none;margin-bottom:8px}
+.linktool input:focus{border-color:#1f6feb}
+.linkout{font-size:13px;word-break:break-all}
+.linkout div{padding:6px 0;border-bottom:1px solid var(--border2)}
+footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
+.foot-in{max-width:1012px;margin:0 auto;padding:28px 16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
-<main>
-  <h1>光屿开源下载</h1>
-  <p class="sub">中文搜 GitHub 开源项目，一键找到最新版下载。点下载走的是 GitHub 官方链接，本站不存文件、不限大小，只帮你省掉在英文页面里翻找的功夫。</p>
+<header>
+  <a class="logo" href="./">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e6edf3" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+    光屿开源下载 <span class="badge">非官方</span>
+  </a>
+  <div class="hsearch"><input id="hq" placeholder="搜索 GitHub 项目…" autocomplete="off"></div>
+  <nav>
+    <a href="#discover">发现</a>
+    <a href="#trending">榜单</a>
+    <a href="#linktool">链接工具</a>
+    <a href="https://guangyulumina.dpdns.org/?ref=ghsearch" target="_blank" rel="noopener">光屿壁纸</a>
+  </nav>
+</header>
 
-  <section class="card">
-    <input id="q" placeholder="搜软件名或用途，比如：壁纸、下载器、AI 绘画、yt-dlp">
-    <button id="go">搜索</button>
-    <div class="chips">
-      <button class="ghost" data-q="wallpaper">壁纸</button>
-      <button class="ghost" data-q="video downloader">视频下载</button>
-      <button class="ghost" data-q="ai image generator">AI 绘画</button>
-      <button class="ghost" data-q="screenshot tool">截图工具</button>
-      <button class="ghost" data-q="music player">音乐播放器</button>
+<section class="hero">
+  <div class="hero-in">
+    <h1>找开源软件，一键下载</h1>
+    <p>像用 GitHub 一样，但全中文、不用翻仓库找文件。搜到项目，点开就能下载官方最新版。</p>
+    <div class="bigsearch">
+      <input id="q" placeholder="试试：视频下载、截图工具、yt-dlp、壁纸…" autocomplete="off">
+      <button class="btn btn-green btn-lg" id="go">搜索</button>
     </div>
-    <div id="status"></div>
-    <div id="results"></div>
-  </section>
-
-  <section class="card">
-    <b>已有 GitHub 链接？生成加速链接</b>
-    <input id="src" placeholder="粘贴 GitHub 文件或 Release 链接" style="margin-top:12px">
-    <button id="gen">生成链接</button>
-    <div id="out" class="assets"></div>
-  </section>
-
-  <h2>光屿工具站</h2>
-  <div class="tools">
-    <a class="card tool" href="https://guangyulumina.dpdns.org/?ref=ghsearch">
-      <b>壁纸裁剪适配机型</b><span>选图、选机型尺寸、下载。浏览器本地处理，不上传你的图片。</span>
-    </a>
-    <a class="card tool" href="https://guangyulumina.dpdns.org/?ref=ghsearch">
-      <b>名字壁纸生成器</b><span>输入名字，配上光屿高清背景，生成只属于你的壁纸。</span>
-    </a>
+    <div class="hot">热门：
+      <button class="chip" data-q="video downloader">视频下载</button>
+      <button class="chip" data-q="wallpaper">壁纸</button>
+      <button class="chip" data-q="screenshot tool">截图工具</button>
+      <button class="chip" data-q="ai image generator">AI 绘画</button>
+      <button class="chip" data-q="music player">音乐播放器</button>
+    </div>
   </div>
+</section>
 
-  <p class="note">本站为第三方便利工具，与 GitHub 官方无关。项目版权归原作者，下载前请留意许可证；通过社区镜像节点下载时请校验文件哈希。</p>
-</main>
+<div class="wrap" id="discover">
+  <main>
+    <div class="tabs" id="tabs"></div>
+    <div id="results"><div class="status">加载榜单中…</div></div>
+  </main>
+  <aside class="side">
+    <div class="box" id="trending">
+      <h3>今日热门</h3>
+      <ul class="trend" id="trend"><li class="status">加载中…</li></ul>
+    </div>
+    <div class="box">
+      <h3>光屿壁纸</h3>
+      <p>6000+ 高清壁纸免费下载，动漫、风景、美图每日更新。</p>
+      <p style="margin-top:10px"><a class="btn" href="https://guangyulumina.dpdns.org/?ref=ghsearch" target="_blank" rel="noopener">去看看 →</a></p>
+    </div>
+    <div class="box linktool" id="linktool">
+      <h3>GitHub 链接工具</h3>
+      <p style="margin-bottom:10px">粘贴仓库内文件链接，生成 CDN 加速链接（20MB 内）。</p>
+      <input id="linkin" placeholder="https://github.com/用户/仓库/blob/main/文件">
+      <button class="btn" id="linkgo">生成链接</button>
+      <div class="linkout" id="linkout"></div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <span>© 光屿开源下载 · 第三方便利工具，与 GitHub 官方无关</span>
+    <span>本站不存储任何文件，下载均直达 GitHub 官方；项目版权归原作者。</span>
+    <a href="https://guangyulumina.dpdns.org/?ref=ghsearch" target="_blank" rel="noopener">光屿 LUMINA 壁纸站</a>
+  </div>
+</footer>
+
 <script>
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmtSize = n => n > 1048576 ? (n/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n/1024)) + ' KB';
-  const osOf = name => /win|\.exe$|\.msi$/i.test(name) ? 'Windows' : /mac|darwin|\.dmg$/i.test(name) ? 'macOS'
-    : /linux|\.deb$|\.rpm$|appimage/i.test(name) ? 'Linux' : /android|\.apk$/i.test(name) ? 'Android' : '';
-
-  async function search(q) {
-    const status = document.getElementById('status');
-    const box = document.getElementById('results');
-    status.textContent = '搜索中…'; box.innerHTML = '';
-    try {
-      const r = await fetch('https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&sort=stars&per_page=10');
-      if (r.status === 403) { status.textContent = '搜索太频繁，稍等一分钟再试。'; return; }
-      const data = await r.json();
-      status.textContent = '找到 ' + data.total_count.toLocaleString() + ' 个项目，按星数排序：';
-      box.innerHTML = data.items.map(repo => `
-        <div class="card repo">
-          <b>${esc(repo.full_name)}</b> <span class="badge">★ ${repo.stargazers_count.toLocaleString()}</span>
-          ${repo.language ? '<span class="badge">' + esc(repo.language) + '</span>' : ''}
-          <div class="meta">${esc(repo.description || '（作者未填写简介）')}<br>最近更新：${esc(repo.updated_at.slice(0,10))}</div>
-          <button onclick="showDownloads('${esc(repo.full_name)}', this)">查看下载</button>
-          <button class="ghost" onclick="navigator.clipboard.writeText('git clone ${esc(repo.clone_url)}');this.textContent='已复制 clone 命令'">复制 clone 命令</button>
-          <a href="${esc(repo.html_url)}" target="_blank" rel="noopener">GitHub 原页</a>
-          <div class="assets"></div>
-        </div>`).join('');
-    } catch { status.textContent = '网络不通，稍后再试。'; }
-  }
-
-  async function showDownloads(fullName, btn) {
-    const box = btn.parentElement.querySelector('.assets');
-    box.textContent = '查询最新版…';
-    try {
-      const r = await fetch('https://api.github.com/repos/' + fullName + '/releases/latest');
-      if (!r.ok) { box.innerHTML = '该项目没有发布安装包，可用 clone 命令获取源码，或去 GitHub 原页查看。'; return; }
-      const rel = await r.json();
-      if (!rel.assets.length) { box.textContent = '最新版没有附件，可下载源码包：'; }
-      box.innerHTML = '<b>最新版 ' + esc(rel.tag_name) + '</b>（' + esc((rel.published_at||'').slice(0,10)) + '）<br>' +
-        rel.assets.map(a => {
-          const os = osOf(a.name);
-          return (os ? '<span class="badge">' + os + '</span> ' : '') +
-            '<a href="' + esc(a.browser_download_url) + '">' + esc(a.name) + '</a> · ' + fmtSize(a.size);
-        }).join('<br>') +
-        '<br><a href="' + esc(rel.zipball_url) + '">源码包 zip</a> · <a href="' + esc(rel.html_url) + '" target="_blank" rel="noopener">版本说明</a>';
-    } catch { box.textContent = '查询失败，稍后再试。'; }
-  }
-
-  document.getElementById('go').onclick = () => {
-    const q = document.getElementById('q').value.trim();
-    if (q) search(q);
-  };
-  document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
-  document.querySelectorAll('.chips button').forEach(b => b.onclick = () => {
-    document.getElementById('q').value = b.dataset.q; search(b.dataset.q);
+const $=s=>document.querySelector(s);
+const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANG={'Python':'#3572A5','JavaScript':'#f1e05a','TypeScript':'#3178c6','Go':'#00ADD8','Rust':'#dea584','C++':'#f34b7d','C':'#555','C#':'#178600','Java':'#b07219','Kotlin':'#A97BFF','Swift':'#F05138','Shell':'#89e051','HTML':'#e34c26','CSS':'#663399','Vue':'#41b883','Dart':'#00B4AB','Ruby':'#701516','PHP':'#4F5D95'};
+const CATS=[['全部榜单',null],['壁纸','wallpaper'],['视频下载','video downloader'],['AI 绘画','ai image generator'],['截图工具','screenshot tool'],['音乐播放器','music player']];
+const starSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>';
+const repoSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>';
+const fileSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0113.25 16h-9.5A1.75 1.75 0 012 14.25V1.75zm1.75-.25a.25.25 0 00-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 00.25-.25V6h-2.75A1.75 1.75 0 019 4.25V1.5H3.75zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011z"/></svg>';
+const fmtStars=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':n;
+const fmtSize=b=>b>1e9?(b/1e9).toFixed(2)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const fmtDate=s=>{const d=new Date(s);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function osOf(name){const n=name.toLowerCase();
+  if(/\.(exe|msi)$|windows|win64|win32/.test(n))return'Windows';
+  if(/\.(dmg|pkg)$|macos|darwin|osx/.test(n))return'macOS';
+  if(/\.apk$|android/.test(n))return'Android';
+  if(/\.(deb|rpm|appimage)$|linux/.test(n))return'Linux';
+  return'其他';}
+function repoCard(r){
+  const parts=r.full_name.split('/');const owner=parts[0],name=parts.slice(1).join('/');
+  const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(t)+'</button>').join('');
+  return '<article class="repo" data-full="'+esc(r.full_name)+'">'
+   +'<div class="repo-head">'+repoSvg+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
+   +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
+   +(topics?'<div class="topics">'+topics+'</div>':'')
+   +'<div class="meta">'
+   +(r.language?'<span><i class="dot" style="background:'+(LANG[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'')
+   +'<span>'+starSvg+fmtStars(r.stargazers_count)+'</span>'
+   +'<span>更新于 '+fmtDate(r.updated_at||r.pushed_at)+'</span></div>'
+   +'<div class="actions"><button class="btn btn-green act-dl">⬇ 查看下载</button>'
+   +'<button class="btn act-clone">复制 clone 命令</button>'
+   +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
+   +'<div class="dl-slot"></div></article>';
+}
+function bindCards(scope){
+  scope.querySelectorAll('.topic').forEach(b=>b.onclick=()=>search(b.dataset.q));
+  scope.querySelectorAll('.repo').forEach(card=>{
+    const full=card.dataset.full;
+    card.querySelector('.act-clone').onclick=e=>{
+      navigator.clipboard.writeText('git clone https://github.com/'+full+'.git');
+      e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='复制 clone 命令',1500);};
+    card.querySelector('.act-dl').onclick=async()=>{
+      const slot=card.querySelector('.dl-slot');
+      if(slot.innerHTML){slot.innerHTML='';return}
+      slot.innerHTML='<div class="status">获取最新版中…</div>';
+      try{
+        const res=await fetch('https://api.github.com/repos/'+full+'/releases/latest');
+        if(!res.ok)throw new Error(res.status);
+        const rel=await res.json();
+        const assets=rel.assets||[];
+        if(!assets.length){slot.innerHTML='<div class="dl"><div class="dl-head"><b>'+esc(rel.tag_name)+'</b><span style="color:var(--muted)">该版本没有附件，可下载源码：</span><a href="'+esc(rel.zipball_url)+'">Source code (zip)</a></div></div>';return}
+        const osList=['全部',...new Set(assets.map(a=>osOf(a.name)))];
+        slot.innerHTML='<div class="dl"><div class="dl-head"><b>最新版 '+esc(rel.tag_name)+'</b><span style="color:var(--muted);font-size:12px">'+fmtDate(rel.published_at)+' 发布 · GitHub 官方直链</span>'
+          +'<div class="osfilter">'+osList.map((o,i)=>'<button class="osf'+(i?'':' on')+'" data-os="'+o+'">'+o+'</button>').join('')+'</div></div>'
+          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'">'+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">下载</a></div>').join('')
+          +'<div class="asset">'+fileSvg+'<a class="fn" href="'+esc(rel.zipball_url)+'">Source code (zip)</a><span class="sz">源码</span></div></div>';
+        slot.querySelectorAll('.osf').forEach(b=>b.onclick=()=>{
+          slot.querySelectorAll('.osf').forEach(x=>x.classList.toggle('on',x===b));
+          slot.querySelectorAll('.asset[data-os]').forEach(row=>row.style.display=(b.dataset.os==='全部'||row.dataset.os===b.dataset.os)?'':'none');});
+      }catch(err){
+        slot.innerHTML='<div class="status">'+(err.message==='404'?'该项目没有发布 Release，可复制 clone 命令获取源码。':'获取失败（可能是 GitHub 限流），稍后再试，或去 <a href="https://github.com/'+full+'/releases" target="_blank" rel="noopener">GitHub 原页</a>。')+'</div>';
+      }};
   });
-
-  // 链接生成器：仓库文件走正规 CDN，Release 聚合社区节点（清单部署时由健康检测填充）
-  const MIRRORS = [];
-  document.getElementById('gen').onclick = () => {
-    const v = document.getElementById('src').value.trim();
-    const out = document.getElementById('out');
-    let u; try { u = new URL(v); } catch { out.textContent = '链接格式不对，检查一下。'; return; }
-    const parts = u.pathname.split('/').filter(Boolean);
-    const links = [];
-    if (u.hostname === 'raw.githubusercontent.com' && parts.length >= 4) {
-      const [user, repo, ref, ...file] = parts;
-      links.push(['jsDelivr CDN（≤20MB）', `https://cdn.jsdelivr.net/gh/${user}/${repo}@${ref}/${file.join('/')}`]);
-      links.push(['Statically CDN（≤25MB）', `https://cdn.statically.io/gh/${user}/${repo}@${ref}/${file.join('/')}`]);
-    } else if (u.hostname === 'github.com' && parts[2] === 'blob' && parts.length >= 5) {
-      const [user, repo, , ref, ...file] = parts;
-      links.push(['jsDelivr CDN（≤20MB）', `https://cdn.jsdelivr.net/gh/${user}/${repo}@${ref}/${file.join('/')}`]);
-      links.push(['Statically CDN（≤25MB）', `https://cdn.statically.io/gh/${user}/${repo}@${ref}/${file.join('/')}`]);
-    }
-    if (u.hostname === 'github.com') {
-      for (const m of MIRRORS) links.push([m.name + '（社区节点，请校验哈希）', m.prefix + v]);
-      if (!MIRRORS.length) links.push(['官方直达', v]);
-    }
-    out.innerHTML = links.length
-      ? links.map(([n, url]) => esc(n) + '：<a href="' + esc(url) + '">' + esc(url) + '</a>').join('<br>')
-      : '暂不支持这种链接。';
-  };
+}
+let boardData=null;
+async function loadBoard(){
+  try{const r=await fetch('data/repos.json');if(r.ok)boardData=await r.json()}catch(e){}
+  renderTabs(0);renderBoard();renderTrend();
+}
+function renderTabs(on){
+  $('#tabs').innerHTML=CATS.map((c,i)=>'<button class="tab'+(i===on?' on':'')+'" data-i="'+i+'">'+c[0]+'</button>').join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+    const c=CATS[+b.dataset.i];renderTabs(+b.dataset.i);
+    if(c[1]===null)renderBoard();else search(c[1],true);});
+}
+function allRepos(){
+  if(!boardData)return[];
+  let items=[];boardData.categories.forEach(c=>items.push(...c.repos));
+  const seen=new Set();items=items.filter(r=>!seen.has(r.full_name)&&seen.add(r.full_name));
+  return items.sort((a,b)=>b.stargazers_count-a.stargazers_count);
+}
+function renderBoard(){
+  const items=allRepos();
+  $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">榜单数据暂未生成，直接搜索试试。</div>';
+  bindCards($('#results'));
+}
+function renderTrend(){
+  const items=allRepos().slice(0,8);
+  if(items.length)$('#trend').innerHTML=items.map(r=>'<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a><br><span class="stars">★ '+fmtStars(r.stargazers_count)+(r.language?' · '+esc(r.language):'')+'</span></li>').join('');
+}
+async function search(q,fromTab){
+  q=(q||'').trim();if(!q)return;
+  $('#q').value=q;$('#hq').value=q;
+  if(!fromTab)renderTabs(-1);
+  $('#results').innerHTML='<div class="status">搜索中…</div>';
+  try{
+    const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort=stars&order=desc&per_page=20');
+    if(res.status===403)throw new Error('rate');
+    const data=await res.json();
+    const items=data.items||[];
+    $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">没搜到，换个关键词试试。</div>';
+    bindCards($('#results'));
+    document.getElementById('discover').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    $('#results').innerHTML='<div class="status">'+(e.message==='rate'?'搜索太频繁被 GitHub 限流了，等一分钟再试。':'搜索失败，检查网络后重试。')+'</div>';
+  }
+}
+$('#go').onclick=()=>search($('#q').value);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+$('#linkgo').onclick=()=>{
+  const v=$('#linkin').value.trim();
+  const m=v.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/);
+  if(!m){$('#linkout').innerHTML='<div>请粘贴仓库内文件链接，形如 github.com/用户/仓库/blob/分支/文件路径</div>';return}
+  const js='https://cdn.jsdelivr.net/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4];
+  const st='https://cdn.statically.io/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4];
+  $('#linkout').innerHTML='<div>jsDelivr：<a href="'+js+'" target="_blank" rel="noopener">'+js+'</a></div><div>Statically：<a href="'+st+'" target="_blank" rel="noopener">'+st+'</a></div>';
+};
+loadBoard();
 </script>
 </body>
 </html>
