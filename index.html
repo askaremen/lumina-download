@@ -653,12 +653,21 @@ document.querySelectorAll('.buyBtn').forEach(b=>b.onclick=()=>{
   document.getElementById('payPanel').style.display='';
   document.getElementById('payPanel').scrollIntoView({behavior:'smooth'});
 });
-document.getElementById('paidBtn').onclick=()=>{
-  const email=(ME&&ME.user&&ME.user.email)||'';
-  const title=encodeURIComponent('会员开通申请：'+BUY_PLAN+' '+email);
-  const body=encodeURIComponent('我已支付宝付款开通'+BUY_PLAN+'，注册邮箱：'+email+'，请站长确认开通。');
-  window.open('https://github.com/askaremen/lumina-download/issues/new?title='+title+'&body='+body,'_blank');
-  document.getElementById('payHint').textContent='已打开通知页面，提交后站长确认收款即开通。';
+document.getElementById('paidBtn').onclick=async()=>{
+  const btn=document.getElementById('paidBtn');
+  btn.disabled=true;btn.textContent='通知中…';
+  try{
+    const r=await fetchT(API_BASE+'/api/member/claim',{method:'POST',credentials:'include',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({plan:BUY_PLAN.includes('年')?'yearly':'monthly'})},15000);
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||'提交失败');
+    document.getElementById('payHint').textContent='✅ 已通知站长（QQ邮箱提醒），确认收款后为你开通，一般当天完成。';
+    btn.textContent='已通知站长 ✓';
+  }catch(e){
+    document.getElementById('payHint').textContent=e.message+'，请稍后再试。';
+    btn.disabled=false;btn.textContent='我已付款，通知站长开通';
+  }
 };
 document.getElementById('memberClose').onclick=()=>document.getElementById('memberModal').style.display='none';
 document.getElementById('memberModal').addEventListener('click',e=>{if(e.target.id==='memberModal')e.target.style.display='none'});
