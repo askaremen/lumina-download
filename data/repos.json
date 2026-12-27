@@ -1,0 +1,255 @@
+{
+  "updated": "2026-12-27T10:21:07.676Z",
+  "items": [
+    {
+      "category": "wallpaper",
+      "full_name": "lively-community/lively",
+      "stars": 20616
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "eythaann/Seelen-UI",
+      "stars": 19232
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "elysia395/dsh-wallpaper-engine",
+      "stars": 11011
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "dharmx/walls",
+      "stars": 9803
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "mjswensen/themer",
+      "stars": 5872
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "t1m0thyj/WinDynamicDesktop",
+      "stars": 5093
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "muzei/muzei",
+      "stars": 4987
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "Almamu/linux-wallpaperengine",
+      "stars": 4815
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "yousifamanuel/terraink",
+      "stars": 4368
+    },
+    {
+      "category": "wallpaper",
+      "full_name": "tanujnotes/Olauncher",
+      "stars": 4099
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "yt-dlp/yt-dlp",
+      "stars": 218721
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "imputnet/cobalt",
+      "stars": 48339
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "JunkFood02/Seal",
+      "stars": 32053
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "iawia002/lux",
+      "stars": 31923
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "Evil0ctal/Douyin_TikTok_Download_API",
+      "stars": 22191
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "Tyrrrz/YoutubeDownloader",
+      "stars": 16982
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "alexta69/metube",
+      "stars": 15548
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "krillinai/OpenCreator",
+      "stars": 15196
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "instaloader/instaloader",
+      "stars": 14222
+    },
+    {
+      "category": "video-downloader",
+      "full_name": "deniscerri/ytdlnis",
+      "stars": 11877
+    },
+    {
+      "category": "ai-image",
+      "full_name": "Anil-matcha/Open-Generative-AI",
+      "stars": 40366
+    },
+    {
+      "category": "ai-image",
+      "full_name": "Anionex/banana-slides",
+      "stars": 16280
+    },
+    {
+      "category": "ai-image",
+      "full_name": "HisMax/RedInk",
+      "stars": 5841
+    },
+    {
+      "category": "ai-image",
+      "full_name": "koishijs/novelai-bot",
+      "stars": 2548
+    },
+    {
+      "category": "ai-image",
+      "full_name": "arezoumarita2-spec/ai-image-video-generators-no-filter",
+      "stars": 2481
+    },
+    {
+      "category": "ai-image",
+      "full_name": "kesnsandi/Uncensored-AI-Image-Video-Generator",
+      "stars": 2380
+    },
+    {
+      "category": "ai-image",
+      "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
+      "stars": 1975
+    },
+    {
+      "category": "ai-image",
+      "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
+      "stars": 1933
+    },
+    {
+      "category": "ai-image",
+      "full_name": "lcy362/agnes-video-generator",
+      "stars": 1443
+    },
+    {
+      "category": "ai-image",
+      "full_name": "Nutlope/blinkshot",
+      "stars": 1057
+    },
+    {
+      "category": "screenshot",
+      "full_name": "dylanaraps/neofetch",
+      "stars": 23590
+    },
+    {
+      "category": "screenshot",
+      "full_name": "mg-chao/snow-shot",
+      "stars": 9385
+    },
+    {
+      "category": "screenshot",
+      "full_name": "bbc/wraith",
+      "stars": 4816
+    },
+    {
+      "category": "screenshot",
+      "full_name": "sw33tLie/macshot",
+      "stars": 4667
+    },
+    {
+      "category": "screenshot",
+      "full_name": "ksnip/ksnip",
+      "stars": 3421
+    },
+    {
+      "category": "screenshot",
+      "full_name": "AnyListen/tools-ocr",
+      "stars": 3055
+    },
+    {
+      "category": "screenshot",
+      "full_name": "dynobo/normcap",
+      "stars": 2811
+    },
+    {
+      "category": "screenshot",
+      "full_name": "yuan278501381/Tools3000",
+      "stars": 2488
+    },
+    {
+      "category": "screenshot",
+      "full_name": "wabarc/wayback",
+      "stars": 2267
+    },
+    {
+      "category": "screenshot",
+      "full_name": "riccardoperra/codeimage",
+      "stars": 2094
+    },
+    {
+      "category": "music-player",
+      "full_name": "pear-devs/pear-desktop",
+      "stars": 34307
+    },
+    {
+      "category": "music-player",
+      "full_name": "qier222/YesPlayMusic",
+      "stars": 34228
+    },
+    {
+      "category": "music-player",
+      "full_name": "nukeop/nuclear",
+      "stars": 19226
+    },
+    {
+      "category": "music-player",
+      "full_name": "algerkong/AlgerMusicPlayer",
+      "stars": 18541
+    },
+    {
+      "category": "music-player",
+      "full_name": "chthollyphile/folia-major",
+      "stars": 15007
+    },
+    {
+      "category": "music-player",
+      "full_name": "realidkroo/Mochy-Music",
+      "stars": 11369
+    },
+    {
+      "category": "music-player",
+      "full_name": "jeffvli/feishin",
+      "stars": 10741
+    },
+    {
+      "category": "music-player",
+      "full_name": "katspaugh/wavesurfer.js",
+      "stars": 10522
+    },
+    {
+      "category": "music-player",
+      "full_name": "rukamori/ArchiveTune",
+      "stars": 9746
+    },
+    {
+      "category": "music-player",
+      "full_name": "trazyn/ieaseMusic",
+      "stars": 8721
+    }
+  ]
+}

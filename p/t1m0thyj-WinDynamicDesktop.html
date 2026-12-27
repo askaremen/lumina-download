@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinDynamicDesktop 下载 - 壁纸开源项目 | 光屿开源下载</title>
+<meta name="description" content="Port of macOS Mojave Dynamic Desktop feature to Windows。在光屿开源下载查看 WinDynamicDesktop 最新版并通过 GitHub 官方链接下载。">
+<link rel="canonical" href="https://askaremen.github.io/lumina-download/p/t1m0thyj-WinDynamicDesktop.html">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0d0d10;color:#f2ead8}main{max-width:760px;margin:0 auto;padding:44px 20px}a{color:#e8c766}.meta{color:#b8ad94;line-height:1.8}button{padding:11px 20px;border:0;border-radius:10px;background:#d4af37;color:#171307;font-weight:700;cursor:pointer}.assets{line-height:2;word-break:break-all;margin-top:14px}</style>
+</head><body><main>
+<p><a href="../index.html">← 光屿开源下载</a> · 壁纸</p>
+<h1>t1m0thyj/WinDynamicDesktop</h1>
+<p class="meta">Port of macOS Mojave Dynamic Desktop feature to Windows</p>
+<p class="meta">★ 5,093 · C# · 最近更新 2026-12-27 · 许可证 MPL-2.0</p>
+<button onclick="loadDownloads()">查看最新版下载</button>
+<a href="https://github.com/t1m0thyj/WinDynamicDesktop" target="_blank" rel="noopener">GitHub 原页</a>
+<div class="assets" id="assets"></div>
+<p class="meta">下载走 GitHub 官方链接，本站不存文件。项目版权归原作者。</p>
+<script>
+async function loadDownloads(){
+  const box=document.getElementById('assets');box.textContent='查询最新版…';
+  const r=await fetch('https://api.github.com/repos/t1m0thyj/WinDynamicDesktop/releases/latest');
+  if(!r.ok){box.textContent='该项目没有发布安装包，可去 GitHub 原页获取源码。';return;}
+  const rel=await r.json();
+  box.innerHTML='<b>最新版 '+rel.tag_name+'</b><br>'+rel.assets.map(a=>
+    '<a href="'+a.browser_download_url+'">'+a.name+'</a> · '+(a.size/1048576).toFixed(1)+' MB').join('<br>');
+}
+</script></main></body></html>

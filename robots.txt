@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://askaremen.github.io/lumina-download/sitemap.xml
