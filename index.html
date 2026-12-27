@@ -230,7 +230,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
    +'<div class="repo-head">'+repoSvg+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
-   +'<p style="margin:8px 0"><span class="public" style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
+   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
    +'<div class="meta">'
    +(r.language?'<span><i class="dot" style="background:'+(LANG[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'')
@@ -246,7 +246,20 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
 }
 function favs(){try{return JSON.parse(localStorage.getItem('lumina-favs')||'[]')}catch(e){return[]}}
 function isFav(f){return favs().some(r=>r.full_name===f)}
+async function translateNotes(scope){
+  const els=[...scope.querySelectorAll('.note-zh[data-desc]')].filter(e=>e.dataset.desc&&!/[一-鿿]/.test(e.dataset.desc));
+  if(!els.length||!API_BASE)return;
+  const texts=els.map(e=>e.dataset.desc);
+  els.forEach(e=>e.removeAttribute('data-desc'));
+  try{
+    const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
+      headers:{'content-type':'application/json'},body:JSON.stringify({texts})},25000);
+    const d=await r.json();
+    (d.texts||[]).forEach((zh,i)=>{if(zh&&zh!==texts[i])els[i].textContent='📌 '+zh});
+  }catch(e){}
+}
 function bindCards(scope){
+  translateNotes(scope);
   scope.querySelectorAll('.topic').forEach(b=>b.onclick=()=>search(b.dataset.q));
   scope.querySelectorAll('.repo').forEach(card=>{
     const full=card.dataset.full;
@@ -264,7 +277,7 @@ function bindCards(scope){
       slot.dataset.mode='readme';
       slot.innerHTML='<div class="status">加载项目介绍中…</div>';
       try{
-        const res=await fetchT('https://api.github.com/repos/'+full+'/readme',
+        const res=await fetchT(API_BASE?API_BASE+'/api/readme?repo='+encodeURIComponent(full):'https://api.github.com/repos/'+full+'/readme',
           {headers:{accept:'application/vnd.github.html+json'}});
         if(!res.ok)throw new Error(res.status);
         let html=await res.text();
