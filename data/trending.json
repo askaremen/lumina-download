@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:53:00.208Z",
+  "updated_at": "2026-12-27T12:08:26.472Z",
   "since": "2026-12-20",
   "repos": [
     {
@@ -8,8 +8,8 @@
       "html_url": "https://github.com/fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stargazers_count": 7390,
-      "updated_at": "2026-12-27T11:51:58Z",
+      "stargazers_count": 7429,
+      "updated_at": "2026-12-27T12:08:24Z",
       "pushed_at": "2026-12-26T19:38:29Z",
       "topics": [],
       "license": "GPL-3.0"
@@ -20,9 +20,9 @@
       "html_url": "https://github.com/yetone/alma",
       "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "language": "Go",
-      "stargazers_count": 6477,
-      "updated_at": "2026-12-27T11:52:37Z",
-      "pushed_at": "2026-12-27T11:47:42Z",
+      "stargazers_count": 6486,
+      "updated_at": "2026-12-27T12:07:10Z",
+      "pushed_at": "2026-12-27T11:54:43Z",
       "topics": [],
       "license": "MIT"
     },
@@ -32,8 +32,8 @@
       "html_url": "https://github.com/21ar/open-ui",
       "description": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
       "language": "Python",
-      "stargazers_count": 5168,
-      "updated_at": "2026-12-27T11:46:55Z",
+      "stargazers_count": 5171,
+      "updated_at": "2026-12-27T12:03:07Z",
       "pushed_at": "2026-12-24T03:59:24Z",
       "topics": [],
       "license": null
@@ -44,9 +44,9 @@
       "html_url": "https://github.com/anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stargazers_count": 3672,
-      "updated_at": "2026-12-27T11:51:18Z",
-      "pushed_at": "2026-12-27T11:46:22Z",
+      "stargazers_count": 3697,
+      "updated_at": "2026-12-27T12:08:08Z",
+      "pushed_at": "2026-12-27T11:53:09Z",
       "topics": [],
       "license": "MIT"
     },
@@ -56,8 +56,8 @@
       "html_url": "https://github.com/context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "language": "JavaScript",
-      "stargazers_count": 2674,
-      "updated_at": "2026-12-27T11:52:50Z",
+      "stargazers_count": 2683,
+      "updated_at": "2026-12-27T12:04:10Z",
       "pushed_at": "2026-12-27T10:06:56Z",
       "topics": [
         "automation",
@@ -79,8 +79,8 @@
       "html_url": "https://github.com/jualatikah/rob",
       "description": null,
       "language": "CSS",
-      "stargazers_count": 1803,
-      "updated_at": "2026-12-27T11:52:49Z",
+      "stargazers_count": 1840,
+      "updated_at": "2026-12-27T12:07:20Z",
       "pushed_at": "2026-12-23T14:11:49Z",
       "topics": [
         "rob-run-cheat-overlay"
@@ -93,8 +93,8 @@
       "html_url": "https://github.com/ThornMinister31/Lossless-Scaling-Desktop",
       "description": "Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms",
       "language": "HTML",
-      "stargazers_count": 1630,
-      "updated_at": "2026-12-27T11:49:32Z",
+      "stargazers_count": 1631,
+      "updated_at": "2026-12-27T11:59:05Z",
       "pushed_at": "2026-12-26T08:40:36Z",
       "topics": [
         "lossless-scal-download",
@@ -132,8 +132,8 @@
       "html_url": "https://github.com/pingdotgg/t3os",
       "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
       "language": "Python",
-      "stargazers_count": 1507,
-      "updated_at": "2026-12-27T11:49:25Z",
+      "stargazers_count": 1508,
+      "updated_at": "2026-12-27T11:59:44Z",
       "pushed_at": "2026-12-27T01:21:27Z",
       "topics": [
         "ai-agents",
@@ -155,8 +155,8 @@
       "html_url": "https://github.com/rysana-os/ftlc",
       "description": "FTLC is a C and C++ compiler",
       "language": "C++",
-      "stargazers_count": 1297,
-      "updated_at": "2026-12-27T11:51:58Z",
+      "stargazers_count": 1307,
+      "updated_at": "2026-12-27T12:07:02Z",
       "pushed_at": "2026-12-27T09:07:03Z",
       "topics": [],
       "license": "NOASSERTION"
@@ -220,8 +220,8 @@
       "html_url": "https://github.com/cihataykas/talktofit-3d-exercises",
       "description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
       "language": "Python",
-      "stargazers_count": 1085,
-      "updated_at": "2026-12-27T11:50:39Z",
+      "stargazers_count": 1096,
+      "updated_at": "2026-12-27T12:07:10Z",
       "pushed_at": "2026-12-27T10:49:34Z",
       "topics": [],
       "license": "MIT"
@@ -244,8 +244,8 @@
       "html_url": "https://github.com/brocketdesign/cat-cursor",
       "description": "Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
       "language": "Swift",
-      "stargazers_count": 990,
-      "updated_at": "2026-12-27T11:49:45Z",
+      "stargazers_count": 993,
+      "updated_at": "2026-12-27T12:07:06Z",
       "pushed_at": "2026-12-26T07:49:31Z",
       "topics": [
         "cat",
@@ -278,9 +278,9 @@
       "html_url": "https://github.com/everettjf/PocketNT",
       "description": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
       "language": "C++",
-      "stargazers_count": 944,
-      "updated_at": "2026-12-27T11:52:46Z",
-      "pushed_at": "2026-12-27T11:26:19Z",
+      "stargazers_count": 957,
+      "updated_at": "2026-12-27T12:08:16Z",
+      "pushed_at": "2026-12-27T11:56:08Z",
       "topics": [
         "android",
         "arm64",
@@ -296,8 +296,8 @@
       "html_url": "https://github.com/imetn/homelab-os",
       "description": "OpenWrt 家用网关控制台 / A self-hosted console for OpenWrt home gateways",
       "language": "Go",
-      "stargazers_count": 911,
-      "updated_at": "2026-12-27T11:52:37Z",
+      "stargazers_count": 912,
+      "updated_at": "2026-12-27T11:53:49Z",
       "pushed_at": "2026-12-27T08:15:06Z",
       "topics": [
         "homelab",
@@ -309,13 +309,25 @@
       "license": "NOASSERTION"
     },
     {
+      "full_name": "Revealer-team/Terminus",
+      "name": "Terminus",
+      "html_url": "https://github.com/Revealer-team/Terminus",
+      "description": null,
+      "language": "Objective-C",
+      "stargazers_count": 889,
+      "updated_at": "2026-12-27T12:08:18Z",
+      "pushed_at": "2026-12-27T11:49:22Z",
+      "topics": [],
+      "license": "GPL-3.0"
+    },
+    {
       "full_name": "erfanzar/inferrax",
       "name": "inferrax",
       "html_url": "https://github.com/erfanzar/inferrax",
       "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
       "language": "Rust",
-      "stargazers_count": 886,
-      "updated_at": "2026-12-27T11:48:51Z",
+      "stargazers_count": 888,
+      "updated_at": "2026-12-27T12:01:17Z",
       "pushed_at": "2026-12-26T00:01:52Z",
       "topics": [
         "anthropic-api",
@@ -331,18 +343,6 @@
         "speculative-decoding"
       ],
       "license": "MIT"
-    },
-    {
-      "full_name": "Revealer-team/Terminus",
-      "name": "Terminus",
-      "html_url": "https://github.com/Revealer-team/Terminus",
-      "description": null,
-      "language": "Objective-C",
-      "stargazers_count": 884,
-      "updated_at": "2026-12-27T11:51:42Z",
-      "pushed_at": "2026-12-27T11:49:22Z",
-      "topics": [],
-      "license": "GPL-3.0"
     },
     {
       "full_name": "binkljinokef/dsh-purge",
@@ -394,8 +394,8 @@
       "html_url": "https://github.com/gwevans/skills",
       "description": "Skills for coding agents",
       "language": null,
-      "stargazers_count": 737,
-      "updated_at": "2026-12-27T11:51:18Z",
+      "stargazers_count": 738,
+      "updated_at": "2026-12-27T11:58:34Z",
       "pushed_at": "2026-12-26T17:22:48Z",
       "topics": [],
       "license": "MIT"
@@ -406,8 +406,8 @@
       "html_url": "https://github.com/madriztra/Madify",
       "description": "Lightweight web browser for Windows 10 and 11, written in Rust. About 1 MB, with 12 themes, encrypted DNS, ad blocking, and self-closing private tabs.",
       "language": null,
-      "stargazers_count": 717,
-      "updated_at": "2026-12-27T11:35:44Z",
+      "stargazers_count": 720,
+      "updated_at": "2026-12-27T11:59:07Z",
       "pushed_at": "2026-12-26T19:00:39Z",
       "topics": [
         "adblock",

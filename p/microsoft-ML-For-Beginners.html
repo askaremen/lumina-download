@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML-For-Beginners 下载 - 数据科学开源项目 | 光屿开源下载</title>
+<meta name="description" content="12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all。在光屿开源下载查看 ML-For-Beginners 最新版并通过 GitHub 官方链接下载。">
+<link rel="canonical" href="https://askaremen.github.io/lumina-download/p/microsoft-ML-For-Beginners.html">
+<style>body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1012px;margin:0 auto;padding:32px 16px;line-height:1.6}a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:26px}.muted{color:#8b949e}.btn{display:inline-block;background:#238636;color:#fff;border:1px solid rgba(240,246,252,.1);border-radius:6px;padding:6px 16px;font-weight:500;margin:8px 8px 8px 0;cursor:pointer;font-size:14px}.btn2{background:#21262d;color:#e6edf3;border-color:#30363d}footer{border-top:1px solid #21262d;margin-top:40px;padding-top:16px;color:#8b949e;font-size:12px}.asset{padding:8px 0;border-bottom:1px solid #21262d}</style>
+</head><body><main>
+<p><a href="../index.html">← 光屿开源下载</a> · 数据科学</p>
+<h1>microsoft/ML-For-Beginners</h1>
+<p>12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all</p>
+<p class="muted">★ 93,053 · Jupyter Notebook · 最近更新 2026-12-27 · 许可证 MIT</p>
+<button class="btn" onclick="loadDownloads()">⬇ 查看最新版下载</button>
+<a class="btn btn2" href="https://github.com/microsoft/ML-For-Beginners" target="_blank" rel="noopener">GitHub 原页 ↗</a>
+<div id="assets"></div>
+<footer>光屿开源下载 · 第三方便利工具，与 GitHub 官方无关，GitHub 商标归其所有者。本站不存储任何文件，下载直达 GitHub 官方；项目版权与许可证归原作者，使用前请阅读其许可证。如认为内容侵权，请通过 <a href="https://github.com/askaremen/lumina-download/issues">仓库 Issues</a> 联系，我们会及时处理。</footer>
+<script>
+async function loadDownloads(){
+  const box=document.getElementById('assets');box.textContent='查询最新版…';
+  const r=await fetch('https://api.github.com/repos/microsoft/ML-For-Beginners/releases/latest');
+  if(!r.ok){box.textContent='该项目没有发布安装包，可去 GitHub 原页获取源码。';return;}
+  const rel=await r.json();
+  box.innerHTML='<p><b>最新版 '+rel.tag_name+'</b>（GitHub 官方直链）</p>'+rel.assets.map(a=>
+    '<div class="asset"><a href="'+a.browser_download_url+'">'+a.name+'</a> · '+(a.size/1048576).toFixed(1)+' MB</div>').join('')
+    +'<div class="asset"><a href="'+rel.zipball_url+'">Source code (zip)</a></div>';
+}
+</script></main></body></html>
