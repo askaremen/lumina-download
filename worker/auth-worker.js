@@ -1,6 +1,6 @@
 // 光屿开源下载后端（Cloudflare Worker）
 // 邮箱验证码注册 + 邮箱/密码登录 / 会员状态 / 搜索加速代理 / 收藏同步（KV）
-// 密钥只放 Worker Secrets：SESSION_SECRET / ADMIN_SECRET / GITHUB_TOKEN / RESEND_API_KEY
+// 密钥只放 Worker Secrets：SESSION_SECRET / ADMIN_SECRET / GITHUB_TOKEN / BREVO_API_KEY
 const SITE = "https://gh.guangyulumina.dpdns.org";
 const ALLOWED = ["https://gh.guangyulumina.dpdns.org", "https://lumina-download.pages.dev", "https://askaremen.github.io"];
 let cors = {};
@@ -53,14 +53,15 @@ async function makeSession(env, user) {
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e || "");
 
 async function sendCode(env, email, code) {
-  const r = await fetch("https://api.resend.com/emails", {
+  // Brevo 免费版：验证单个发件邮箱即可给任意用户发信（300 封/天）
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({
-      from: "光屿开源下载 <noreply@guangyulumina.dpdns.org>",
-      to: [email],
+      sender: { name: "光屿开源下载", email: env.SENDER_EMAIL || "champlintremaine2@gmail.com" },
+      to: [{ email }],
       subject: `【光屿开源下载】验证码 ${code}`,
-      text: `你的验证码是 ${code}，10 分钟内有效。如非本人操作请忽略。`,
+      textContent: `你的验证码是 ${code}，10 分钟内有效。如非本人操作请忽略。`,
     }),
   });
   if (!r.ok) throw new Error("mail failed " + r.status);
