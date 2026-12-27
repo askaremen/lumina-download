@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
 </footer>
 
 <script>
-const API_BASE=''; // 后端 Worker 地址，部署后填入，登录/会员/搜索加速随之开启
+const API_BASE='https://lumina-download-api.champlintremaine2.workers.dev';
 async function fetchT(url,opts={},ms=5000){
   const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{return await fetch(url,{...opts,signal:c.signal})}finally{clearTimeout(t)}
@@ -198,14 +198,25 @@ function osOf(name){const n=name.toLowerCase();
   if(/\.(deb|rpm|appimage)$|linux/.test(n))return'Linux';
   return'其他';}
 const REPO_MAP={};
+let NOTES={};
+const TOPIC_ZH={'artificial-intelligence':'人工智能','machine-learning':'机器学习','deep-learning':'深度学习','ai':'AI','llm':'大模型','chatgpt':'ChatGPT','python':'Python','javascript':'JavaScript','typescript':'TypeScript','rust':'Rust','golang':'Go','react':'React','vue':'Vue','android':'安卓','ios':'iOS','mobile':'移动应用','game':'游戏','game-development':'游戏开发','web-development':'Web开发','database':'数据库','security':'网络安全','devops':'DevOps','blockchain':'区块链','iot':'物联网','robotics':'机器人','computer-vision':'计算机视觉','data-science':'数据科学','nlp':'自然语言处理','natural-language-processing':'自然语言处理','open-source':'开源','cli':'命令行工具','desktop-app':'桌面应用','windows':'Windows','linux':'Linux','macos':'macOS','api':'API接口','framework':'框架','library':'工具库','tutorial':'教程','awesome-list':'精选合集','self-hosted':'可自建部署','docker':'Docker','kubernetes':'Kubernetes','ai-agent':'AI智能体','agents':'智能体','stable-diffusion':'AI画图','image-generation':'AI生图','text-to-image':'文生图','speech-recognition':'语音识别','automation':'自动化','productivity':'效率工具','editor':'编辑器','terminal':'终端','browser':'浏览器','chat':'聊天','video':'视频','audio':'音频','music':'音乐','wallpaper':'壁纸','download':'下载','downloader':'下载器','screenshot':'截图','pdf':'PDF','note-taking':'笔记','password-manager':'密码管理','vpn':'网络工具','proxy':'代理','compiler':'编译器','interpreter':'解释器','operating-system':'操作系统','embedded':'嵌入式','hardware':'硬件','3d':'3D','graphics':'图形','ui':'界面','frontend':'前端','backend':'后端','fullstack':'全栈','testing':'测试','monitoring':'监控','analytics':'数据分析','visualization':'可视化','education':'学习资料','interview':'面试','algorithms':'算法','data-structures':'数据结构'};
+function noteOf(r){
+  if(NOTES[r.full_name])return NOTES[r.full_name];
+  const topics=(r.topics||[]).map(t=>TOPIC_ZH[t]).filter(Boolean).slice(0,3);
+  const parts=[];
+  if(r.language)parts.push(r.language+' 项目');
+  if(topics.length)parts.push(topics.join('、')+' 相关');
+  return parts.length?parts.join(' · ')+'，点「项目介绍」看详情':'点「项目介绍」看这个项目是做什么的';
+}
 const BLOCK_RE=/nsfw|uncensored|porn|adult[-_ ]?(content|video|image)|xxx|hentai|erotic/i;
 function clean(items){return (items||[]).filter(r=>!BLOCK_RE.test((r.full_name||'')+' '+(r.description||'')+' '+((r.topics||[]).join(' '))))}
 function repoCard(r){REPO_MAP[r.full_name]=r;
   const parts=r.full_name.split('/');const owner=parts[0],name=parts.slice(1).join('/');
-  const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(t)+'</button>').join('');
+  const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(TOPIC_ZH[t]||t)+'</button>').join('');
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
    +'<div class="repo-head">'+repoSvg+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
+   +'<p style="margin:8px 0"><span class="public" style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
    +'<div class="meta">'
    +(r.language?'<span><i class="dot" style="background:'+(LANG[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'')
@@ -229,7 +240,7 @@ function bindCards(scope){
       let list=favs();
       if(isFav(full)){list=list.filter(r=>r.full_name!==full);e.target.textContent='☆ 收藏'}
       else{const r=REPO_MAP[full];if(r)list.unshift(r);e.target.textContent='★ 已收藏'}
-      localStorage.setItem('lumina-favs',JSON.stringify(list.slice(0,100)));};
+      localStorage.setItem('lumina-favs',JSON.stringify(list.slice(0,100)));syncFavs();};
     card.querySelector('.act-clone').onclick=e=>{
       navigator.clipboard.writeText('git clone https://github.com/'+full+'.git');
       e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='复制 clone 命令',1500);};
@@ -286,6 +297,7 @@ function mapQuery(q){
 let SORT='stars';
 let boardData=null,trendingData=null;
 async function loadBoard(){
+  try{const r=await fetch('data/notes.json');if(r.ok)NOTES=await r.json()}catch(e){}
   try{const r=await fetch('data/repos.json');if(r.ok)boardData=await r.json()}catch(e){}
   try{const r=await fetch('data/trending.json');if(r.ok)trendingData=await r.json()}catch(e){}
   // 实时热门：直接查 GitHub 官方 API（10 分钟本地缓存），失败回退到每日数据
@@ -490,7 +502,7 @@ async function search(q,fromTab,keepExisting){
   if(!fromTab)renderTabs(-1);
   if(!keepExisting)$('#results').innerHTML='<div class="status">搜索中…</div>';
   try{
-    const res=await fetchT('https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort='+SORT+'&order=desc&per_page=20');
+    const res=await fetchT(API_BASE?API_BASE+'/api/search?q='+encodeURIComponent(q)+'&sort='+SORT:'https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort='+SORT+'&order=desc&per_page=20',{credentials:'include'});
     if(res.status===403)throw new Error('rate');
     const data=await res.json();
     const items=clean(data.items||[]);
@@ -527,17 +539,45 @@ function renderHistory(){
 }
 const modal=document.getElementById('modal');
 function openModal(){modal.style.display='flex';
-  document.getElementById('loginHint').textContent=API_BASE?'':'登录与在线支付正在开通中；现在收藏与搜索历史保存在本机浏览器，全部功能免费可用。想提前开通会员可通过仓库 Issues 联系站长。';}
+  document.getElementById('loginHint').textContent='用 GitHub 账号登录，收藏跨设备同步。会员开通：支付宝付款后联系站长手动开通（与光屿壁纸站互通）。';}
 document.getElementById('loginBtn').onclick=openModal;
 document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openModal()};
 document.getElementById('modalClose').onclick=()=>modal.style.display='none';
 modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
 document.getElementById('ghLogin').onclick=()=>{
-  if(API_BASE)location.href=API_BASE+'/auth/github';
-  else document.getElementById('loginHint').textContent='登录开通中，敬请期待。当前收藏保存在本机，不影响使用。';};
+  location.href=API_BASE+'/auth/github';};
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
     e.preventDefault();document.getElementById('q').focus();}});
+
+let ME=null;
+async function checkMe(){
+  if(!API_BASE)return;
+  try{
+    const r=await fetchT(API_BASE+'/api/me',{credentials:'include'},6000);
+    const d=await r.json();ME=d;
+    const btn=document.getElementById('loginBtn');
+    if(d.user){
+      btn.textContent=(d.member?'👑 ':'')+d.user.login;
+      btn.onclick=()=>{if(confirm('已登录为 '+d.user.login+(d.member?'（会员）':'')+'。确定要退出登录吗？'))
+        fetch(API_BASE+'/auth/logout',{credentials:'include'}).then(()=>location.reload())};
+      document.getElementById('memberBtn').textContent=d.member?'👑 会员已开通':'👑 会员';
+      // 收藏同步：云端与本地合并
+      const fr=await fetchT(API_BASE+'/api/favorites',{credentials:'include'},6000);
+      if(fr.ok){const cloud=(await fr.json()).items||[];
+        const local=favs();const merged=[...cloud];
+        local.forEach(r=>{if(!merged.some(x=>x.full_name===r.full_name))merged.push(r)});
+        localStorage.setItem('lumina-favs',JSON.stringify(merged.slice(0,100)));
+        syncFavs();}
+    }
+  }catch(e){}
+}
+function syncFavs(){
+  if(API_BASE&&ME&&ME.user)
+    fetch(API_BASE+'/api/favorites',{method:'PUT',credentials:'include',
+      headers:{'content-type':'application/json'},body:JSON.stringify(favs())}).catch(()=>{});
+}
+checkMe();
 renderHistory();
 setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
 document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;const q=document.getElementById('q').value;if(q)search(q)};
