@@ -154,7 +154,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
 const $=s=>document.querySelector(s);
 const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANG={'Python':'#3572A5','JavaScript':'#f1e05a','TypeScript':'#3178c6','Go':'#00ADD8','Rust':'#dea584','C++':'#f34b7d','C':'#555','C#':'#178600','Java':'#b07219','Kotlin':'#A97BFF','Swift':'#F05138','Shell':'#89e051','HTML':'#e34c26','CSS':'#663399','Vue':'#41b883','Dart':'#00B4AB','Ruby':'#701516','PHP':'#4F5D95'};
-const CATS=[['🔥 今日热门','__trending'],['视频下载','video downloader'],['AI 工具','ai tools'],['Windows 工具','windows utility'],['截图录屏','screen recorder'],['下载工具','download manager'],['PDF 工具','pdf tool'],['笔记工具','note taking'],['壁纸','wallpaper'],['我的收藏','__fav']];
+const CATS=[['🔥 今日热门','__trending'],['视频下载','video downloader'],['AI 工具','ai tools'],['Windows 工具','windows utility'],['截图录屏','screen recorder'],['下载工具','download manager'],['PDF 工具','pdf tool'],['笔记工具','note taking'],['🧠 开源模型','__models'],['💻 按配置选模型','__config'],['壁纸','wallpaper'],['我的收藏','__fav']];
 const starSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>';
 const repoSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>';
 const fileSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0113.25 16h-9.5A1.75 1.75 0 012 14.25V1.75zm1.75-.25a.25.25 0 00-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 00.25-.25V6h-2.75A1.75 1.75 0 019 4.25V1.5H3.75zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011z"/></svg>';
@@ -236,6 +236,62 @@ function renderTrending(){
     +(items.length?items.map(repoCard).join(''):'<div class="status">暂无热门数据，直接搜索试试。</div>');
   bindCards($('#results'));
 }
+
+async function renderModels(){
+  $('#results').innerHTML='<div class="status">加载最新开源模型中…</div>';
+  const since=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  try{
+    const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent('llm created:>'+since)+'&sort=stars&order=desc&per_page=20');
+    if(res.status===403)throw new Error('rate');
+    const items=(await res.json()).items||[];
+    $('#results').innerHTML='<p style="color:var(--muted);font-size:12px;padding:12px 0 0">近 30 天新发布、星数最高的开源大模型项目 · 模型权重请到项目原页按其许可证下载</p>'
+      +items.map(repoCard).join('');
+    bindCards($('#results'));
+  }catch(e){$('#results').innerHTML='<div class="status">加载失败（可能被 GitHub 限流），等一分钟再试。</div>'}
+}
+const CONFIG_TIERS=[
+ ['🟢 低配电脑 · 核显 / 8GB 内存','纯 CPU 也能跑。选 1B–3B 的量化小模型（Q4/Q5），聊天、翻译、语音转文字都够用。',[
+   ['ggml-org/llama.cpp','纯 CPU 跑大模型，内存占用极低，老电脑首选'],
+   ['ggml-org/whisper.cpp','本地语音转文字，CPU 就能跑，不联网'],
+   ['nomic-ai/gpt4all','一键安装的本地聊天，内置小模型下载'],
+   ['janhq/jan','桌面版本地 AI 助手，界面友好']]],
+ ['🟡 中配电脑 · 16GB 内存 / 6–8GB 显存','能跑 7B–8B 主流模型和 AI 画图，日常使用最划算的档位。',[
+   ['ollama/ollama','一条命令跑 Llama、Qwen、DeepSeek 等模型，最省事'],
+   ['lllyasviel/Fooocus','低显存 AI 画图，6GB 显存就能出图'],
+   ['leejet/stable-diffusion.cpp','轻量画图引擎，CPU/核显也能勉强跑'],
+   ['mudler/LocalAI','本地 AI 服务，兼容 OpenAI 接口']]],
+ ['🔴 高配电脑 · 12GB 以上显存','大模型、画图工作流全开，适合认真玩 AI 的玩家。',[
+   ['comfyanonymous/ComfyUI','节点式 AI 画图工作流，社区最活跃'],
+   ['AUTOMATIC1111/stable-diffusion-webui','经典 AI 画图界面，插件最多'],
+   ['oobabooga/text-generation-webui','本地大模型聊天界面，支持各种模型格式'],
+   ['vllm-project/vllm','高性能模型部署引擎，自己搭服务用']]]
+];
+async function renderConfig(){
+  $('#results').innerHTML='<div class="status">按配置整理中…</div>';
+  const cacheKey='lumina-config-cache';
+  let data=null;
+  try{const c=JSON.parse(localStorage.getItem(cacheKey)||'null');
+    if(c&&Date.now()-c.t<36e5)data=c.d;}catch(e){}
+  if(!data){
+    data={};
+    const all=CONFIG_TIERS.flatMap(t=>t[2].map(x=>x[0]));
+    await Promise.all(all.map(async full=>{
+      try{const r=await fetch('https://api.github.com/repos/'+full);
+        if(r.ok)data[full]=await r.json();}catch(e){}
+    }));
+    try{localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),d:data}))}catch(e){}
+  }
+  $('#results').innerHTML=CONFIG_TIERS.map(([title,desc,items])=>
+    '<h2 style="font-size:18px;margin:26px 0 4px">'+title+'</h2>'
+    +'<p style="color:var(--muted);font-size:13px">'+desc+'</p>'
+    +items.map(([full,note])=>{
+      const r=data[full];
+      const head='<p style="margin:16px 0 0"><span class="public" style="color:#3fb950;border-color:#238636">'+note+'</span></p>';
+      return head+(r?repoCard(r):'<article class="repo"><a class="repo-name" href="https://github.com/'+full+'" target="_blank" rel="noopener">'+full+'</a></article>');
+    }).join('')
+  ).join('')+'<p style="color:var(--muted);font-size:12px;margin-top:24px">配置建议为经验值，实际效果取决于模型大小与量化等级；模型权重版权与许可证归原作者，下载前请阅读项目许可证。</p>';
+  bindCards($('#results'));
+}
 function renderFavs(){
   const items=favs();
   $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">还没有收藏。看到喜欢的项目，点「☆ 收藏」就会出现在这里。</div>';
@@ -245,7 +301,7 @@ function renderTabs(on){
   $('#tabs').innerHTML=CATS.map((c,i)=>'<button class="tab'+(i===on?' on':'')+'" data-i="'+i+'">'+c[0]+'</button>').join('');
   $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     const c=CATS[+b.dataset.i];renderTabs(+b.dataset.i);
-    if(c[1]==='__trending')renderTrending();else if(c[1]==='__fav')renderFavs();else if(c[1]===null)renderBoard();else search(c[1],true);});
+    if(c[1]==='__trending')renderTrending();else if(c[1]==='__models')renderModels();else if(c[1]==='__config')renderConfig();else if(c[1]==='__fav')renderFavs();else if(c[1]===null)renderBoard();else search(c[1],true);});
 }
 function allRepos(){
   if(!boardData)return[];
