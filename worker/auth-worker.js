@@ -199,14 +199,14 @@ export default {
       let mailed = false;
       if (env.INTERNAL_MAIL_SECRET) {
         try {
-          const ir = await (env.MAIL_RELAY ? env.MAIL_RELAY.fetch("https://lumina-api/api/internal/send-code", {
+          const ir = await (env.MAIL_RELAY ? env.MAIL_RELAY.fetch("https://lumina-api/api/internal/send-mail", {
             method: "POST",
             headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
-            body: JSON.stringify({ email: "2218960900@qq.com", code: notice, subject: "【光屿】有人付款开通会员", text: notice }),
-          }) : fetch("https://guangyulumina.dpdns.org/api/internal/send-code", {
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】有人付款开通会员", text: notice }),
+          }) : fetch("https://guangyulumina.dpdns.org/api/internal/send-mail", {
             method: "POST",
             headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
-            body: JSON.stringify({ email: "2218960900@qq.com", code: notice, subject: "【光屿】有人付款开通会员", text: notice }),
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】有人付款开通会员", text: notice }),
           }));
           mailed = ir.ok;
         } catch (e) { console.error("claim mail error", String(e && e.message || e)); }
