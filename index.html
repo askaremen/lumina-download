@@ -194,13 +194,26 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
         <div style="flex:1;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
           <div style="color:var(--muted)">月度会员</div>
           <div style="font-size:28px;font-weight:700;margin:6px 0">¥7<span style="font-size:14px;color:var(--muted)">/月</span></div>
-          <div style="color:var(--muted);font-size:13px">先体验一个月</div>
+          <div style="color:var(--muted);font-size:13px;margin-bottom:12px">先体验一个月</div>
+          <button class="btn btn-green buyBtn" data-plan="月度会员 ¥7/月" style="width:100%;padding:10px">立即开通</button>
         </div>
         <div style="flex:1;border:1px solid #e3b341;border-radius:10px;padding:16px;text-align:center">
           <div style="color:#e3b341">年度会员 · 更划算</div>
           <div style="font-size:28px;font-weight:700;margin:6px 0">¥58<span style="font-size:14px;color:var(--muted)">/年</span></div>
-          <div style="color:var(--muted);font-size:13px">约 ¥4.8/月，省 ¥26</div>
+          <div style="color:var(--muted);font-size:13px;margin-bottom:12px">约 ¥4.8/月，省 ¥26</div>
+          <button class="btn btn-green buyBtn" data-plan="年度会员 ¥58/年" style="width:100%;padding:10px">立即开通</button>
         </div>
+      </div>
+      <div id="payPanel" style="display:none;border:1px solid #e3b341;border-radius:10px;padding:16px;margin-bottom:14px">
+        <p id="payTitle" style="font-weight:700;margin-bottom:10px"></p>
+        <p style="line-height:1.9">1️⃣ 点下面按钮去光屿壁纸站会员页，支付宝扫码付款<br>
+        2️⃣ 付款备注填你的注册邮箱<br>
+        3️⃣ 付完点「我已付款」，通知站长手动开通（一般当天开通）</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <a class="btn btn-green" href="https://guangyulumina.dpdns.org/" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:10px">去扫码付款</a>
+          <button class="btn" id="paidBtn" style="flex:1;padding:10px">我已付款</button>
+        </div>
+        <p id="payHint" style="color:var(--muted);font-size:13px;margin-top:10px"></p>
       </div>
       <p style="line-height:1.9">👑 会员权益<br>
       · 搜索加速不限流，翻页更快<br>
@@ -630,6 +643,23 @@ function openModal(){modal.style.display='flex';
   document.getElementById('loginHint').textContent='会员开通：支付宝付款后联系站长手动开通（与光屿壁纸站互通）。';}
 document.getElementById('loginBtn').onclick=openModal;
 document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openMember()};
+
+let BUY_PLAN='';
+document.querySelectorAll('.buyBtn').forEach(b=>b.onclick=()=>{
+  if(!(ME&&ME.user)){document.getElementById('memberModal').style.display='none';openModal();authTab('register');
+    hint('先注册/登录账号，再开通会员');return}
+  BUY_PLAN=b.dataset.plan;
+  document.getElementById('payTitle').textContent='开通'+BUY_PLAN+'（账号：'+(ME.user.email||'')+'）';
+  document.getElementById('payPanel').style.display='';
+  document.getElementById('payPanel').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('paidBtn').onclick=()=>{
+  const email=(ME&&ME.user&&ME.user.email)||'';
+  const title=encodeURIComponent('会员开通申请：'+BUY_PLAN+' '+email);
+  const body=encodeURIComponent('我已支付宝付款开通'+BUY_PLAN+'，注册邮箱：'+email+'，请站长确认开通。');
+  window.open('https://github.com/askaremen/lumina-download/issues/new?title='+title+'&body='+body,'_blank');
+  document.getElementById('payHint').textContent='已打开通知页面，提交后站长确认收款即开通。';
+};
 document.getElementById('memberClose').onclick=()=>document.getElementById('memberModal').style.display='none';
 document.getElementById('memberModal').addEventListener('click',e=>{if(e.target.id==='memberModal')e.target.style.display='none'});
 document.getElementById('modalClose').onclick=()=>modal.style.display='none';
