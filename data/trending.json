@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:03:55.026Z",
+  "updated_at": "2026-12-27T22:14:48.497Z",
   "since": "2026-12-20",
   "repos": [
     {
@@ -8,8 +8,8 @@
       "html_url": "https://github.com/fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stargazers_count": 8245,
-      "updated_at": "2026-12-27T18:03:38Z",
+      "stargazers_count": 8555,
+      "updated_at": "2026-12-27T22:13:44Z",
       "pushed_at": "2026-12-26T19:38:29Z",
       "topics": [],
       "license": "GPL-3.0"
@@ -20,9 +20,9 @@
       "html_url": "https://github.com/yetone/alma",
       "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "language": "Go",
-      "stargazers_count": 6747,
-      "updated_at": "2026-12-27T17:59:11Z",
-      "pushed_at": "2026-12-27T17:59:29Z",
+      "stargazers_count": 6825,
+      "updated_at": "2026-12-27T22:11:19Z",
+      "pushed_at": "2026-12-27T22:04:53Z",
       "topics": [],
       "license": "MIT"
     },
@@ -32,8 +32,8 @@
       "html_url": "https://github.com/21ar/open-ui",
       "description": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
       "language": "Python",
-      "stargazers_count": 5354,
-      "updated_at": "2026-12-27T18:02:08Z",
+      "stargazers_count": 5430,
+      "updated_at": "2026-12-27T22:02:52Z",
       "pushed_at": "2026-12-24T03:59:24Z",
       "topics": [],
       "license": null
@@ -44,9 +44,9 @@
       "html_url": "https://github.com/anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stargazers_count": 4180,
-      "updated_at": "2026-12-27T18:02:59Z",
-      "pushed_at": "2026-12-27T18:02:13Z",
+      "stargazers_count": 4451,
+      "updated_at": "2026-12-27T22:14:05Z",
+      "pushed_at": "2026-12-27T22:14:00Z",
       "topics": [],
       "license": "MIT"
     },
@@ -56,8 +56,8 @@
       "html_url": "https://github.com/context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "language": "JavaScript",
-      "stargazers_count": 3038,
-      "updated_at": "2026-12-27T18:02:46Z",
+      "stargazers_count": 3211,
+      "updated_at": "2026-12-27T22:13:13Z",
       "pushed_at": "2026-12-27T17:25:34Z",
       "topics": [
         "automation",
@@ -79,8 +79,8 @@
       "html_url": "https://github.com/jualatikah/rob",
       "description": null,
       "language": "CSS",
-      "stargazers_count": 2211,
-      "updated_at": "2026-12-27T18:00:48Z",
+      "stargazers_count": 2398,
+      "updated_at": "2026-12-27T22:11:42Z",
       "pushed_at": "2026-12-23T14:11:49Z",
       "topics": [
         "rob-run-cheat-overlay"
@@ -93,8 +93,8 @@
       "html_url": "https://github.com/ThornMinister31/Lossless-Scaling-Desktop",
       "description": "Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms",
       "language": "HTML",
-      "stargazers_count": 1639,
-      "updated_at": "2026-12-27T17:53:00Z",
+      "stargazers_count": 1641,
+      "updated_at": "2026-12-27T22:01:49Z",
       "pushed_at": "2026-12-26T08:40:36Z",
       "topics": [
         "lossless-scal-download",
@@ -110,8 +110,8 @@
       "html_url": "https://github.com/vunokfertoas/codex-jailbreak",
       "description": "Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt 破甲、codex jailbreak prompt / guide。",
       "language": "Python",
-      "stargazers_count": 1615,
-      "updated_at": "2026-12-27T17:26:34Z",
+      "stargazers_count": 1616,
+      "updated_at": "2026-12-27T19:51:32Z",
       "pushed_at": "2026-12-27T03:39:12Z",
       "topics": [
         "ai-jailbreak",
@@ -132,8 +132,8 @@
       "html_url": "https://github.com/pingdotgg/t3os",
       "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
       "language": "Python",
-      "stargazers_count": 1573,
-      "updated_at": "2026-12-27T18:03:33Z",
+      "stargazers_count": 1603,
+      "updated_at": "2026-12-27T22:00:45Z",
       "pushed_at": "2026-12-27T01:21:27Z",
       "topics": [
         "ai-agents",
@@ -155,11 +155,23 @@
       "html_url": "https://github.com/rysana-os/ftlc",
       "description": "FTLC is a C and C++ compiler",
       "language": "C++",
-      "stargazers_count": 1499,
-      "updated_at": "2026-12-27T18:03:28Z",
+      "stargazers_count": 1592,
+      "updated_at": "2026-12-27T22:10:53Z",
       "pushed_at": "2026-12-27T13:06:58Z",
       "topics": [],
       "license": "NOASSERTION"
+    },
+    {
+      "full_name": "cihataykas/talktofit-3d-exercises",
+      "name": "talktofit-3d-exercises",
+      "html_url": "https://github.com/cihataykas/talktofit-3d-exercises",
+      "description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
+      "language": "Python",
+      "stargazers_count": 1283,
+      "updated_at": "2026-12-27T22:11:35Z",
+      "pushed_at": "2026-12-27T13:58:21Z",
+      "topics": [],
+      "license": "MIT"
     },
     {
       "full_name": "whstudio123/ChipCell",
@@ -167,8 +179,8 @@
       "html_url": "https://github.com/whstudio123/ChipCell",
       "description": "A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web page to a phone over 4G. Tested on iPhone 16 and vivo S17t in a shielded lab.",
       "language": "C",
-      "stargazers_count": 1273,
-      "updated_at": "2026-12-27T17:19:47Z",
+      "stargazers_count": 1277,
+      "updated_at": "2026-12-27T22:07:53Z",
       "pushed_at": "2026-12-22T05:55:05Z",
       "topics": [],
       "license": "GPL-3.0"
@@ -179,8 +191,8 @@
       "html_url": "https://github.com/adaptyteam/paywall-expert",
       "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
       "language": "Python",
-      "stargazers_count": 1237,
-      "updated_at": "2026-12-27T18:01:42Z",
+      "stargazers_count": 1239,
+      "updated_at": "2026-12-27T19:40:51Z",
       "pushed_at": "2026-12-24T20:35:06Z",
       "topics": [
         "claude-code",
@@ -192,16 +204,22 @@
       "license": "MIT"
     },
     {
-      "full_name": "cihataykas/talktofit-3d-exercises",
-      "name": "talktofit-3d-exercises",
-      "html_url": "https://github.com/cihataykas/talktofit-3d-exercises",
-      "description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
-      "language": "Python",
-      "stargazers_count": 1218,
-      "updated_at": "2026-12-27T17:56:05Z",
-      "pushed_at": "2026-12-27T13:58:21Z",
-      "topics": [],
-      "license": "MIT"
+      "full_name": "everettjf/PocketNT",
+      "name": "PocketNT",
+      "html_url": "https://github.com/everettjf/PocketNT",
+      "description": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
+      "language": "C++",
+      "stargazers_count": 1239,
+      "updated_at": "2026-12-27T22:04:10Z",
+      "pushed_at": "2026-12-27T21:08:13Z",
+      "topics": [
+        "android",
+        "arm64",
+        "compatibility-layer",
+        "nt-kernel",
+        "windows-on-arm"
+      ],
+      "license": "GPL-3.0"
     },
     {
       "full_name": "khang99kl/ai-pentest",
@@ -209,8 +227,8 @@
       "html_url": "https://github.com/khang99kl/ai-pentest",
       "description": "AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。",
       "language": "Python",
-      "stargazers_count": 1196,
-      "updated_at": "2026-12-27T14:27:19Z",
+      "stargazers_count": 1197,
+      "updated_at": "2026-12-27T19:35:29Z",
       "pushed_at": "2026-12-27T03:38:58Z",
       "topics": [
         "ai-pentest",
@@ -227,31 +245,13 @@
       "license": "NOASSERTION"
     },
     {
-      "full_name": "everettjf/PocketNT",
-      "name": "PocketNT",
-      "html_url": "https://github.com/everettjf/PocketNT",
-      "description": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
-      "language": "C++",
-      "stargazers_count": 1165,
-      "updated_at": "2026-12-27T18:03:41Z",
-      "pushed_at": "2026-12-27T17:51:28Z",
-      "topics": [
-        "android",
-        "arm64",
-        "compatibility-layer",
-        "nt-kernel",
-        "windows-on-arm"
-      ],
-      "license": "GPL-3.0"
-    },
-    {
       "full_name": "brocketdesign/cat-cursor",
       "name": "cat-cursor",
       "html_url": "https://github.com/brocketdesign/cat-cursor",
       "description": "Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
       "language": "Swift",
-      "stargazers_count": 1078,
-      "updated_at": "2026-12-27T17:53:53Z",
+      "stargazers_count": 1108,
+      "updated_at": "2026-12-27T22:14:20Z",
       "pushed_at": "2026-12-26T07:49:31Z",
       "topics": [
         "cat",
@@ -268,81 +268,11 @@
       "html_url": "https://github.com/Symbolia-Assurance/hybrid-cls-v2",
       "description": "Efficient KV-Cache & Fast-Weight Prefill for coding and language",
       "language": "Python",
-      "stargazers_count": 1069,
-      "updated_at": "2026-12-27T17:50:07Z",
+      "stargazers_count": 1072,
+      "updated_at": "2026-12-27T22:00:12Z",
       "pushed_at": "2026-12-27T09:08:35Z",
       "topics": [],
       "license": "NOASSERTION"
-    },
-    {
-      "full_name": "imetn/homelab-os",
-      "name": "homelab-os",
-      "html_url": "https://github.com/imetn/homelab-os",
-      "description": "OpenWrt 家用网关控制台 / A self-hosted console for OpenWrt home gateways",
-      "language": "Go",
-      "stargazers_count": 979,
-      "updated_at": "2026-12-27T17:52:09Z",
-      "pushed_at": "2026-12-27T08:15:06Z",
-      "topics": [
-        "homelab",
-        "mihomo",
-        "openwrt",
-        "router",
-        "self-hosted"
-      ],
-      "license": "NOASSERTION"
-    },
-    {
-      "full_name": "taehnkim/webxtract",
-      "name": "webxtract",
-      "html_url": "https://github.com/taehnkim/webxtract",
-      "description": "99KB ML model for extracting fields from HTML",
-      "language": "JavaScript",
-      "stargazers_count": 968,
-      "updated_at": "2026-12-27T18:02:22Z",
-      "pushed_at": "2026-12-27T00:28:18Z",
-      "topics": [
-        "html",
-        "ml",
-        "parser"
-      ],
-      "license": "MIT"
-    },
-    {
-      "full_name": "Revealer-team/Terminus",
-      "name": "Terminus",
-      "html_url": "https://github.com/Revealer-team/Terminus",
-      "description": null,
-      "language": "Objective-C",
-      "stargazers_count": 943,
-      "updated_at": "2026-12-27T17:56:53Z",
-      "pushed_at": "2026-12-27T11:49:22Z",
-      "topics": [],
-      "license": "GPL-3.0"
-    },
-    {
-      "full_name": "erfanzar/inferrax",
-      "name": "inferrax",
-      "html_url": "https://github.com/erfanzar/inferrax",
-      "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
-      "language": "Rust",
-      "stargazers_count": 927,
-      "updated_at": "2026-12-27T18:00:52Z",
-      "pushed_at": "2026-12-26T00:01:52Z",
-      "topics": [
-        "anthropic-api",
-        "apple-silicon",
-        "inference",
-        "llm",
-        "metal",
-        "mlx",
-        "moe",
-        "openai-api",
-        "rust",
-        "safetensors",
-        "speculative-decoding"
-      ],
-      "license": "MIT"
     },
     {
       "full_name": "canaone-ca/canada-one",
@@ -350,8 +280,8 @@
       "html_url": "https://github.com/canaone-ca/canada-one",
       "description": "Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
       "language": "JavaScript",
-      "stargazers_count": 865,
-      "updated_at": "2026-12-27T18:01:59Z",
+      "stargazers_count": 1022,
+      "updated_at": "2026-12-27T22:14:01Z",
       "pushed_at": "2026-12-27T09:10:01Z",
       "topics": [
         "accessibility",
@@ -369,6 +299,88 @@
         "weather"
       ],
       "license": "CC-BY-4.0"
+    },
+    {
+      "full_name": "imetn/homelab-os",
+      "name": "homelab-os",
+      "html_url": "https://github.com/imetn/homelab-os",
+      "description": "OpenWrt 家用网关控制台 / A self-hosted console for OpenWrt home gateways",
+      "language": "Go",
+      "stargazers_count": 998,
+      "updated_at": "2026-12-27T22:08:26Z",
+      "pushed_at": "2026-12-27T08:15:06Z",
+      "topics": [
+        "homelab",
+        "mihomo",
+        "openwrt",
+        "router",
+        "self-hosted"
+      ],
+      "license": "NOASSERTION"
+    },
+    {
+      "full_name": "taehnkim/webxtract",
+      "name": "webxtract",
+      "html_url": "https://github.com/taehnkim/webxtract",
+      "description": "99KB ML model for extracting fields from HTML",
+      "language": "JavaScript",
+      "stargazers_count": 971,
+      "updated_at": "2026-12-27T20:53:44Z",
+      "pushed_at": "2026-12-27T00:28:18Z",
+      "topics": [
+        "html",
+        "ml",
+        "parser"
+      ],
+      "license": "MIT"
+    },
+    {
+      "full_name": "Revealer-team/Terminus",
+      "name": "Terminus",
+      "html_url": "https://github.com/Revealer-team/Terminus",
+      "description": null,
+      "language": "Objective-C",
+      "stargazers_count": 961,
+      "updated_at": "2026-12-27T21:43:09Z",
+      "pushed_at": "2026-12-27T21:06:04Z",
+      "topics": [],
+      "license": "GPL-3.0"
+    },
+    {
+      "full_name": "erfanzar/inferrax",
+      "name": "inferrax",
+      "html_url": "https://github.com/erfanzar/inferrax",
+      "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
+      "language": "Rust",
+      "stargazers_count": 945,
+      "updated_at": "2026-12-27T21:47:53Z",
+      "pushed_at": "2026-12-26T00:01:52Z",
+      "topics": [
+        "anthropic-api",
+        "apple-silicon",
+        "inference",
+        "llm",
+        "metal",
+        "mlx",
+        "moe",
+        "openai-api",
+        "rust",
+        "safetensors",
+        "speculative-decoding"
+      ],
+      "license": "MIT"
+    },
+    {
+      "full_name": "LiteLoaderCC/LiteloaderCC",
+      "name": "LiteloaderCC",
+      "html_url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+      "description": "Fuck Claude! (╬▔皿▔)╯",
+      "language": "JavaScript",
+      "stargazers_count": 901,
+      "updated_at": "2026-12-27T22:12:51Z",
+      "pushed_at": "2026-12-27T13:35:47Z",
+      "topics": [],
+      "license": "NOASSERTION"
     },
     {
       "full_name": "binkljinokef/dsh-purge",
@@ -389,18 +401,6 @@
         "llm-red-teaming",
         "prompt-injection"
       ],
-      "license": "NOASSERTION"
-    },
-    {
-      "full_name": "LiteLoaderCC/LiteloaderCC",
-      "name": "LiteloaderCC",
-      "html_url": "https://github.com/LiteLoaderCC/LiteloaderCC",
-      "description": "Fuck Claude! (╬▔皿▔)╯",
-      "language": "JavaScript",
-      "stargazers_count": 813,
-      "updated_at": "2026-12-27T18:01:50Z",
-      "pushed_at": "2026-12-27T13:35:47Z",
-      "topics": [],
       "license": "NOASSERTION"
     },
     {
