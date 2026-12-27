@@ -124,6 +124,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
   <main>
     <div style="display:flex;align-items:center;gap:8px"><div class="tabs" id="tabs" style="flex:1"></div><select id="sortSel" class="btn" style="padding:4px 8px"><option value="stars">按星数</option><option value="updated">最近更新</option></select></div>
     <div id="results"><div class="status">加载榜单中…</div></div>
+    <div style="text-align:center;padding:18px 0"><button class="btn" id="loadMore" style="display:none;padding:10px 36px;font-size:15px">加载更多 ↓</button><p id="pageInfo" style="color:var(--muted);font-size:12px;margin-top:8px"></p></div>
   </main>
   <aside class="side">
     <div class="box" id="trending">
@@ -335,18 +336,21 @@ function renderTrending(){
   $('#results').innerHTML=(when?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">'+when+'</p>':'')
     +(items.length?items.map(repoCard).join(''):'<div class="status">暂无热门数据，直接搜索试试。</div>');
   bindCards($('#results'));
+  const since=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  VIEW={q:'created:>'+since,page:1,total:1000,shown:items.length};
+  updatePager();
 }
 
 async function renderModels(){
   $('#results').innerHTML='<div class="status">加载最新开源模型中…</div>';
   const since=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   try{
-    const res=await fetchT('https://api.github.com/search/repositories?q='+encodeURIComponent('llm created:>'+since)+'&sort='+SORT+'&order=desc&per_page=20');
-    if(res.status===403)throw new Error('rate');
-    const items=clean((await res.json()).items||[]);
+    const data=await fetchPage('llm created:>'+since,1);
+    const items=clean(data.items||[]);
+    VIEW={q:'llm created:>'+since,page:1,total:data.total_count||items.length,shown:items.length};
     $('#results').innerHTML='<p style="color:var(--muted);font-size:12px;padding:12px 0 0">近 30 天新发布、星数最高的开源大模型项目 · 模型权重请到项目原页按其许可证下载</p>'
       +items.map(repoCard).join('');
-    bindCards($('#results'));
+    bindCards($('#results'));updatePager();
   }catch(e){$('#results').innerHTML='<div class="status">加载失败（可能被 GitHub 限流），等一分钟再试。</div>'}
 }
 const CONFIG_TIERS=[
@@ -435,6 +439,7 @@ function bindCopy(scope){
     b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制',1500);});
 }
 function renderRelay(){
+  VIEW={q:'',page:1,total:0,shown:0};updatePager();
   $('#results').innerHTML=
     '<h2 style="font-size:20px;margin:20px 0 6px">🔗 GitHub 链接中转</h2>'
     +'<p style="color:var(--muted);margin-bottom:14px">粘贴任意 GitHub 链接——仓库、Release 安装包、源码文件——一键生成官方链接、CDN 链接和社区加速链接，克隆命令也能加速。</p>'
@@ -471,6 +476,7 @@ function renderRelay(){
 
 }
 function renderFavs(){
+  VIEW={q:'',page:1,total:0,shown:0};updatePager();
   const items=favs();
   $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">还没有收藏。看到喜欢的项目，点「☆ 收藏」就会出现在这里。</div>';
   bindCards($('#results'));
@@ -508,6 +514,32 @@ function renderCategory(name,query){
   }
   search(query,true,true);
 }
+let VIEW={q:'',page:1,total:0,shown:0};
+function updatePager(){
+  const btn=document.getElementById('loadMore'),info=document.getElementById('pageInfo');
+  const more=VIEW.q&&VIEW.shown<Math.min(VIEW.total,1000);
+  btn.style.display=more?'':'none';
+  info.textContent=VIEW.q&&VIEW.total?('已显示 '+VIEW.shown+' / 共 '+VIEW.total.toLocaleString()+' 个项目'):'';
+}
+async function fetchPage(q,page){
+  const res=await fetchT(API_BASE?API_BASE+'/api/search?q='+encodeURIComponent(q)+'&sort='+SORT+'&page='+page:'https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort='+SORT+'&order=desc&per_page=20&page='+page,{credentials:'include'});
+  if(res.status===403||res.status===429)throw new Error('rate');
+  return res.json();
+}
+document.getElementById('loadMore').onclick=async e=>{
+  e.target.disabled=true;e.target.textContent='加载中…';
+  try{
+    const data=await fetchPage(VIEW.q,VIEW.page+1);
+    const items=clean(data.items||[]);
+    VIEW.page++;VIEW.total=data.total_count||VIEW.total;VIEW.shown+=items.length;
+    const div=document.createElement('div');
+    div.innerHTML=items.map(repoCard).join('');
+    while(div.firstChild)$('#results').appendChild(div.firstChild);
+    bindCards($('#results'));
+    if(!items.length)VIEW.shown=VIEW.total;
+  }catch(err){alert('加载失败，等一分钟再试')}
+  e.target.disabled=false;e.target.textContent='加载更多 ↓';updatePager();
+};
 async function search(q,fromTab,keepExisting){
   q=(q||'').trim();if(!q)return;
   const rawQ=q;q=mapQuery(q);
@@ -515,14 +547,13 @@ async function search(q,fromTab,keepExisting){
   if(!fromTab)renderTabs(-1);
   if(!keepExisting)$('#results').innerHTML='<div class="status">搜索中…</div>';
   try{
-    const res=await fetchT(API_BASE?API_BASE+'/api/search?q='+encodeURIComponent(q)+'&sort='+SORT:'https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort='+SORT+'&order=desc&per_page=20',{credentials:'include'});
-    if(res.status===403)throw new Error('rate');
-    const data=await res.json();
+    const data=await fetchPage(q,1);
     const items=clean(data.items||[]);
+    VIEW={q,page:1,total:data.total_count||items.length,shown:items.length};
     $('#results').innerHTML=(rawQ!==q?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">已把「'+esc(rawQ)+'」转换为英文搜索词：'+esc(q)+'</p>':'')
       +(items.length?items.map(repoCard).join(''):'<div class="status">没搜到，换个关键词试试。</div>');
     saveHistory(rawQ);
-    bindCards($('#results'));
+    bindCards($('#results'));updatePager();
     document.getElementById('discover').scrollIntoView({behavior:'smooth'});
   }catch(e){
     if(keepExisting&&document.querySelector('#results .repo')){
