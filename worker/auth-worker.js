@@ -143,7 +143,8 @@ export default {
       const u = await currentUser(env, req);
       if (!u) return json({ user: null });
       const until = Number(await env.KV.get("member:" + u.email) || 0);
-      return json({ user: { email: u.email, name: u.name }, member: until > Date.now(), member_until: until || null });
+      const avatar = await env.KV.get("avatar:" + u.email);
+      return json({ user: { email: u.email, name: u.name, avatar: avatar || null }, member: until > Date.now(), member_until: until || null });
     }
     // 5) 搜索加速代理：带 token（30 次/分钟）+ 边缘缓存；会员不限流，免费用户同 IP 每分钟 20 次
     if (url.pathname === "/api/search") {
@@ -185,6 +186,16 @@ export default {
     }
     if (url.pathname === "/api/translate" && req.method === "POST") { const texts = Array.isArray(body.texts) ? body.texts.slice(0, 30) : []; const out = []; for (const t of texts) { const text = String(t || "").slice(0, 500); if (!text || /[\u4e00-\u9fff]/.test(text)) { out.push(text); continue; } const key = "tr:" + [...new TextEncoder().encode(text)].reduce((a, b) => (a * 31 + b) >>> 0, 7).toString(36); let zh = await env.KV.get(key); if (!zh) { try { const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text, source_lang: "en", target_lang: "zh" }); zh = (r && r.translated_text) || text; await env.KV.put(key, zh, { expirationTtl: 86400 * 90 }); } catch (e) { zh = text; } } out.push(zh); } return json({ texts: out }); } if (url.pathname === "/api/readme") { const repo = url.searchParams.get("repo") || ""; if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400); const cacheKey = new Request("https://cache.lumina/readme?repo=" + repo); const cache = caches.default; const hit = await cache.match(cacheKey); if (hit) return hit; const headers = { accept: "application/vnd.github.html+json", "user-agent": "lumina-download" }; if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`; const r = await fetch(`https://api.github.com/repos/${repo}/readme`, { headers }); const resp = new Response(await r.text(), { status: r.status, headers: { "content-type": "text/html; charset=utf-8", ...cors, "cache-control": "public, max-age=3600" } }); if (r.ok) await cache.put(cacheKey, resp.clone()); return resp; } // 7) 管理员开通会员（站长手动确认收款后调用；ADMIN_SECRET 只放 Secrets）
 
+
+    // 头像上传（前端压缩后 dataURL，限 150KB）
+    if (url.pathname === "/api/avatar" && req.method === "POST") {
+      const u = await currentUser(env, req);
+      if (!u) return json({ error: "请先登录" }, 401);
+      const data = String(body.data || "");
+      if (!data.startsWith("data:image/") || data.length > 200000) return json({ error: "图片太大或格式不对" }, 400);
+      await env.KV.put("avatar:" + u.email, data);
+      return json({ ok: true });
+    }
     // 付款申报：用户点「我已付款」-> 存申报 + 邮件通知站长 QQ 邮箱（附一键通过链接）
     if (url.pathname === "/api/member/claim" && req.method === "POST") {
       const u = await currentUser(env, req);
