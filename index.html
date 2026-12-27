@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       </div>
       <input id="rgCode" placeholder="邮箱验证码" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
       <input id="rgName" placeholder="设置用户名" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
-      <input id="rgPass" type="password" placeholder="设置密码（至少 6 位）" style="width:100%;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+      <input id="rgPass" type="password" placeholder="设置密码（至少 8 位）" style="width:100%;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
       <button class="btn btn-green" id="doRegister" style="width:100%;padding:10px">注册并登录</button>
     </div>
     <p id="loginHint" style="color:var(--muted);font-size:13px;margin-top:12px"></p>
@@ -631,7 +631,7 @@ document.getElementById('doRegister').onclick=async()=>{
     await authPost('/auth/register',{
       email:document.getElementById('rgEmail').value.trim(),
       code:document.getElementById('rgCode').value.trim(),
-      username:document.getElementById('rgName').value.trim(),
+      username:document.getElementById('rgName').value.trim(),name:document.getElementById('rgName').value.trim(),
       password:document.getElementById('rgPass').value});
     hint('注册成功，正在登录…');setTimeout(()=>location.reload(),600);
   }catch(err){hint(err.message)}
