@@ -15,3 +15,11 @@
 ## 会员开通
 - 国内：支付宝收款后站长手动开通（POST /api/admin/member），与光屿壁纸站同价 ¥7/月、¥58/年
 - 海外：Dodo Payments 审核通过后接自动开通 webhook
+
+## 国内访问优化（站点镜像）
+github.io 在国内同样可能不稳定。把同一仓库再部署一份到 Cloudflare Pages：
+1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选 askaremen/lumina-download
+2. 构建命令留空，输出目录填 `/`，部署
+3. 自定义域名绑 `gh.guangyulumina.dpdns.org`（DNS 在 Cloudflare 时自动添加记录）
+之后国内用户访问这个镜像域名，内容与 github.io 完全一致、自动同步更新。
+后端 Worker 部署后，搜索也走本站域名代理+缓存，用户浏览器不再直连 api.github.com。
