@@ -135,6 +135,7 @@ export default {
     if (url.pathname === "/api/search") {
       const q = url.searchParams.get("q") || "";
       const sort = url.searchParams.get("sort") || "stars";
+      const page = Math.min(Math.max(parseInt(url.searchParams.get("page") || "1", 10) || 1, 1), 50);
       if (!q) return json({ items: [] });
       const u = await currentUser(env, req);
       const until = u ? Number((await env.KV.get("member:" + u.email)) || 0) : 0;
@@ -145,13 +146,13 @@ export default {
         await env.KV.put(key, String(n), { expirationTtl: 120 });
         if (n > 20) return json({ error: "rate_limited", hint: "开通会员可不限流搜索" }, 429);
       }
-      const cacheKey = new Request(`https://cache.lumina/search?q=${encodeURIComponent(q)}&sort=${sort}`);
+      const cacheKey = new Request(`https://cache.lumina/search?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}`);
       const cache = caches.default;
       const hit = await cache.match(cacheKey);
       if (hit) return hit;
       const headers = { "user-agent": "lumina-download" };
       if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
-      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=${sort}&order=desc&per_page=20`, { headers });
+      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=${sort}&order=desc&per_page=20&page=${page}`, { headers });
       const resp = new Response(await r.text(), { status: r.status,
         headers: { "content-type": "application/json", ...cors, "cache-control": "public, max-age=300" } });
       if (r.ok) await cache.put(cacheKey, resp.clone());
