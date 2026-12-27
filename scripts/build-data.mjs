@@ -34,7 +34,7 @@ function projectPage(repo, categoryName) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(repo.description || repo.full_name)}。在光屿开源下载查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
 <link rel="canonical" href="${BASE}/p/${esc(repo.full_name.replace("/", "-"))}.html">
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#0d0d10;color:#f2ead8}main{max-width:760px;margin:0 auto;padding:44px 20px}a{color:#e8c766}.meta{color:#b8ad94;line-height:1.8}button{padding:11px 20px;border:0;border-radius:10px;background:#d4af37;color:#171307;font-weight:700;cursor:pointer}.assets{line-height:2;word-break:break-all;margin-top:14px}</style>
+<style>body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1012px;margin:0 auto;padding:32px 16px;line-height:1.6}a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:26px}.muted{color:#8b949e}.btn{display:inline-block;background:#238636;color:#fff;border:1px solid rgba(240,246,252,.1);border-radius:6px;padding:6px 16px;font-weight:500;margin:8px 8px 8px 0}.btn2{background:#21262d;color:#e6edf3;border-color:#30363d}header{border-bottom:1px solid #21262d;padding-bottom:16px;margin-bottom:20px}footer{border-top:1px solid #21262d;margin-top:40px;padding-top:16px;color:#8b949e;font-size:12px}</style>
 </head><body><main>
 <p><a href="../index.html">← 光屿开源下载</a> · ${esc(categoryName)}</p>
 <h1>${esc(repo.full_name)}</h1>
