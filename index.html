@@ -262,7 +262,7 @@ function bindCards(scope){
         const osList=['全部',...new Set(assets.map(a=>osOf(a.name)))];
         slot.innerHTML='<div class="dl"><div class="dl-head"><b>最新版 '+esc(rel.tag_name)+'</b><span style="color:var(--muted);font-size:12px">'+fmtDate(rel.published_at)+' 发布 · GitHub 官方直链</span>'
           +'<div class="osfilter">'+osList.map((o,i)=>'<button class="osf'+(i?'':' on')+'" data-os="'+o+'">'+o+'</button>').join('')+'</div></div>'
-          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'">'+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">下载</a></div>').join('')
+          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'">'+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速下载</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a></div>').join('')
           +'<div class="asset">'+fileSvg+'<a class="fn" href="'+esc(rel.zipball_url)+'">Source code (zip)</a><span class="sz">源码</span></div></div>';
         slot.querySelectorAll('.act-copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.url);b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制链接',1500)});
         slot.querySelectorAll('.osf').forEach(b=>b.onclick=()=>{
