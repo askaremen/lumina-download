@@ -79,6 +79,7 @@ nav a{color:var(--text);font-weight:600;font-size:14px}
 .linktool input:focus{border-color:#1f6feb}
 .linkout{font-size:13px;word-break:break-all}
 .linkout div{padding:6px 0;border-bottom:1px solid var(--border2)}
+.readme-body img{max-width:100%}.readme-body pre{background:#161b22;padding:12px;border-radius:6px;overflow-x:auto}.readme-body code{background:rgba(110,118,129,.3);padding:1px 5px;border-radius:4px}.readme-body h1,.readme-body h2{border-bottom:1px solid var(--border2);padding-bottom:6px;margin:18px 0 10px}.readme-body table{border-collapse:collapse}.readme-body td,.readme-body th{border:1px solid var(--border);padding:5px 10px}
 footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
 .foot-in{max-width:1280px;margin:0 auto;padding:28px 16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 </style>
@@ -103,9 +104,9 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
 <section class="hero">
   <div class="hero-in">
     <h1>找开源软件，一键下载</h1>
-    <p>像用 GitHub 一样，但全中文、不用翻仓库找文件。搜到项目，点开就能下载官方最新版。</p>
+    <p>GitHub 中转站：全中文搜索、一键下载、链接加速。不用翻仓库找文件，搜到项目点开就能下。</p>
     <div class="bigsearch">
-      <input id="q" placeholder="试试：视频下载、AI 工具、yt-dlp、PDF…" autocomplete="off">
+      <input id="q" list="suggest" placeholder="试试：视频下载、AI 工具、yt-dlp、PDF…" autocomplete="off">
       <button class="btn btn-green btn-lg" id="go">搜索</button>
     </div>
     <div class="hot">热门：
@@ -115,7 +116,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <button class="chip" data-q="ai tools">AI 工具</button>
       <button class="chip" data-q="download manager">下载工具</button>
     </div>
-    <div class="hot" id="history"></div>
+    <div class="hot" id="history"></div><datalist id="suggest"></datalist>
   </div>
 </section>
 
@@ -140,8 +141,8 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
     </div>
     <div class="box linktool" id="linktool">
       <h3>GitHub 链接工具</h3>
-      <p style="margin-bottom:10px">粘贴仓库内文件链接，生成 CDN 加速链接（20MB 内）。</p>
-      <input id="linkin" placeholder="https://github.com/用户/仓库/blob/main/文件">
+      <p style="margin-bottom:10px">粘贴任意 GitHub 链接，生成官方 / CDN / 加速中转链接。</p>
+      <input id="linkin" placeholder="https://github.com/用户/仓库…">
       <button class="btn" id="linkgo">生成链接</button>
       <div class="linkout" id="linkout"></div>
     </div>
@@ -179,7 +180,7 @@ const API_BASE=''; // 后端 Worker 地址，部署后填入，登录/会员/搜
 const $=s=>document.querySelector(s);
 const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANG={'Python':'#3572A5','JavaScript':'#f1e05a','TypeScript':'#3178c6','Go':'#00ADD8','Rust':'#dea584','C++':'#f34b7d','C':'#555','C#':'#178600','Java':'#b07219','Kotlin':'#A97BFF','Swift':'#F05138','Shell':'#89e051','HTML':'#e34c26','CSS':'#663399','Vue':'#41b883','Dart':'#00B4AB','Ruby':'#701516','PHP':'#4F5D95'};
-const CATS=[['🔥 今日热门','__trending'],['视频下载','video downloader'],['AI 工具','ai tools'],['Windows 工具','windows utility'],['截图录屏','screen recorder'],['下载工具','download manager'],['PDF 工具','pdf tool'],['笔记工具','note taking'],['🧠 开源模型','__models'],['💻 按配置选模型','__config'],['壁纸','wallpaper'],['我的收藏','__fav']];
+const CATS=[['🔥 今日热门','__trending'],['🔗 链接中转','__relay'],['视频下载','video downloader'],['AI 工具','ai tools'],['Windows 工具','windows utility'],['截图录屏','screen recorder'],['下载工具','download manager'],['PDF 工具','pdf tool'],['笔记工具','note taking'],['🧠 开源模型','__models'],['💻 按配置选模型','__config'],['壁纸','wallpaper'],['我的收藏','__fav']];
 const starSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>';
 const repoSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>';
 const fileSvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0113.25 16h-9.5A1.75 1.75 0 012 14.25V1.75zm1.75-.25a.25.25 0 00-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 00.25-.25V6h-2.75A1.75 1.75 0 019 4.25V1.5H3.75zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011z"/></svg>';
@@ -210,6 +211,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +'<div class="actions"><button class="btn btn-green act-dl">⬇ 查看下载</button>'
    +'<button class="btn act-fav">'+(isFav(r.full_name)?'★ 已收藏':'☆ 收藏')+'</button>'
    +'<button class="btn act-clone">复制 clone 命令</button>'
+   +'<button class="btn act-readme">项目介绍</button>'
    +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
    +'<div class="dl-slot"></div></article>';
 }
@@ -227,7 +229,22 @@ function bindCards(scope){
     card.querySelector('.act-clone').onclick=e=>{
       navigator.clipboard.writeText('git clone https://github.com/'+full+'.git');
       e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='复制 clone 命令',1500);};
+    card.querySelector('.act-readme').onclick=async()=>{
+      const slot=card.querySelector('.dl-slot');
+      if(slot.dataset.mode==='readme'){slot.innerHTML='';slot.dataset.mode='';return}
+      slot.dataset.mode='readme';
+      slot.innerHTML='<div class="status">加载项目介绍中…</div>';
+      try{
+        const res=await fetch('https://api.github.com/repos/'+full+'/readme',
+          {headers:{accept:'application/vnd.github.html+json'}});
+        if(!res.ok)throw new Error(res.status);
+        let html=await res.text();
+        html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'');
+        slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px">项目 README（原文）· <a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a> · 浏览器可右键翻译成中文</p><div class="readme-body">'+html+'</div></div>';
+      }catch(e){slot.innerHTML='<div class="status">该项目没有 README，或加载被限流。</div>'}
+    };
     card.querySelector('.act-dl').onclick=async()=>{
+      const slot0=card.querySelector('.dl-slot');slot0.dataset.mode='dl';
       const slot=card.querySelector('.dl-slot');
       if(slot.innerHTML){slot.innerHTML='';return}
       slot.innerHTML='<div class="status">获取最新版中…</div>';
@@ -267,6 +284,8 @@ async function loadBoard(){
   try{const r=await fetch('data/repos.json');if(r.ok)boardData=await r.json()}catch(e){}
   try{const r=await fetch('data/trending.json');if(r.ok)trendingData=await r.json()}catch(e){}
   renderTabs(0);renderTrending();renderTrend();
+  const names=[...new Set([...allRepos(),...((trendingData&&trendingData.repos)||[])].map(r=>r.full_name))];
+  document.getElementById('suggest').innerHTML=names.map(n=>'<option value="'+esc(n)+'">').join('');
 }
 function renderTrending(){
   const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,25);
@@ -331,6 +350,63 @@ async function renderConfig(){
   ).join('')+'<p style="color:var(--muted);font-size:12px;margin-top:24px">配置建议为经验值，实际效果取决于模型大小与量化等级；模型权重版权与许可证归原作者，下载前请阅读项目许可证。</p>';
   bindCards($('#results'));
 }
+
+const MIRRORS=['https://gh-proxy.com/','https://gh-proxy.org/'];
+function relayLinks(raw){
+  const v=(raw||'').trim().replace(/^git clone\s+/,'').replace(/\.git$/,'');
+  const out=[];
+  const file=v.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/);
+  const repo=v.match(/^https:\/\/github\.com\/([^/]+)\/([^/#?]+)\/?$/);
+  const gh=v.match(/^https:\/\/(?:github\.com|raw\.githubusercontent\.com|objects\.githubusercontent\.com)\/.+$/);
+  if(file){
+    const [,u,r,ref,path]=file;
+    out.push(['GitHub 官方',v]);
+    out.push(['jsDelivr CDN','https://cdn.jsdelivr.net/gh/'+u+'/'+r+'@'+ref+'/'+path]);
+    out.push(['Statically CDN','https://cdn.statically.io/gh/'+u+'/'+r+'@'+ref+'/'+path]);
+    MIRRORS.forEach((m,i)=>out.push(['社区加速节点 '+(i+1),m+v]));
+  }else if(repo){
+    const full=repo[1]+'/'+repo[2];
+    out.push(['仓库主页','https://github.com/'+full]);
+    out.push(['最新版下载页','https://github.com/'+full+'/releases/latest']);
+    out.push(['源码 ZIP（main 分支）','https://github.com/'+full+'/archive/refs/heads/main.zip']);
+    out.push(['克隆命令（官方）','git clone https://github.com/'+full+'.git']);
+    MIRRORS.forEach((m,i)=>out.push(['克隆命令（加速节点 '+(i+1)+'）','git clone '+m+'https://github.com/'+full+'.git']));
+  }else if(gh){
+    out.push(['GitHub 官方',v]);
+    MIRRORS.forEach((m,i)=>out.push(['社区加速节点 '+(i+1),m+v]));
+  }
+  return out;
+}
+function relayRows(raw){
+  const links=relayLinks(raw);
+  if(!links.length)return '<div class="status">请粘贴 GitHub 链接：仓库地址、Release 下载链接、文件链接都可以。</div>';
+  return '<div class="dl">'+links.map(([label,url])=>
+    '<div class="asset"><span class="os-tag">'+label+'</span><span class="fn" title="'+esc(url)+'">'+esc(url)+'</span>'
+    +'<button class="btn act-copy2" data-url="'+esc(url)+'">复制</button>'
+    +(url.startsWith('http')?'<a class="btn btn-green" href="'+esc(url)+'" target="_blank" rel="noopener">打开</a>':'')
+    +'</div>').join('')+'</div>'
+    +'<p style="color:var(--muted);font-size:12px;margin-top:10px">加速节点为第三方社区服务，本站不存储、不转发文件；优先使用官方链接，下载后建议核对项目公布的哈希值。</p>';
+}
+function bindCopy(scope){
+  scope.querySelectorAll('.act-copy2').forEach(b=>b.onclick=()=>{
+    navigator.clipboard.writeText(b.dataset.url);
+    b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制',1500);});
+}
+function renderRelay(){
+  $('#results').innerHTML=
+    '<h2 style="font-size:20px;margin:20px 0 6px">🔗 GitHub 链接中转</h2>'
+    +'<p style="color:var(--muted);margin-bottom:14px">粘贴任意 GitHub 链接——仓库、Release 安装包、源码文件——一键生成官方链接、CDN 链接和社区加速链接，克隆命令也能加速。</p>'
+    +'<div class="bigsearch" style="margin:0;max-width:none"><input id="relayIn" placeholder="https://github.com/用户/仓库 或下载链接…"><button class="btn btn-green btn-lg" id="relayGo">生成中转链接</button></div>'
+    +'<div id="relayOut" style="margin-top:16px"></div>'
+    +'<h3 style="margin:28px 0 8px">常用场景</h3>'
+    +'<p style="color:var(--muted)">· 下载 Release 安装包太慢 → 粘贴下载链接，用加速节点<br>'
+    +'· git clone 拉不动 → 粘贴仓库地址，复制加速克隆命令<br>'
+    +'· 引用仓库里的 JS/CSS/图片 → 粘贴文件链接，用 jsDelivr CDN</p>';
+  const go=()=>{const o=document.getElementById('relayOut');
+    o.innerHTML=relayRows(document.getElementById('relayIn').value);bindCopy(o);};
+  document.getElementById('relayGo').onclick=go;
+  document.getElementById('relayIn').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+}
 function renderFavs(){
   const items=favs();
   $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">还没有收藏。看到喜欢的项目，点「☆ 收藏」就会出现在这里。</div>';
@@ -340,7 +416,7 @@ function renderTabs(on){
   $('#tabs').innerHTML=CATS.map((c,i)=>'<button class="tab'+(i===on?' on':'')+'" data-i="'+i+'">'+c[0]+'</button>').join('');
   $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     const c=CATS[+b.dataset.i];renderTabs(+b.dataset.i);
-    if(c[1]==='__trending')renderTrending();else if(c[1]==='__models')renderModels();else if(c[1]==='__config')renderConfig();else if(c[1]==='__fav')renderFavs();else if(c[1]===null)renderBoard();else search(c[1],true);});
+    if(c[1]==='__trending')renderTrending();else if(c[1]==='__relay')renderRelay();else if(c[1]==='__models')renderModels();else if(c[1]==='__config')renderConfig();else if(c[1]==='__fav')renderFavs();else if(c[1]===null)renderBoard();else search(c[1],true);});
 }
 function allRepos(){
   if(!boardData)return[];
@@ -381,14 +457,7 @@ $('#go').onclick=()=>search($('#q').value);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
-$('#linkgo').onclick=()=>{
-  const v=$('#linkin').value.trim();
-  const m=v.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/);
-  if(!m){$('#linkout').innerHTML='<div>请粘贴仓库内文件链接，形如 github.com/用户/仓库/blob/分支/文件路径</div>';return}
-  const js='https://cdn.jsdelivr.net/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4];
-  const st='https://cdn.statically.io/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4];
-  $('#linkout').innerHTML='<div>jsDelivr：<a href="'+js+'" target="_blank" rel="noopener">'+js+'</a></div><div>Statically：<a href="'+st+'" target="_blank" rel="noopener">'+st+'</a></div>';
-};
+$('#linkgo').onclick=()=>{const o=$('#linkout');o.innerHTML=relayRows($('#linkin').value);bindCopy(o)};
 
 function saveHistory(q){
   try{let h=JSON.parse(localStorage.getItem('lumina-history')||'[]');
