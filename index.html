@@ -802,7 +802,7 @@ async function checkMe(){
     const btn=document.getElementById('loginBtn');
     if(d.user){
       btn.innerHTML=(d.user.avatar?'<img src="'+d.user.avatar+'" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:6px">':'')+(d.member?'👑 ':'')+esc(d.user.name||d.user.username||d.user.email);
-      btn.onclick=openProfile;
+      btn.onclick=()=>location.href='me.html';
       document.getElementById('memberBtn').textContent=d.member?'👑 会员已开通':'👑 会员';
       // 收藏同步：云端与本地合并
       const fr=await fetchT(API_BASE+'/api/favorites',{credentials:'include'},6000);
