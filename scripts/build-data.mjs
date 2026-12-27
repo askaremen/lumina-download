@@ -9,26 +9,36 @@ const headers = { accept: "application/vnd.github+json", "user-agent": "lumina-d
 if (TOKEN) headers.authorization = `Bearer ${TOKEN}`;
 
 const CATEGORIES = [
-  { slug: "video-downloader", name: "视频下载", q: "video downloader" },
-  { slug: "ai-tools", name: "AI 工具", q: "ai tools" },
-  { slug: "windows-utility", name: "Windows 工具", q: "windows utility" },
-  { slug: "screen-recorder", name: "截图录屏", q: "screen recorder" },
-  { slug: "download-manager", name: "下载工具", q: "download manager" },
-  { slug: "pdf-tool", name: "PDF 工具", q: "pdf tool" },
-  { slug: "note-taking", name: "笔记工具", q: "note taking" },
+  { slug: "artificial-intelligence", name: "人工智能", q: "topic:artificial-intelligence stars:>3000" },
+  { slug: "machine-learning", name: "机器学习", q: "topic:machine-learning stars:>3000" },
+  { slug: "web-development", name: "Web 开发", q: "topic:web-development stars:>3000" },
+  { slug: "mobile", name: "移动应用", q: "topic:mobile stars:>3000" },
+  { slug: "game-development", name: "游戏开发", q: "topic:game-development stars:>3000" },
+  { slug: "data-science", name: "数据科学", q: "topic:data-science stars:>3000" },
+  { slug: "security", name: "网络安全", q: "topic:security stars:>3000" },
+  { slug: "devops", name: "DevOps", q: "topic:devops stars:>3000" },
+  { slug: "blockchain", name: "区块链", q: "topic:blockchain stars:>3000" },
+  { slug: "internet-of-things", name: "物联网", q: "topic:internet-of-things stars:>3000" },
+  { slug: "robotics", name: "机器人", q: "topic:robotics stars:>3000" },
+  { slug: "computer-vision", name: "计算机视觉", q: "topic:computer-vision stars:>3000" },
+  { slug: "database", name: "数据库", q: "topic:database stars:>3000" },
   { slug: "open-models", name: "开源模型", q: "large language model" },
-  { slug: "wallpaper", name: "壁纸", q: "wallpaper" },
 ];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function search(q, perPage = 10) {
-  const r = await fetch(
-    `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${perPage}`,
-    { headers });
-  if (!r.ok) throw new Error(`search ${q}: HTTP ${r.status}`);
-  return (await r.json()).items || [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const r = await fetch(
+      `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${perPage}`,
+      { headers });
+    if (r.ok) return (await r.json()).items || [];
+    if (r.status === 403 || r.status === 429) { await sleep(20000); continue; }
+    throw new Error(`search ${q}: HTTP ${r.status}`);
+  }
+  throw new Error(`search ${q}: rate limited`);
 }
 
 const BLOCK_RE = /nsfw|uncensored|porn|adult[-_ ]?(content|video|image)|xxx|hentai|erotic/i;
