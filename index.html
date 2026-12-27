@@ -156,14 +156,27 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <h2 style="font-size:20px">👑 光屿会员</h2>
       <button class="btn" id="modalClose">✕</button>
     </div>
-    <p style="color:var(--muted);margin:12px 0">登录后收藏跨设备同步；会员搜索不限流、收藏更新提醒、按配置推荐保存，与光屿壁纸站会员互通。</p>
-    <ul style="margin:0 0 16px 18px;color:var(--muted)">
-      <li>免费：搜索、下载、本地收藏，全部不限</li>
-      <li>登录：收藏同步、搜索历史同步</li>
-      <li>会员 ¥7/月 · ¥58/年：搜索加速不限流、更新提醒、无广告</li>
-    </ul>
-    <button class="btn btn-green" id="ghLogin" style="width:100%;padding:10px">用 GitHub 账号登录</button>
-    <p id="loginHint" style="color:var(--muted);font-size:12px;margin-top:12px"></p>
+    <p style="color:var(--muted);margin:12px 0">免费搜索下载不限；登录后收藏跨设备同步；会员 ¥7/月 · ¥58/年，搜索加速不限流、更新提醒、无广告，与光屿壁纸站互通。</p>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn btn-green" id="tabLogin" style="flex:1">邮箱登录</button>
+      <button class="btn" id="tabRegister" style="flex:1">注册账号</button>
+    </div>
+    <div id="formLogin">
+      <input id="liEmail" type="email" placeholder="邮箱" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+      <input id="liPass" type="password" placeholder="密码" style="width:100%;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+      <button class="btn btn-green" id="doLogin" style="width:100%;padding:10px">登录</button>
+    </div>
+    <div id="formRegister" style="display:none">
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input id="rgEmail" type="email" placeholder="邮箱（任意邮箱）" style="flex:1;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+        <button class="btn" id="sendCode">发验证码</button>
+      </div>
+      <input id="rgCode" placeholder="邮箱验证码" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+      <input id="rgName" placeholder="设置用户名" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+      <input id="rgPass" type="password" placeholder="设置密码（至少 6 位）" style="width:100%;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
+      <button class="btn btn-green" id="doRegister" style="width:100%;padding:10px">注册并登录</button>
+    </div>
+    <p id="loginHint" style="color:var(--muted);font-size:13px;margin-top:12px"></p>
   </div>
 </div>
 <footer>
@@ -539,13 +552,54 @@ function renderHistory(){
 }
 const modal=document.getElementById('modal');
 function openModal(){modal.style.display='flex';
-  document.getElementById('loginHint').textContent='用 GitHub 账号登录，收藏跨设备同步。会员开通：支付宝付款后联系站长手动开通（与光屿壁纸站互通）。';}
+  document.getElementById('loginHint').textContent='会员开通：支付宝付款后联系站长手动开通（与光屿壁纸站互通）。';}
 document.getElementById('loginBtn').onclick=openModal;
 document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openModal()};
 document.getElementById('modalClose').onclick=()=>modal.style.display='none';
 modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
-document.getElementById('ghLogin').onclick=()=>{
-  location.href=API_BASE+'/auth/github';};
+const hint=t=>document.getElementById('loginHint').textContent=t;
+function authTab(reg){
+  document.getElementById('formLogin').style.display=reg?'none':'';
+  document.getElementById('formRegister').style.display=reg?'':'none';
+  document.getElementById('tabLogin').className='btn'+(reg?'':' btn-green');
+  document.getElementById('tabRegister').className='btn'+(reg?' btn-green':'');
+}
+document.getElementById('tabLogin').onclick=()=>authTab(false);
+document.getElementById('tabRegister').onclick=()=>authTab(true);
+async function authPost(path,data){
+  const r=await fetchT(API_BASE+path,{method:'POST',credentials:'include',
+    headers:{'content-type':'application/json'},body:JSON.stringify(data)},10000);
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'请求失败');
+  return d;
+}
+document.getElementById('sendCode').onclick=async e=>{
+  const email=document.getElementById('rgEmail').value.trim();
+  if(!email)return hint('先填邮箱');
+  e.target.disabled=true;let n=60;e.target.textContent=n+'s';
+  const timer=setInterval(()=>{n--;e.target.textContent=n>0?n+'s':'发验证码';
+    if(n<=0){clearInterval(timer);e.target.disabled=false}},1000);
+  try{await authPost('/auth/code',{email});hint('验证码已发送到 '+email+'，10 分钟内有效，查收邮箱（含垃圾箱）')}
+  catch(err){hint(err.message);clearInterval(timer);e.target.disabled=false;e.target.textContent='发验证码'}
+};
+document.getElementById('doRegister').onclick=async()=>{
+  try{
+    await authPost('/auth/register',{
+      email:document.getElementById('rgEmail').value.trim(),
+      code:document.getElementById('rgCode').value.trim(),
+      username:document.getElementById('rgName').value.trim(),
+      password:document.getElementById('rgPass').value});
+    hint('注册成功，正在登录…');setTimeout(()=>location.reload(),600);
+  }catch(err){hint(err.message)}
+};
+document.getElementById('doLogin').onclick=async()=>{
+  try{
+    await authPost('/auth/login',{
+      email:document.getElementById('liEmail').value.trim(),
+      password:document.getElementById('liPass').value});
+    hint('登录成功');setTimeout(()=>location.reload(),600);
+  }catch(err){hint(err.message)}
+};
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
     e.preventDefault();document.getElementById('q').focus();}});
@@ -558,8 +612,8 @@ async function checkMe(){
     const d=await r.json();ME=d;
     const btn=document.getElementById('loginBtn');
     if(d.user){
-      btn.textContent=(d.member?'👑 ':'')+d.user.login;
-      btn.onclick=()=>{if(confirm('已登录为 '+d.user.login+(d.member?'（会员）':'')+'。确定要退出登录吗？'))
+      btn.textContent=(d.member?'👑 ':'')+d.user.username;
+      btn.onclick=()=>{if(confirm('已登录为 '+d.user.username+(d.member?'（会员）':'')+'。确定要退出登录吗？'))
         fetch(API_BASE+'/auth/logout',{credentials:'include'}).then(()=>location.reload())};
       document.getElementById('memberBtn').textContent=d.member?'👑 会员已开通':'👑 会员';
       // 收藏同步：云端与本地合并
