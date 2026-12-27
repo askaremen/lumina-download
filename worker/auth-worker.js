@@ -169,6 +169,43 @@ export default {
         return json({ ok: true });
       }
     }
+
+    // 中文翻译（Workers AI m2m100，KV 缓存）：POST {texts:[...]} -> {texts:[中文...]}
+    if (url.pathname === "/api/translate" && req.method === "POST") {
+      const texts = Array.isArray(body.texts) ? body.texts.slice(0, 30) : [];
+      const out = [];
+      for (const t of texts) {
+        const text = String(t || "").slice(0, 500);
+        if (!text || /[\u4e00-\u9fff]/.test(text)) { out.push(text); continue; }
+        const key = "tr:" + [...new TextEncoder().encode(text)].reduce((a, b) => (a * 31 + b) >>> 0, 7).toString(36);
+        let zh = await env.KV.get(key);
+        if (!zh) {
+          try {
+            const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text, source_lang: "en", target_lang: "zh" });
+            zh = (r && r.translated_text) || text;
+            await env.KV.put(key, zh, { expirationTtl: 86400 * 90 });
+          } catch (e) { zh = text; }
+        }
+        out.push(zh);
+      }
+      return json({ texts: out });
+    }
+    // README 代理（带 token + 缓存，解决国内直连失败）
+    if (url.pathname === "/api/readme") {
+      const repo = url.searchParams.get("repo") || "";
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400);
+      const cacheKey = new Request("https://cache.lumina/readme?repo=" + repo);
+      const cache = caches.default;
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+      const headers = { accept: "application/vnd.github.html+json", "user-agent": "lumina-download" };
+      if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+      const r = await fetch(`https://api.github.com/repos/${repo}/readme`, { headers });
+      const resp = new Response(await r.text(), { status: r.status,
+        headers: { "content-type": "text/html; charset=utf-8", ...cors, "cache-control": "public, max-age=3600" } });
+      if (r.ok) await cache.put(cacheKey, resp.clone());
+      return resp;
+    }
     // 管理员开通会员（手动确认收款后）
     if (url.pathname === "/api/admin/member" && req.method === "POST") {
       if (req.headers.get("x-admin-secret") !== env.ADMIN_SECRET) return json({ error: "forbidden" }, 403);
