@@ -161,7 +161,6 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
     <div style="display:flex;gap:8px;margin-bottom:14px">
       <button class="btn btn-green" id="tabLogin" style="flex:1">邮箱登录</button>
       <button class="btn" id="tabRegister" style="flex:1">注册账号</button>
-      <button class="btn" id="tabMember" style="flex:1;color:#e3b341">👑 会员套餐</button>
     </div>
     <div id="formLogin">
       <input id="liEmail" type="email" placeholder="邮箱" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
@@ -178,7 +177,18 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <input id="rgPass" type="password" placeholder="设置密码（至少 8 位）" style="width:100%;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
       <button class="btn btn-green" id="doRegister" style="width:100%;padding:10px">注册并登录</button>
     </div>
-    <div id="formMember" style="display:none">
+    <p id="loginHint" style="color:var(--muted);font-size:13px;margin-top:12px"></p>
+  </div>
+</div>
+
+<div id="memberModal" style="display:none;position:fixed;inset:0;background:rgba(1,4,9,.7);z-index:50;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:12px;max-width:440px;width:100%;padding:28px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="font-size:20px">👑 光屿会员</h2>
+      <button class="btn" id="memberClose">✕</button>
+    </div>
+    <p style="color:var(--muted);margin:12px 0">免费搜索下载不限；会员搜索加速不限流、更新提醒、无广告，与光屿壁纸站互通。</p>
+    <div id="formMember">
       <p id="memberStatus" style="margin-bottom:12px"></p>
       <div style="display:flex;gap:10px;margin-bottom:14px">
         <div style="flex:1;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
@@ -199,7 +209,6 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       · 与光屿壁纸站会员互通，一份钱两站用</p>
       <p style="color:var(--muted);margin-top:12px;line-height:1.8">开通方式：支付宝扫码付款（与<a href="https://guangyulumina.dpdns.org/" target="_blank" rel="noopener">光屿壁纸站</a>同一收款码，在壁纸站会员页扫码），付款备注填你的注册邮箱；付完通过<a href="https://github.com/askaremen/lumina-download/issues" target="_blank" rel="noopener">站长联系方式</a>告知邮箱，手动开通。免费搜索下载不受影响。</p>
     </div>
-    <p id="loginHint" style="color:var(--muted);font-size:13px;margin-top:12px"></p>
   </div>
 </div>
 <footer>
@@ -620,27 +629,27 @@ const modal=document.getElementById('modal');
 function openModal(){modal.style.display='flex';
   document.getElementById('loginHint').textContent='会员开通：支付宝付款后联系站长手动开通（与光屿壁纸站互通）。';}
 document.getElementById('loginBtn').onclick=openModal;
-document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openModal();authTab('member')};
+document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openMember()};
+document.getElementById('memberClose').onclick=()=>document.getElementById('memberModal').style.display='none';
+document.getElementById('memberModal').addEventListener('click',e=>{if(e.target.id==='memberModal')e.target.style.display='none'});
 document.getElementById('modalClose').onclick=()=>modal.style.display='none';
 modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
 const hint=t=>document.getElementById('loginHint').textContent=t;
 function authTab(which){
   document.getElementById('formLogin').style.display=which==='login'?'':'none';
   document.getElementById('formRegister').style.display=which==='register'?'':'none';
-  document.getElementById('formMember').style.display=which==='member'?'':'none';
   document.getElementById('tabLogin').className='btn'+(which==='login'?' btn-green':'');
   document.getElementById('tabRegister').className='btn'+(which==='register'?' btn-green':'');
-  document.getElementById('tabMember').className='btn'+(which==='member'?' btn-green':'');
-  if(which==='member'){
-    const st=document.getElementById('memberStatus');
-    if(ME&&ME.user&&ME.member)st.innerHTML='👑 你已是会员'+(ME.member_until?'，到期 '+new Date(ME.member_until).toLocaleDateString('zh-CN'):'');
-    else if(ME&&ME.user)st.textContent='你已登录（'+ME.user.username+'），还不是会员，选个套餐开通吧。';
-    else st.textContent='先登录/注册账号，再开通会员。';
-  }
+}
+function openMember(){
+  const st=document.getElementById('memberStatus');
+  if(ME&&ME.user&&ME.member)st.innerHTML='👑 你已是会员'+(ME.member_until?'，到期 '+new Date(ME.member_until).toLocaleDateString('zh-CN'):'');
+  else if(ME&&ME.user)st.textContent='你已登录（'+(ME.user.name||ME.user.username||ME.user.email)+'），还不是会员，选个套餐开通吧。';
+  else st.textContent='开通前请先登录/注册账号（点右上角登录）。';
+  document.getElementById('memberModal').style.display='flex';
 }
 document.getElementById('tabLogin').onclick=()=>authTab('login');
 document.getElementById('tabRegister').onclick=()=>authTab('register');
-document.getElementById('tabMember').onclick=()=>authTab('member');
 async function authPost(path,data){
   const r=await fetchT(API_BASE+path,{method:'POST',credentials:'include',
     headers:{'content-type':'application/json'},body:JSON.stringify(data)},10000);
@@ -687,8 +696,8 @@ async function checkMe(){
     const d=await r.json();ME=d;
     const btn=document.getElementById('loginBtn');
     if(d.user){
-      btn.textContent=(d.member?'👑 ':'')+d.user.username;
-      btn.onclick=()=>{if(confirm('已登录为 '+d.user.username+(d.member?'（会员）':'')+'。确定要退出登录吗？'))
+      btn.textContent=(d.member?'👑 ':'')+(d.user.name||d.user.username||d.user.email);
+      btn.onclick=()=>{if(confirm('已登录为 '+(d.user.name||d.user.username||d.user.email)+(d.member?'（会员）':'')+'。确定要退出登录吗？'))
         fetch(API_BASE+'/auth/logout',{credentials:'include'}).then(()=>location.reload())};
       document.getElementById('memberBtn').textContent=d.member?'👑 会员已开通':'👑 会员';
       // 收藏同步：云端与本地合并
