@@ -31,6 +31,8 @@ async function search(q, perPage = 10) {
   return (await r.json()).items || [];
 }
 
+const BLOCK_RE = /nsfw|uncensored|porn|adult[-_ ]?(content|video|image)|xxx|hentai|erotic/i;
+const clean = (items) => items.filter(r => !BLOCK_RE.test(`${r.full_name} ${r.description || ''} ${(r.topics || []).join(' ')}`));
 const pick = (r) => ({
   full_name: r.full_name,
   name: r.name,
@@ -82,7 +84,7 @@ const categories = [];
 const urls = [`${BASE}/`];
 let total = 0;
 for (const cat of CATEGORIES) {
-  const items = (await search(cat.q)).map(pick);
+  const items = clean(await search(cat.q, 14)).slice(0, 10).map(pick);
   categories.push({ key: cat.slug, name: cat.name, repos: items });
   for (const repo of items) {
     const file = `p/${repo.full_name.replace("/", "-")}.html`;
@@ -96,7 +98,7 @@ for (const cat of CATEGORIES) {
 // 今日热门：近 7 天新建、星数最高的项目（GitHub 无官方 Trending API，用官方搜索 API 近似）
 const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
 try {
-  const trending = (await search(`created:>${since}`, 25)).map(pick);
+  const trending = clean(await search(`created:>${since}`, 40)).slice(0, 25).map(pick);
   writeFileSync("data/trending.json",
     JSON.stringify({ updated_at: new Date().toISOString(), since, repos: trending }, null, 2));
   console.log("trending", trending.length);
