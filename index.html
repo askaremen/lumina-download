@@ -304,8 +304,10 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +((r.license&&r.license.spdx_id?r.license.spdx_id:r.license)?'<span>⚖ '+esc(r.license.spdx_id||r.license)+'</span>':'')+'</div>'
    +'<div class="actions"><button class="btn btn-green act-dl">⬇ 查看下载</button>'
    +'<button class="btn act-fav">'+(isFav(r.full_name)?'★ 已收藏':'☆ 收藏')+'</button>'
-   +'<button class="btn act-clone">复制 clone 命令</button>'
+   +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
    +'<button class="btn act-readme">项目介绍</button>'
+   +'<button class="btn act-cmp">⚖ 对比</button>'
+   +'<button class="btn act-follow">'+(isFollow(r.full_name)?'🔔 已关注':'🔔 关注更新')+'</button>'
    +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
    +'<div class="dl-slot"></div></article>';
 }
@@ -333,8 +335,18 @@ function bindCards(scope){
       if(isFav(full)){list=list.filter(r=>r.full_name!==full);e.target.textContent='☆ 收藏'}
       else{const r=REPO_MAP[full];if(r)list.unshift(r);e.target.textContent='★ 已收藏'}
       localStorage.setItem('lumina-favs',JSON.stringify(list.slice(0,100)));syncFavs();};
+    card.querySelector('.act-cmp').onclick=()=>toggleCompare(full);
+    card.querySelector('.act-follow').onclick=async e=>{
+      let list=follows();
+      if(isFollow(full)){list=list.filter(x=>x.full!==full);e.target.textContent='🔔 关注更新'}
+      else{
+        let tag='';try{const rr=await fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},6000);
+          if(rr.ok)tag=(await rr.json()).tag_name||''}catch(err){}
+        list.unshift({full,tag,ts:Date.now()});e.target.textContent='🔔 已关注';
+        alert('已关注 '+full+(tag?'（当前 '+tag+'）':'')+'，有新版本时打开网站会提醒你。');}
+      localStorage.setItem('lumina-follows',JSON.stringify(list.slice(0,50)));};
     card.querySelector('.act-clone').onclick=e=>{
-      navigator.clipboard.writeText('git clone https://github.com/'+full+'.git');
+      navigator.clipboard.writeText(e.shiftKey?'git clone https://gh-proxy.com/https://github.com/'+full+'.git':'git clone https://github.com/'+full+'.git');
       e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='复制 clone 命令',1500);};
     card.querySelector('.act-readme').onclick=async()=>{
       const slot=card.querySelector('.dl-slot');
@@ -365,7 +377,7 @@ function bindCards(scope){
         const osList=['全部',...new Set(assets.map(a=>osOf(a.name)))];
         slot.innerHTML='<div class="dl"><div class="dl-head"><b>最新版 '+esc(rel.tag_name)+'</b><span style="color:var(--muted);font-size:12px">'+fmtDate(rel.published_at)+' 发布 · GitHub 官方直链</span>'
           +'<div class="osfilter">'+osList.map((o,i)=>'<button class="osf'+(i?'':' on')+'" data-os="'+o+'">'+o+'</button>').join('')+'</div></div>'
-          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'">'+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速下载</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a></div>').join('')
+          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'"'+(osOf(a.name)===MY_OS?' style="background:rgba(35,134,54,.12);border-radius:6px"':'')+'>'+(osOf(a.name)===MY_OS?'<span class="os-tag" style="color:#3fb950;border-color:#238636">⭐ 推荐你下载这个</span>':'')+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速下载</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a></div>').join('')
           +'<div class="asset">'+fileSvg+'<a class="fn" href="'+esc(rel.zipball_url)+'">Source code (zip)</a><span class="sz">源码</span></div></div>';
         slot.querySelectorAll('.act-copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.url);b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制链接',1500)});
         slot.querySelectorAll('.osf').forEach(b=>b.onclick=()=>{
@@ -787,7 +799,56 @@ document.getElementById('pfAvatarFile').onchange=e=>{
       const r=await fetchT(API_BASE+'/api/avatar',{method:'POST',credentials:'include',
         headers:{'content-type':'application/json'},body:JSON.stringify({data})},15000);
       if(!r.ok)throw new Error('上传失败');
-      ME.user.avatar=data;openProfile();checkMe();
+      ME.user.avatar=data;openProfile();
+const MY_OS=/Windows/.test(navigator.userAgent)?'Windows':/Mac/.test(navigator.userAgent)?'macOS':/Android/.test(navigator.userAgent)?'Android':/Linux/.test(navigator.userAgent)?'Linux':'通用';
+function follows(){try{return JSON.parse(localStorage.getItem('lumina-follows')||'[]')}catch(e){return[]}}
+function isFollow(f){return follows().some(x=>x.full===f)}
+let CMP=[];
+function toggleCompare(full){
+  if(CMP.includes(full))CMP=CMP.filter(x=>x!==full);
+  else{if(CMP.length>=3){alert('最多对比 3 个项目');return}CMP.push(full)}
+  renderCompare();
+}
+function renderCompare(){
+  let bar=document.getElementById('cmpBar');
+  if(!bar){bar=document.createElement('div');bar.id='cmpBar';
+    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#161b22;border-top:1px solid var(--border);z-index:60;padding:14px 18px;max-height:55vh;overflow-y:auto';
+    document.body.appendChild(bar);}
+  if(!CMP.length){bar.remove();return}
+  const rows=CMP.map(f=>REPO_MAP[f]).filter(Boolean);
+  const cell=(label,fn)=>'<tr><td style="color:var(--muted);padding:6px 10px">'+label+'</td>'+rows.map(r=>'<td style="padding:6px 10px">'+fn(r)+'</td>').join('')+'</tr>';
+  bar.innerHTML='<div style="max-width:1100px;margin:0 auto"><div style="display:flex;justify-content:space-between"><b>⚖ 项目对比（'+rows.length+'/3）</b><button class="btn" onclick="CMP=[];renderCompare()">关闭</button></div>'
+   +'<table style="width:100%;border-collapse:collapse;margin-top:8px">'
+   +cell('项目',r=>'<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a>')
+   +cell('中文备注',r=>'📌 '+esc(noteOf(r)))
+   +cell('星标',r=>'★ '+fmtStars(r.stargazers_count))
+   +cell('语言',r=>esc(r.language||'-'))
+   +cell('许可证',r=>esc((r.license&&(r.license.spdx_id||r.license))||'-'))
+   +cell('最近更新',r=>fmtDate(r.updated_at||r.pushed_at))
+   +'</table></div>';
+}
+async function checkFollowUpdates(){
+  const list=follows();if(!list.length)return;
+  const news=[];
+  for(const f of list.slice(0,10)){
+    try{const r=await fetchT('https://api.github.com/repos/'+f.full+'/releases/latest',{},6000);
+      if(r.ok){const rel=await r.json();
+        if(f.tag&&rel.tag_name&&rel.tag_name!==f.tag)news.push(f.full+' 更新到 '+rel.tag_name);
+        f.tag=rel.tag_name||f.tag;}
+    }catch(e){}
+  }
+  localStorage.setItem('lumina-follows',JSON.stringify(list));
+  if(news.length){
+    const bar=document.createElement('div');
+    bar.style.cssText='position:fixed;top:70px;right:16px;background:#161b22;border:1px solid #238636;border-radius:10px;padding:14px 18px;z-index:70;max-width:340px';
+    bar.innerHTML='🔔 <b>关注的项目有新版本</b><br>'+news.map(esc).join('<br>')
+      +'<br><button class="btn" style="margin-top:8px" onclick="this.parentElement.remove()">知道了</button>';
+    document.body.appendChild(bar);
+  }
+}
+setTimeout(checkFollowUpdates,3000);
+
+checkMe();
     }catch(err){alert(err.message)}
   };
   img.src=URL.createObjectURL(file);
