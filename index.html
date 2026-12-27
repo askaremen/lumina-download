@@ -22,10 +22,10 @@ nav{display:flex;gap:16px;margin-left:auto;white-space:nowrap}
 nav a{color:var(--text);font-weight:600;font-size:14px}
 @media(max-width:760px){nav{display:none}.hsearch{max-width:none}}
 .hero{border-bottom:1px solid var(--border2);background:radial-gradient(900px 320px at 50% -80px,rgba(56,139,253,.16),transparent 65%)}
-.hero-in{max-width:1012px;margin:0 auto;padding:56px 16px 40px;text-align:center}
+.hero-in{max-width:1280px;margin:0 auto;padding:56px 16px 40px;text-align:center}
 .hero h1{font-size:40px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
-.hero p{color:var(--muted);font-size:17px;margin:14px auto 26px;max-width:640px}
-.bigsearch{display:flex;gap:8px;max-width:680px;margin:0 auto}
+.hero p{color:var(--muted);font-size:17px;margin:14px auto 26px;max-width:760px}
+.bigsearch{display:flex;gap:8px;max-width:760px;margin:0 auto}
 .bigsearch input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px 14px;font-size:16px;outline:none;min-width:0}
 .bigsearch input:focus{border-color:#1f6feb;box-shadow:0 0 0 3px rgba(31,111,235,.3)}
 .btn{background:var(--btn);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 16px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-block}
@@ -36,10 +36,10 @@ nav a{color:var(--text);font-weight:600;font-size:14px}
 .hot{margin-top:16px;color:var(--muted);font-size:13px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
 .chip{border:1px solid var(--border);border-radius:999px;padding:2px 12px;color:var(--link);cursor:pointer;background:transparent;font-size:13px}
 .chip:hover{background:var(--accent-bg)}
-.wrap{max-width:1012px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:32px}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border2);margin-bottom:4px;overflow-x:auto}
-.tab{padding:8px 14px;color:var(--text);cursor:pointer;border:0;background:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--border2);margin-bottom:4px}
+.tab{padding:8px 11px;color:var(--text);cursor:pointer;border:0;background:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab:hover{border-bottom-color:var(--border)}
 .tab.on{font-weight:600;border-bottom-color:#f78166}
 .repo{padding:20px 0;border-bottom:1px solid var(--border2)}
@@ -48,7 +48,7 @@ nav a{color:var(--text);font-weight:600;font-size:14px}
 .repo-name{font-size:18px;font-weight:600}
 .repo-name .owner{font-weight:400}
 .public{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:0 7px;line-height:18px}
-.repo-desc{color:var(--muted);margin:6px 0 8px;max-width:640px}
+.repo-desc{color:var(--muted);margin:6px 0 8px;max-width:820px}
 .topics{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .topic{background:var(--topic-bg);color:var(--link);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:500;cursor:pointer;border:0}
 .topic:hover{background:#1f6feb;color:#fff}
@@ -80,7 +80,7 @@ nav a{color:var(--text);font-weight:600;font-size:14px}
 .linkout{font-size:13px;word-break:break-all}
 .linkout div{padding:6px 0;border-bottom:1px solid var(--border2)}
 footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
-.foot-in{max-width:1012px;margin:0 auto;padding:28px 16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.foot-in{max-width:1280px;margin:0 auto;padding:28px 16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -95,6 +95,8 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
     <a href="#trending">榜单</a>
     <a href="#linktool">链接工具</a>
     <a href="https://guangyulumina.dpdns.org/?ref=ghsearch" target="_blank" rel="noopener">光屿壁纸</a>
+    <a href="#" id="memberBtn" style="color:#e3b341">👑 会员</a>
+    <button class="btn" id="loginBtn">登录</button>
   </nav>
 </header>
 
@@ -113,12 +115,13 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <button class="chip" data-q="ai tools">AI 工具</button>
       <button class="chip" data-q="download manager">下载工具</button>
     </div>
+    <div class="hot" id="history"></div>
   </div>
 </section>
 
 <div class="wrap" id="discover">
   <main>
-    <div class="tabs" id="tabs"></div>
+    <div style="display:flex;align-items:center;gap:8px"><div class="tabs" id="tabs" style="flex:1"></div><select id="sortSel" class="btn" style="padding:4px 8px"><option value="stars">按星数</option><option value="updated">最近更新</option></select></div>
     <div id="results"><div class="status">加载榜单中…</div></div>
   </main>
   <aside class="side">
@@ -131,6 +134,10 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <p>6000+ 高清壁纸免费下载，动漫、风景、美图每日更新。</p>
       <p style="margin-top:10px"><a class="btn" href="https://guangyulumina.dpdns.org/?ref=ghsearch" target="_blank" rel="noopener">去看看 →</a></p>
     </div>
+    <div class="box">
+      <h3>新手下载指南</h3>
+      <p>Windows 选 <b>.exe / .msi</b>，Mac 选 <b>.dmg</b>，安卓选 <b>.apk</b>，Linux 选 <b>.deb / .AppImage</b>；zip/tar.gz 多为源码。只从项目官方 Release 下载，安装前看一眼许可证。</p>
+    </div>
     <div class="box linktool" id="linktool">
       <h3>GitHub 链接工具</h3>
       <p style="margin-bottom:10px">粘贴仓库内文件链接，生成 CDN 加速链接（20MB 内）。</p>
@@ -141,6 +148,23 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
   </aside>
 </div>
 
+
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(1,4,9,.7);z-index:50;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:12px;max-width:440px;width:100%;padding:28px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="font-size:20px">👑 光屿会员</h2>
+      <button class="btn" id="modalClose">✕</button>
+    </div>
+    <p style="color:var(--muted);margin:12px 0">登录后收藏跨设备同步；会员搜索不限流、收藏更新提醒、按配置推荐保存，与光屿壁纸站会员互通。</p>
+    <ul style="margin:0 0 16px 18px;color:var(--muted)">
+      <li>免费：搜索、下载、本地收藏，全部不限</li>
+      <li>登录：收藏同步、搜索历史同步</li>
+      <li>会员 ¥7/月 · ¥58/年：搜索加速不限流、更新提醒、无广告</li>
+    </ul>
+    <button class="btn btn-green" id="ghLogin" style="width:100%;padding:10px">用 GitHub 账号登录</button>
+    <p id="loginHint" style="color:var(--muted);font-size:12px;margin-top:12px"></p>
+  </div>
+</div>
 <footer>
   <div class="foot-in">
     <span>© 光屿开源下载 · 第三方便利工具，与 GitHub 官方无关</span>
@@ -151,6 +175,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
 </footer>
 
 <script>
+const API_BASE=''; // 后端 Worker 地址，部署后填入，登录/会员/搜索加速随之开启
 const $=s=>document.querySelector(s);
 const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANG={'Python':'#3572A5','JavaScript':'#f1e05a','TypeScript':'#3178c6','Go':'#00ADD8','Rust':'#dea584','C++':'#f34b7d','C':'#555','C#':'#178600','Java':'#b07219','Kotlin':'#A97BFF','Swift':'#F05138','Shell':'#89e051','HTML':'#e34c26','CSS':'#663399','Vue':'#41b883','Dart':'#00B4AB','Ruby':'#701516','PHP':'#4F5D95'};
@@ -168,6 +193,8 @@ function osOf(name){const n=name.toLowerCase();
   if(/\.(deb|rpm|appimage)$|linux/.test(n))return'Linux';
   return'其他';}
 const REPO_MAP={};
+const BLOCK_RE=/nsfw|uncensored|porn|adult[-_ ]?(content|video|image)|xxx|hentai|erotic/i;
+function clean(items){return (items||[]).filter(r=>!BLOCK_RE.test((r.full_name||'')+' '+(r.description||'')+' '+((r.topics||[]).join(' '))))}
 function repoCard(r){REPO_MAP[r.full_name]=r;
   const parts=r.full_name.split('/');const owner=parts[0],name=parts.slice(1).join('/');
   const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(t)+'</button>').join('');
@@ -215,6 +242,7 @@ function bindCards(scope){
           +'<div class="osfilter">'+osList.map((o,i)=>'<button class="osf'+(i?'':' on')+'" data-os="'+o+'">'+o+'</button>').join('')+'</div></div>'
           +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'">'+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">下载</a></div>').join('')
           +'<div class="asset">'+fileSvg+'<a class="fn" href="'+esc(rel.zipball_url)+'">Source code (zip)</a><span class="sz">源码</span></div></div>';
+        slot.querySelectorAll('.act-copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.url);b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制链接',1500)});
         slot.querySelectorAll('.osf').forEach(b=>b.onclick=()=>{
           slot.querySelectorAll('.osf').forEach(x=>x.classList.toggle('on',x===b));
           slot.querySelectorAll('.asset[data-os]').forEach(row=>row.style.display=(b.dataset.os==='全部'||row.dataset.os===b.dataset.os)?'':'none');});
@@ -223,6 +251,17 @@ function bindCards(scope){
       }};
   });
 }
+
+const ZH_MAP={'视频下载':'video downloader','下载视频':'video downloader','截图':'screenshot','录屏':'screen recorder','翻译':'translator','压缩':'file compression','解压':'archive extractor','播放器':'media player','音乐':'music player','壁纸':'wallpaper','笔记':'note taking','远程桌面':'remote desktop','密码管理':'password manager','浏览器':'web browser','修图':'image editor','图片处理':'image editor','办公':'office suite','下载工具':'download manager','大模型':'large language model','模型':'llm','画图':'stable diffusion','语音转文字':'speech to text','字幕':'subtitle','爬虫':'web scraper','游戏':'game','模拟器':'emulator','清理':'system cleaner','文件管理':'file manager','终端':'terminal','代码编辑器':'code editor','聊天':'chat app','邮箱':'email client','日历':'calendar app','待办':'todo app','思维导图':'mind map','流程图':'diagram editor','电子书':'ebook reader','漫画':'manga reader','直播':'live streaming','录音':'audio recorder','剪辑':'video editor','视频剪辑':'video editor','数据恢复':'data recovery','局域网':'lan file transfer','投屏':'screen mirroring'};
+function mapQuery(q){
+  if(!/[\u4e00-\u9fff]/.test(q))return q;
+  let out=q;
+  for(const k of Object.keys(ZH_MAP).sort((a,b)=>b.length-a.length))
+    out=out.split(k).join(' '+ZH_MAP[k]+' ');
+  out=out.replace(/[\u4e00-\u9fff]+/g,' ').replace(/\s+/g,' ').trim();
+  return out||q;
+}
+let SORT='stars';
 let boardData=null,trendingData=null;
 async function loadBoard(){
   try{const r=await fetch('data/repos.json');if(r.ok)boardData=await r.json()}catch(e){}
@@ -230,7 +269,7 @@ async function loadBoard(){
   renderTabs(0);renderTrending();renderTrend();
 }
 function renderTrending(){
-  const items=(trendingData&&trendingData.repos)||allRepos().slice(0,25);
+  const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,25);
   const when=trendingData?('更新于 '+fmtDate(trendingData.updated_at)+' · 近 7 天新建项目按星数排序'):'';
   $('#results').innerHTML=(when?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">'+when+'</p>':'')
     +(items.length?items.map(repoCard).join(''):'<div class="status">暂无热门数据，直接搜索试试。</div>');
@@ -241,9 +280,9 @@ async function renderModels(){
   $('#results').innerHTML='<div class="status">加载最新开源模型中…</div>';
   const since=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   try{
-    const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent('llm created:>'+since)+'&sort=stars&order=desc&per_page=20');
+    const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent('llm created:>'+since)+'&sort='+SORT+'&order=desc&per_page=20');
     if(res.status===403)throw new Error('rate');
-    const items=(await res.json()).items||[];
+    const items=clean((await res.json()).items||[]);
     $('#results').innerHTML='<p style="color:var(--muted);font-size:12px;padding:12px 0 0">近 30 天新发布、星数最高的开源大模型项目 · 模型权重请到项目原页按其许可证下载</p>'
       +items.map(repoCard).join('');
     bindCards($('#results'));
@@ -315,20 +354,23 @@ function renderBoard(){
   bindCards($('#results'));
 }
 function renderTrend(){
-  const items=((trendingData&&trendingData.repos)||allRepos()).slice(0,8);
+  const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,8);
   if(items.length)$('#trend').innerHTML=items.map(r=>'<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a><br><span class="stars">★ '+fmtStars(r.stargazers_count)+(r.language?' · '+esc(r.language):'')+'</span></li>').join('');
 }
 async function search(q,fromTab){
   q=(q||'').trim();if(!q)return;
+  const rawQ=q;q=mapQuery(q);
   $('#q').value=q;$('#hq').value=q;
   if(!fromTab)renderTabs(-1);
   $('#results').innerHTML='<div class="status">搜索中…</div>';
   try{
-    const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort=stars&order=desc&per_page=20');
+    const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort='+SORT+'&order=desc&per_page=20');
     if(res.status===403)throw new Error('rate');
     const data=await res.json();
-    const items=data.items||[];
-    $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">没搜到，换个关键词试试。</div>';
+    const items=clean(data.items||[]);
+    $('#results').innerHTML=(rawQ!==q?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">已把「'+esc(rawQ)+'」转换为英文搜索词：'+esc(q)+'</p>':'')
+      +(items.length?items.map(repoCard).join(''):'<div class="status">没搜到，换个关键词试试。</div>');
+    saveHistory(rawQ);
     bindCards($('#results'));
     document.getElementById('discover').scrollIntoView({behavior:'smooth'});
   }catch(e){
@@ -347,6 +389,33 @@ $('#linkgo').onclick=()=>{
   const st='https://cdn.statically.io/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4];
   $('#linkout').innerHTML='<div>jsDelivr：<a href="'+js+'" target="_blank" rel="noopener">'+js+'</a></div><div>Statically：<a href="'+st+'" target="_blank" rel="noopener">'+st+'</a></div>';
 };
+
+function saveHistory(q){
+  try{let h=JSON.parse(localStorage.getItem('lumina-history')||'[]');
+  h=[q,...h.filter(x=>x!==q)].slice(0,6);
+  localStorage.setItem('lumina-history',JSON.stringify(h));renderHistory();}catch(e){}
+}
+function renderHistory(){
+  let h=[];try{h=JSON.parse(localStorage.getItem('lumina-history')||'[]')}catch(e){}
+  const el=document.getElementById('history');
+  if(el)el.innerHTML=h.length?('最近搜过：'+h.map(x=>'<button class="chip" data-q="'+esc(x)+'">'+esc(x)+'</button>').join('')):'';
+  if(el)el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+}
+const modal=document.getElementById('modal');
+function openModal(){modal.style.display='flex';
+  document.getElementById('loginHint').textContent=API_BASE?'':'登录与在线支付正在开通中；现在收藏与搜索历史保存在本机浏览器，全部功能免费可用。想提前开通会员可通过仓库 Issues 联系站长。';}
+document.getElementById('loginBtn').onclick=openModal;
+document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openModal()};
+document.getElementById('modalClose').onclick=()=>modal.style.display='none';
+modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
+document.getElementById('ghLogin').onclick=()=>{
+  if(API_BASE)location.href=API_BASE+'/auth/github';
+  else document.getElementById('loginHint').textContent='登录开通中，敬请期待。当前收藏保存在本机，不影响使用。';};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault();document.getElementById('q').focus();}});
+renderHistory();
+document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;const q=document.getElementById('q').value;if(q)search(q)};
 loadBoard();
 </script>
 </body>
