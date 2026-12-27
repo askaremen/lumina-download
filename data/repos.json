@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:47:04.441Z",
+  "updated_at": "2026-12-27T11:49:01.782Z",
   "categories": [
     {
       "key": "video-downloader",
@@ -11,8 +11,8 @@
           "html_url": "https://github.com/yt-dlp/yt-dlp",
           "description": "A feature-rich command-line audio/video downloader",
           "language": "Python",
-          "stargazers_count": 218737,
-          "updated_at": "2026-12-27T11:46:07Z",
+          "stargazers_count": 218738,
+          "updated_at": "2026-12-27T11:48:43Z",
           "pushed_at": "2026-12-26T23:39:35Z",
           "topics": [
             "cli",
@@ -1311,8 +1311,8 @@
           "html_url": "https://github.com/microsoft/markitdown",
           "description": "Python tool for converting files and office documents to Markdown.",
           "language": "Python",
-          "stargazers_count": 204735,
-          "updated_at": "2026-12-27T11:44:45Z",
+          "stargazers_count": 204736,
+          "updated_at": "2026-12-27T11:47:42Z",
           "pushed_at": "2026-12-14T08:12:46Z",
           "topics": [
             "autogen",
@@ -1378,7 +1378,7 @@
           "language": "Kotlin",
           "stargazers_count": 16299,
           "updated_at": "2026-12-27T11:30:37Z",
-          "pushed_at": "2026-12-27T11:27:46Z",
+          "pushed_at": "2026-12-27T11:48:01Z",
           "topics": [
             "ai",
             "android",
@@ -1799,6 +1799,207 @@
       ]
     },
     {
+      "key": "open-models",
+      "name": "开源模型",
+      "repos": [
+        {
+          "full_name": "mlabonne/llm-course",
+          "name": "llm-course",
+          "html_url": "https://github.com/mlabonne/llm-course",
+          "description": "Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks.",
+          "language": null,
+          "stargazers_count": 85990,
+          "updated_at": "2026-12-27T11:35:29Z",
+          "pushed_at": "2026-02-05T13:09:26Z",
+          "topics": [
+            "course",
+            "large-language-models",
+            "llm",
+            "machine-learning",
+            "roadmap"
+          ],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "sgl-project/sglang",
+          "name": "sglang",
+          "html_url": "https://github.com/sgl-project/sglang",
+          "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+          "language": "Python",
+          "stargazers_count": 40235,
+          "updated_at": "2026-12-27T11:08:48Z",
+          "pushed_at": "2026-12-27T11:46:12Z",
+          "topics": [
+            "attention",
+            "blackwell",
+            "cuda",
+            "deepseek",
+            "diffusion",
+            "glm",
+            "gpt-oss",
+            "inference",
+            "llama",
+            "llm",
+            "minimax",
+            "moe",
+            "qwen",
+            "qwen-image",
+            "reinforcement-learning",
+            "transformer",
+            "vlm",
+            "wan"
+          ],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "lm-sys/FastChat",
+          "name": "FastChat",
+          "html_url": "https://github.com/lm-sys/FastChat",
+          "description": "An open platform for training, serving, and evaluating large language models. Release repo for Vicuna and Chatbot Arena.",
+          "language": "Python",
+          "stargazers_count": 39552,
+          "updated_at": "2026-12-27T10:28:15Z",
+          "pushed_at": "2026-05-01T00:25:53Z",
+          "topics": [],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "HandsOnLLM/Hands-On-Large-Language-Models",
+          "name": "Hands-On-Large-Language-Models",
+          "html_url": "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models",
+          "description": "Official code repo for the O'Reilly Book - \"Hands-On Large Language Models\"",
+          "language": "Jupyter Notebook",
+          "stargazers_count": 30778,
+          "updated_at": "2026-12-27T10:52:50Z",
+          "pushed_at": "2026-12-24T09:35:23Z",
+          "topics": [
+            "artificial-intelligence",
+            "book",
+            "large-language-models",
+            "llm",
+            "llms",
+            "oreilly",
+            "oreilly-books"
+          ],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "yamadashy/repomix",
+          "name": "repomix",
+          "html_url": "https://github.com/yamadashy/repomix",
+          "description": "📦 Repomix is a powerful tool that packs your entire repository into a single, AI-friendly file. Perfect for when you need to feed your codebase to Large Language Models (LLMs) or other AI tools like Claude, ChatGPT, DeepSeek, Perplexity, Gemini, Gemma, Llama, Grok, and more.",
+          "language": "TypeScript",
+          "stargazers_count": 30164,
+          "updated_at": "2026-12-27T11:16:56Z",
+          "pushed_at": "2026-12-27T11:48:44Z",
+          "topics": [
+            "ai",
+            "anthropic",
+            "artificial-intelligence",
+            "chatbot",
+            "chatgpt",
+            "claude",
+            "deepseek",
+            "developer-tools",
+            "gemini",
+            "genai",
+            "generative-ai",
+            "gpt",
+            "javascript",
+            "language-model",
+            "llama",
+            "llm",
+            "mcp",
+            "nodejs",
+            "openai",
+            "typescript"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "QwenLM/Qwen3",
+          "name": "Qwen3",
+          "html_url": "https://github.com/QwenLM/Qwen3",
+          "description": "Qwen3 is the large language model series developed by Qwen team, Alibaba Group.",
+          "language": "Python",
+          "stargazers_count": 27837,
+          "updated_at": "2026-12-27T09:03:47Z",
+          "pushed_at": "2026-01-09T03:05:47Z",
+          "topics": [],
+          "license": null
+        },
+        {
+          "full_name": "Hannibal046/Awesome-LLM",
+          "name": "Awesome-LLM",
+          "html_url": "https://github.com/Hannibal046/Awesome-LLM",
+          "description": "Awesome-LLM: a curated list of Large Language Model",
+          "language": null,
+          "stargazers_count": 27576,
+          "updated_at": "2026-12-27T05:19:51Z",
+          "pushed_at": "2025-07-31T02:38:24Z",
+          "topics": [],
+          "license": "CC0-1.0"
+        },
+        {
+          "full_name": "QwenLM/Qwen",
+          "name": "Qwen",
+          "html_url": "https://github.com/QwenLM/Qwen",
+          "description": "The official repo of Qwen (通义千问) chat & pretrained large language model proposed by Alibaba Group.",
+          "language": "Python",
+          "stargazers_count": 22237,
+          "updated_at": "2026-12-27T10:26:37Z",
+          "pushed_at": "2026-03-05T13:55:17Z",
+          "topics": [
+            "chinese",
+            "flash-attention",
+            "large-language-models",
+            "llm",
+            "natural-language-processing",
+            "pretrained-models"
+          ],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "AI4Finance-Foundation/FinGPT",
+          "name": "FinGPT",
+          "html_url": "https://github.com/AI4Finance-Foundation/FinGPT",
+          "description": "FinGPT: Open-Source Financial Large Language Models!  Revolutionize 🔥    We release the trained model on HuggingFace.",
+          "language": "Jupyter Notebook",
+          "stargazers_count": 21864,
+          "updated_at": "2026-12-27T05:07:36Z",
+          "pushed_at": "2026-12-15T14:22:13Z",
+          "topics": [
+            "chatgpt",
+            "finance",
+            "fingpt",
+            "fintech",
+            "large-language-models",
+            "machine-learning",
+            "nlp",
+            "prompt-engineering",
+            "pytorch",
+            "reinforcement-learning",
+            "robo-advisor",
+            "sentiment-analysis",
+            "technical-analysis"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "guidance-ai/guidance",
+          "name": "guidance",
+          "html_url": "https://github.com/guidance-ai/guidance",
+          "description": "A guidance language for controlling large language models.",
+          "language": "Jupyter Notebook",
+          "stargazers_count": 21834,
+          "updated_at": "2026-12-26T17:33:25Z",
+          "pushed_at": "2026-05-21T17:08:04Z",
+          "topics": [],
+          "license": "MIT"
+        }
+      ]
+    },
+    {
       "key": "wallpaper",
       "name": "壁纸",
       "repos": [
@@ -1873,8 +2074,8 @@
           "html_url": "https://github.com/elysia395/dsh-wallpaper-engine",
           "description": "把本机 Wallpaper Engine 的壁纸搬进 DSH 网页界面：场景壁纸由内置 MIT 开源引擎 WebWallGL 实时 WebGL 渲染（粒子 / puppet 骨骼 / SceneScript / 音频反应 / 鼠标交互），失败自动降级内嵌 MP4 与场景静态帧；Web 壁纸严格沙箱 + WE API；iOS 风格液态玻璃 UI 高度自定义，遮挡暂停省电、ffmpeg 帧率上限转码、系统音频频谱与 Now Playing、自定义上传与自动轮播；设置存宿主端，对 agent 零 token 开销。Windows / macOS / Linux 三平台原生（同一个包、同一条命令）。",
           "language": "JavaScript",
-          "stargazers_count": 11025,
-          "updated_at": "2026-12-27T11:44:12Z",
+          "stargazers_count": 11029,
+          "updated_at": "2026-12-27T11:48:20Z",
           "pushed_at": "2026-12-27T06:35:07Z",
           "topics": [
             "deepseek-harness",

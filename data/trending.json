@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:47:04.441Z",
+  "updated_at": "2026-12-27T11:49:01.781Z",
   "since": "2026-12-20",
   "repos": [
     {
@@ -8,8 +8,8 @@
       "html_url": "https://github.com/fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stargazers_count": 7375,
-      "updated_at": "2026-12-27T11:45:36Z",
+      "stargazers_count": 7378,
+      "updated_at": "2026-12-27T11:48:49Z",
       "pushed_at": "2026-12-26T19:38:29Z",
       "topics": [],
       "license": "GPL-3.0"
@@ -22,7 +22,7 @@
       "language": "Go",
       "stargazers_count": 6473,
       "updated_at": "2026-12-27T11:47:03Z",
-      "pushed_at": "2026-12-27T11:35:27Z",
+      "pushed_at": "2026-12-27T11:47:42Z",
       "topics": [],
       "license": "MIT"
     },
@@ -44,8 +44,8 @@
       "html_url": "https://github.com/anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stargazers_count": 3666,
-      "updated_at": "2026-12-27T11:45:51Z",
+      "stargazers_count": 3669,
+      "updated_at": "2026-12-27T11:49:01Z",
       "pushed_at": "2026-12-27T11:46:22Z",
       "topics": [],
       "license": "MIT"
@@ -56,8 +56,8 @@
       "html_url": "https://github.com/context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "language": "JavaScript",
-      "stargazers_count": 2667,
-      "updated_at": "2026-12-27T11:46:20Z",
+      "stargazers_count": 2669,
+      "updated_at": "2026-12-27T11:49:00Z",
       "pushed_at": "2026-12-27T10:06:56Z",
       "topics": [
         "automation",
@@ -79,8 +79,8 @@
       "html_url": "https://github.com/arezoumarita2-spec/ai-image-video-generators-no-filter",
       "description": "Compare AI image and video generators by quality, consistency and cost per result. Explore the tools and read full reviews at https://aicompanionexplorer.com",
       "language": null,
-      "stargazers_count": 2543,
-      "updated_at": "2026-12-27T11:43:44Z",
+      "stargazers_count": 2544,
+      "updated_at": "2026-12-27T11:47:34Z",
       "pushed_at": "2026-12-24T09:02:45Z",
       "topics": [
         "uncensored-ai-image-video-generator"
@@ -93,8 +93,8 @@
       "html_url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
       "description": " 2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
       "language": null,
-      "stargazers_count": 2073,
-      "updated_at": "2026-12-27T11:45:33Z",
+      "stargazers_count": 2074,
+      "updated_at": "2026-12-27T11:48:19Z",
       "pushed_at": "2026-12-26T18:29:53Z",
       "topics": [
         "uncensored-ai-image-video-generator"
@@ -107,8 +107,8 @@
       "html_url": "https://github.com/jualatikah/rob",
       "description": null,
       "language": "CSS",
-      "stargazers_count": 1793,
-      "updated_at": "2026-12-27T11:45:30Z",
+      "stargazers_count": 1797,
+      "updated_at": "2026-12-27T11:48:05Z",
       "pushed_at": "2026-12-23T14:11:49Z",
       "topics": [
         "rob-run-cheat-overlay"
@@ -342,8 +342,8 @@
       "html_url": "https://github.com/erfanzar/inferrax",
       "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
       "language": "Rust",
-      "stargazers_count": 884,
-      "updated_at": "2026-12-27T11:40:14Z",
+      "stargazers_count": 886,
+      "updated_at": "2026-12-27T11:48:51Z",
       "pushed_at": "2026-12-26T00:01:52Z",
       "topics": [
         "anthropic-api",
@@ -366,8 +366,8 @@
       "html_url": "https://github.com/Revealer-team/Terminus",
       "description": null,
       "language": "Objective-C",
-      "stargazers_count": 881,
-      "updated_at": "2026-12-27T11:47:03Z",
+      "stargazers_count": 882,
+      "updated_at": "2026-12-27T11:47:14Z",
       "pushed_at": "2026-12-26T19:09:17Z",
       "topics": [],
       "license": "GPL-3.0"
