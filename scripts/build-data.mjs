@@ -9,11 +9,14 @@ const headers = { accept: "application/vnd.github+json", "user-agent": "lumina-d
 if (TOKEN) headers.authorization = `Bearer ${TOKEN}`;
 
 const CATEGORIES = [
-  { slug: "wallpaper", name: "壁纸", q: "wallpaper" },
   { slug: "video-downloader", name: "视频下载", q: "video downloader" },
-  { slug: "ai-image", name: "AI 绘画", q: "ai image generator" },
-  { slug: "screenshot", name: "截图工具", q: "screenshot tool" },
-  { slug: "music-player", name: "音乐播放器", q: "music player" },
+  { slug: "ai-tools", name: "AI 工具", q: "ai tools" },
+  { slug: "windows-utility", name: "Windows 工具", q: "windows utility" },
+  { slug: "screen-recorder", name: "截图录屏", q: "screen recorder" },
+  { slug: "download-manager", name: "下载工具", q: "download manager" },
+  { slug: "pdf-tool", name: "PDF 工具", q: "pdf tool" },
+  { slug: "note-taking", name: "笔记工具", q: "note taking" },
+  { slug: "wallpaper", name: "壁纸", q: "wallpaper" },
 ];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
