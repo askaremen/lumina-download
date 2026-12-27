@@ -800,6 +800,13 @@ document.getElementById('pfAvatarFile').onchange=e=>{
         headers:{'content-type':'application/json'},body:JSON.stringify({data})},15000);
       if(!r.ok)throw new Error('上传失败');
       ME.user.avatar=data;openProfile();
+checkMe();
+    }catch(err){alert(err.message)}
+  };
+  img.src=URL.createObjectURL(file);
+};
+
+let ME=null;
 const MY_OS=/Windows/.test(navigator.userAgent)?'Windows':/Mac/.test(navigator.userAgent)?'macOS':/Android/.test(navigator.userAgent)?'Android':/Linux/.test(navigator.userAgent)?'Linux':'通用';
 function follows(){try{return JSON.parse(localStorage.getItem('lumina-follows')||'[]')}catch(e){return[]}}
 function isFollow(f){return follows().some(x=>x.full===f)}
@@ -848,13 +855,6 @@ async function checkFollowUpdates(){
 }
 setTimeout(checkFollowUpdates,3000);
 
-checkMe();
-    }catch(err){alert(err.message)}
-  };
-  img.src=URL.createObjectURL(file);
-};
-
-let ME=null;
 async function checkMe(){
   if(!API_BASE)return;
   try{
