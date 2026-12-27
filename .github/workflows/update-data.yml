@@ -1,7 +1,7 @@
 name: Update rankings and project pages
 on:
   schedule:
-    - cron: "17 3 * * *" # 每日 UTC 03:17（北京时间 11:17），避开整点高峰
+    - cron: "17 */6 * * *" # 每 6 小时更新（北京时间 11:17/17:17/23:17/05:17）
   workflow_dispatch:
 permissions:
   contents: write
