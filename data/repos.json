@@ -1,255 +1,1240 @@
 {
-  "updated": "2026-12-27T10:21:07.676Z",
-  "items": [
+  "updated_at": "2026-12-27T11:45:00.353Z",
+  "categories": [
     {
-      "category": "wallpaper",
-      "full_name": "lively-community/lively",
-      "stars": 20616
+      "key": "wallpaper",
+      "name": "壁纸",
+      "repos": [
+        {
+          "full_name": "lively-community/lively",
+          "name": "lively",
+          "html_url": "https://github.com/lively-community/lively",
+          "description": "Free and open-source software that allows users to set animated desktop wallpapers and screensavers powered by WinUI 3.",
+          "language": "C#",
+          "stargazers_count": 20616,
+          "updated_at": "2026-12-27T11:17:26Z",
+          "pushed_at": "2026-12-02T10:32:33Z",
+          "topics": [
+            "csharp",
+            "desktop",
+            "desktop-wallpaper",
+            "dynamic-desktop",
+            "dynamic-wallpaper",
+            "fluent-design",
+            "live-wallpaper",
+            "screensavers",
+            "wallpaper",
+            "wallpaper-app",
+            "wallpaper-changer",
+            "wallpaper-engine",
+            "wallpaperengine",
+            "wallpapers",
+            "widgets",
+            "windows-10",
+            "windows-11",
+            "windows-app",
+            "winui",
+            "winui3"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "eythaann/Seelen-UI",
+          "name": "Seelen-UI",
+          "html_url": "https://github.com/eythaann/Seelen-UI",
+          "description": "The Fully Customizable Desktop Environment for Windows 10/11.",
+          "language": "Rust",
+          "stargazers_count": 19234,
+          "updated_at": "2026-12-27T11:15:01Z",
+          "pushed_at": "2026-12-23T22:53:14Z",
+          "topics": [
+            "app-launcher",
+            "desktop-application",
+            "dock",
+            "finder",
+            "multilanguage",
+            "seelen",
+            "seelen-ui",
+            "taskbar",
+            "tauri",
+            "tauri-app",
+            "tiling-window-manager",
+            "toolbar",
+            "tools",
+            "topbar",
+            "wallpaper",
+            "web",
+            "web-technologies",
+            "windows",
+            "windows-11"
+          ],
+          "license": "AGPL-3.0"
+        },
+        {
+          "full_name": "elysia395/dsh-wallpaper-engine",
+          "name": "dsh-wallpaper-engine",
+          "html_url": "https://github.com/elysia395/dsh-wallpaper-engine",
+          "description": "把本机 Wallpaper Engine 的壁纸搬进 DSH 网页界面：场景壁纸由内置 MIT 开源引擎 WebWallGL 实时 WebGL 渲染（粒子 / puppet 骨骼 / SceneScript / 音频反应 / 鼠标交互），失败自动降级内嵌 MP4 与场景静态帧；Web 壁纸严格沙箱 + WE API；iOS 风格液态玻璃 UI 高度自定义，遮挡暂停省电、ffmpeg 帧率上限转码、系统音频频谱与 Now Playing、自定义上传与自动轮播；设置存宿主端，对 agent 零 token 开销。Windows / macOS / Linux 三平台原生（同一个包、同一条命令）。",
+          "language": "JavaScript",
+          "stargazers_count": 11025,
+          "updated_at": "2026-12-27T11:44:12Z",
+          "pushed_at": "2026-12-27T06:35:07Z",
+          "topics": [
+            "deepseek-harness",
+            "dsh-plugin",
+            "dsh-plugin-market",
+            "dsh-plugins",
+            "liquid-glass",
+            "theme",
+            "wallpaper",
+            "wallpaper-engine",
+            "webgl"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "dharmx/walls",
+          "name": "walls",
+          "html_url": "https://github.com/dharmx/walls",
+          "description": "All of my wallpapers in one repo.",
+          "language": "JavaScript",
+          "stargazers_count": 9804,
+          "updated_at": "2026-12-27T10:46:17Z",
+          "pushed_at": "2026-11-18T10:04:37Z",
+          "topics": [
+            "anime",
+            "consious",
+            "dracula",
+            "everblush",
+            "everforest",
+            "gruvbox",
+            "javacafe",
+            "material",
+            "nord",
+            "ocean",
+            "portrait",
+            "radium",
+            "wallpapers"
+          ],
+          "license": null
+        },
+        {
+          "full_name": "mjswensen/themer",
+          "name": "themer",
+          "html_url": "https://github.com/mjswensen/themer",
+          "description": "🎨 themer takes a set of colors and outputs themes for your apps (editors, terminals, wallpapers, and more).",
+          "language": "TypeScript",
+          "stargazers_count": 5872,
+          "updated_at": "2026-12-21T02:43:16Z",
+          "pushed_at": "2026-06-27T21:59:06Z",
+          "topics": [
+            "alfred",
+            "chrome",
+            "cmd",
+            "conemu",
+            "hacktoberfest",
+            "hyper",
+            "iterm",
+            "lightline",
+            "sketch",
+            "slack",
+            "sublime-text",
+            "terminal",
+            "theme",
+            "themer",
+            "vim",
+            "vscode",
+            "wallpapers",
+            "xcode"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "t1m0thyj/WinDynamicDesktop",
+          "name": "WinDynamicDesktop",
+          "html_url": "https://github.com/t1m0thyj/WinDynamicDesktop",
+          "description": "Port of macOS Mojave Dynamic Desktop feature to Windows",
+          "language": "C#",
+          "stargazers_count": 5093,
+          "updated_at": "2026-12-27T09:10:27Z",
+          "pushed_at": "2026-12-10T04:01:17Z",
+          "topics": [
+            "desktop",
+            "dynamic-desktop",
+            "lockscreen",
+            "wallpaper",
+            "wallpaper-changer",
+            "windows",
+            "windows-10",
+            "windows-11"
+          ],
+          "license": "MPL-2.0"
+        },
+        {
+          "full_name": "muzei/muzei",
+          "name": "muzei",
+          "html_url": "https://github.com/muzei/muzei",
+          "description": "Muzei Live Wallpaper for Android",
+          "language": "Kotlin",
+          "stargazers_count": 4987,
+          "updated_at": "2026-12-26T02:39:45Z",
+          "pushed_at": "2026-12-24T01:51:59Z",
+          "topics": [],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "Almamu/linux-wallpaperengine",
+          "name": "linux-wallpaperengine",
+          "html_url": "https://github.com/Almamu/linux-wallpaperengine",
+          "description": "Wallpaper Engine backgrounds for Linux!",
+          "language": "C++",
+          "stargazers_count": 4815,
+          "updated_at": "2026-12-26T18:23:14Z",
+          "pushed_at": "2026-10-30T00:52:55Z",
+          "topics": [
+            "linux",
+            "opengl",
+            "wallpaper-app",
+            "wallpaper-engine"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "yousifamanuel/terraink",
+          "name": "terraink",
+          "html_url": "https://github.com/yousifamanuel/terraink",
+          "description": "Terraink: The Cartographic Poster Engine that creates unique and customizable map posters",
+          "language": "TypeScript",
+          "stargazers_count": 4369,
+          "updated_at": "2026-12-27T11:31:49Z",
+          "pushed_at": "2026-12-24T17:02:28Z",
+          "topics": [
+            "maps",
+            "openstreetmap",
+            "poster",
+            "reactjs",
+            "terraink",
+            "wallpaper",
+            "webapp"
+          ],
+          "license": "NOASSERTION"
+        },
+        {
+          "full_name": "tanujnotes/Olauncher",
+          "name": "Olauncher",
+          "html_url": "https://github.com/tanujnotes/Olauncher",
+          "description": "Minimal AF Launcher for Android. Reduce your screen time. Daily wallpapers.",
+          "language": "Kotlin",
+          "stargazers_count": 4099,
+          "updated_at": "2026-12-27T08:57:02Z",
+          "pushed_at": "2026-12-26T04:55:57Z",
+          "topics": [
+            "android",
+            "android-launcher",
+            "digital-wellbeing",
+            "gplv3",
+            "kotlin",
+            "launcher",
+            "minimal",
+            "mvvm",
+            "olauncher",
+            "viewmodel",
+            "wallpaper"
+          ],
+          "license": "GPL-3.0"
+        }
+      ]
     },
     {
-      "category": "wallpaper",
-      "full_name": "eythaann/Seelen-UI",
-      "stars": 19232
+      "key": "video-downloader",
+      "name": "视频下载",
+      "repos": [
+        {
+          "full_name": "yt-dlp/yt-dlp",
+          "name": "yt-dlp",
+          "html_url": "https://github.com/yt-dlp/yt-dlp",
+          "description": "A feature-rich command-line audio/video downloader",
+          "language": "Python",
+          "stargazers_count": 218736,
+          "updated_at": "2026-12-27T11:42:06Z",
+          "pushed_at": "2026-12-26T23:39:35Z",
+          "topics": [
+            "cli",
+            "downloader",
+            "python",
+            "sponsorblock",
+            "youtube-dl",
+            "youtube-downloader",
+            "yt-dlp"
+          ],
+          "license": "Unlicense"
+        },
+        {
+          "full_name": "imputnet/cobalt",
+          "name": "cobalt",
+          "html_url": "https://github.com/imputnet/cobalt",
+          "description": "best way to save what you love",
+          "language": "Svelte",
+          "stargazers_count": 48339,
+          "updated_at": "2026-12-27T09:46:13Z",
+          "pushed_at": "2026-04-06T11:59:56Z",
+          "topics": [
+            "collaboration",
+            "downloader",
+            "instagram",
+            "javascript",
+            "music",
+            "reddit",
+            "social-media",
+            "soundcloud",
+            "svelte",
+            "tiktok",
+            "twitter",
+            "typescript",
+            "video",
+            "vimeo",
+            "vk",
+            "webapp",
+            "youtube",
+            "youtube-downloader"
+          ],
+          "license": "AGPL-3.0"
+        },
+        {
+          "full_name": "JunkFood02/Seal",
+          "name": "Seal",
+          "html_url": "https://github.com/JunkFood02/Seal",
+          "description": "🦭 Video/Audio Downloader for Android, based on yt-dlp",
+          "language": "Kotlin",
+          "stargazers_count": 32054,
+          "updated_at": "2026-12-27T11:02:32Z",
+          "pushed_at": "2026-12-25T15:32:23Z",
+          "topics": [
+            "android",
+            "f-droid",
+            "jetpack-compose",
+            "kotlin",
+            "material-design",
+            "youtube-dl",
+            "youtube-downloader",
+            "yt-dlp"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "iawia002/lux",
+          "name": "lux",
+          "html_url": "https://github.com/iawia002/lux",
+          "description": "👾 Fast and simple video download library and CLI tool written in Go",
+          "language": "Go",
+          "stargazers_count": 31923,
+          "updated_at": "2026-12-27T08:05:20Z",
+          "pushed_at": "2026-03-29T18:18:56Z",
+          "topics": [
+            "bilibili",
+            "crawler",
+            "download",
+            "downloader",
+            "go",
+            "golang",
+            "iqiyi",
+            "qq",
+            "scraper",
+            "tumblr",
+            "video",
+            "youku",
+            "youtube"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "Evil0ctal/Douyin_TikTok_Download_API",
+          "name": "Douyin_TikTok_Download_API",
+          "html_url": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+          "description": "🚀 自托管的抖音、TikTok 数据采集与无水印视频下载 API，支持 AI agent 通过 MCP 调用与离线语音转文字，Docker 一键部署。| Self-hosted TikTok & Douyin scraper and no-watermark video downloader — async REST API, MCP server for AI agents, CLI and web console, plus offline speech-to-text for downloaded videos. Self-healing identity pool, PostgreSQL archive, one docker compose up.",
+          "language": "Python",
+          "stargazers_count": 22191,
+          "updated_at": "2026-12-27T07:53:36Z",
+          "pushed_at": "2026-12-25T16:30:57Z",
+          "topics": [
+            "crawler",
+            "data-collection",
+            "douyin",
+            "douyin-api",
+            "downloader",
+            "fastapi",
+            "mcp-server",
+            "model-context-protocol",
+            "openapi",
+            "rest-api",
+            "scraper",
+            "social-media",
+            "speech-to-text",
+            "tiktok",
+            "tiktok-api",
+            "tiktok-downloader",
+            "tiktok-scraper",
+            "video-downloader",
+            "web-scraping"
+          ],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "Tyrrrz/YoutubeDownloader",
+          "name": "YoutubeDownloader",
+          "html_url": "https://github.com/Tyrrrz/YoutubeDownloader",
+          "description": "Downloads videos and playlists from YouTube",
+          "language": "C#",
+          "stargazers_count": 16984,
+          "updated_at": "2026-12-27T10:57:24Z",
+          "pushed_at": "2026-12-03T14:19:43Z",
+          "topics": [
+            "download",
+            "downloader",
+            "ffmpeg",
+            "mp3",
+            "mp4",
+            "playlist",
+            "reverse-engineering",
+            "video",
+            "webm",
+            "youtube"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "alexta69/metube",
+          "name": "metube",
+          "html_url": "https://github.com/alexta69/metube",
+          "description": "Self-hosted video downloader for YouTube and other sites (web UI for yt-dlp)",
+          "language": "Python",
+          "stargazers_count": 15548,
+          "updated_at": "2026-12-27T03:26:31Z",
+          "pushed_at": "2026-12-25T15:04:00Z",
+          "topics": [
+            "self-hosted",
+            "youtube",
+            "youtube-dl",
+            "yt-dlp"
+          ],
+          "license": "AGPL-3.0"
+        },
+        {
+          "full_name": "krillinai/OpenCreator",
+          "name": "OpenCreator",
+          "html_url": "https://github.com/krillinai/OpenCreator",
+          "description": "Formerly KrillinAI, VideoTranslation and Dubbing Tool for 120+ Languages. Open-source AI workspace for creators, powered by Codex. Video downloader, video translation, create videos, images, audios, and edits with Agents in one place. For your Social Media like YouTube, TikTok, Instagram, etc.",
+          "language": "TypeScript",
+          "stargazers_count": 15197,
+          "updated_at": "2026-12-27T10:31:19Z",
+          "pushed_at": "2026-12-27T10:40:21Z",
+          "topics": [
+            "agent-skills",
+            "codex-cli",
+            "deskop-app",
+            "dubbing",
+            "image-generation",
+            "localization",
+            "skills",
+            "tts",
+            "video-editing",
+            "video-generation",
+            "video-transcription",
+            "video-translation"
+          ],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "instaloader/instaloader",
+          "name": "instaloader",
+          "html_url": "https://github.com/instaloader/instaloader",
+          "description": "Download pictures (or videos) along with their captions and other metadata from Instagram.",
+          "language": "Python",
+          "stargazers_count": 14222,
+          "updated_at": "2026-12-27T09:34:07Z",
+          "pushed_at": "2026-12-22T05:00:20Z",
+          "topics": [
+            "downloader",
+            "instagram",
+            "instagram-client",
+            "instagram-downloader",
+            "instagram-feed",
+            "instagram-metadata",
+            "instagram-photos",
+            "instagram-scraper",
+            "instagram-stories",
+            "instagram-user-photos",
+            "instaloader",
+            "osint",
+            "osint-python",
+            "pictures",
+            "videos"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "deniscerri/ytdlnis",
+          "name": "ytdlnis",
+          "html_url": "https://github.com/deniscerri/ytdlnis",
+          "description": "Full-featured audio/video downloader for Android using yt-dlp",
+          "language": "Kotlin",
+          "stargazers_count": 11877,
+          "updated_at": "2026-12-27T11:42:08Z",
+          "pushed_at": "2026-12-27T09:05:01Z",
+          "topics": [
+            "android",
+            "audio",
+            "downloader",
+            "kotlin",
+            "material-design",
+            "mp3",
+            "video",
+            "youtube",
+            "youtube-dl",
+            "youtube-downloader",
+            "yt-dlp",
+            "yt-dlp-gui"
+          ],
+          "license": "GPL-3.0"
+        }
+      ]
     },
     {
-      "category": "wallpaper",
-      "full_name": "elysia395/dsh-wallpaper-engine",
-      "stars": 11011
+      "key": "ai-image",
+      "name": "AI 绘画",
+      "repos": [
+        {
+          "full_name": "Anil-matcha/Open-Generative-AI",
+          "name": "Open-Generative-AI",
+          "html_url": "https://github.com/Anil-matcha/Open-Generative-AI",
+          "description": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
+          "language": "JavaScript",
+          "stargazers_count": 40375,
+          "updated_at": "2026-12-27T11:42:35Z",
+          "pushed_at": "2026-12-27T07:49:10Z",
+          "topics": [
+            "ai-image-generation",
+            "ai-video-generation",
+            "fal-ai-alternative",
+            "generative-ai",
+            "image-to-video",
+            "invideo-alternative",
+            "kling-ai",
+            "lipsync",
+            "midjourney-alternative",
+            "open-source",
+            "openrouter-alternative",
+            "seedance-api",
+            "seedance2",
+            "sora-alternative",
+            "spicyapi",
+            "text-to-image",
+            "text-to-video",
+            "uncensored",
+            "uncensored-ai-image-video-generator",
+            "wan-video"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "Anionex/banana-slides",
+          "name": "banana-slides",
+          "html_url": "https://github.com/Anionex/banana-slides",
+          "description": "一站式原生AI PPT生成应用，几分钟内生成一套幻灯片; 支持上传任意模板图片，上传任意素材&智能解析，一句话/大纲/页面描述自动生成PPT，口头修改指定区域、一键导出可编辑ppt、视频等 - An AI-native slides generator based on nano banana/gpt-image🏞️",
+          "language": "Python",
+          "stargazers_count": 16280,
+          "updated_at": "2026-12-27T09:16:31Z",
+          "pushed_at": "2026-12-26T08:42:39Z",
+          "topics": [
+            "ai-ppt-maker",
+            "ai-slide-builder",
+            "ai-slides",
+            "editable-pptx",
+            "llm",
+            "nanobananapro",
+            "ppt",
+            "ppt-generator",
+            "slides",
+            "text2image"
+          ],
+          "license": "AGPL-3.0"
+        },
+        {
+          "full_name": "HisMax/RedInk",
+          "name": "RedInk",
+          "html_url": "https://github.com/HisMax/RedInk",
+          "description": "Red Ink - A one-stop Xiaohongshu image-and-text generator based on the 🍌Nano Banana Pro🍌, \"One Sentence, One Image: Generate Xiaohongshu Text and Images.\"",
+          "language": "Python",
+          "stargazers_count": 5841,
+          "updated_at": "2026-12-27T07:22:33Z",
+          "pushed_at": "2026-11-27T10:19:07Z",
+          "topics": [
+            "ai",
+            "aigc",
+            "content-generator",
+            "docker",
+            "flask",
+            "gemini",
+            "nano-banana-pro",
+            "python",
+            "social-media",
+            "text-to-image",
+            "vue",
+            "xiaohongshu"
+          ],
+          "license": "NOASSERTION"
+        },
+        {
+          "full_name": "koishijs/novelai-bot",
+          "name": "novelai-bot",
+          "html_url": "https://github.com/koishijs/novelai-bot",
+          "description": "Generate images by NovelAI | 基于 NovelAI 的画图机器人",
+          "language": "TypeScript",
+          "stargazers_count": 2548,
+          "updated_at": "2026-12-27T09:03:47Z",
+          "pushed_at": "2025-03-05T17:17:50Z",
+          "topics": [
+            "ai",
+            "bot",
+            "chatbot",
+            "generator",
+            "image",
+            "koishi",
+            "naifu",
+            "novelai",
+            "plugin",
+            "stable-diffusion",
+            "stable-diffusion-webui"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "arezoumarita2-spec/ai-image-video-generators-no-filter",
+          "name": "ai-image-video-generators-no-filter",
+          "html_url": "https://github.com/arezoumarita2-spec/ai-image-video-generators-no-filter",
+          "description": "Compare AI image and video generators by quality, consistency and cost per result. Explore the tools and read full reviews at https://aicompanionexplorer.com",
+          "language": null,
+          "stargazers_count": 2543,
+          "updated_at": "2026-12-27T11:43:44Z",
+          "pushed_at": "2026-12-24T09:02:45Z",
+          "topics": [
+            "uncensored-ai-image-video-generator"
+          ],
+          "license": null
+        },
+        {
+          "full_name": "kesnsandi/Uncensored-AI-Image-Video-Generator",
+          "name": "Uncensored-AI-Image-Video-Generator",
+          "html_url": "https://github.com/kesnsandi/Uncensored-AI-Image-Video-Generator",
+          "description": "Uncensored AI image & video generator for adults (18+). Design a realistic or anime character, then get photos and short videos of them right in the chat. No GPU, no setup. Start free: https://dchai.in/g/github.com/sn",
+          "language": null,
+          "stargazers_count": 2381,
+          "updated_at": "2026-12-27T11:43:35Z",
+          "pushed_at": "2026-12-15T16:44:05Z",
+          "topics": [
+            "ai-animation-generator",
+            "ai-chatbot",
+            "ai-futa-generator",
+            "ai-futanari-generator",
+            "ai-generated-futa",
+            "ai-image-generator-free",
+            "anime-api",
+            "anime-downloader",
+            "animepahe",
+            "animepahe-anime",
+            "chatbot",
+            "chatbots",
+            "doujin",
+            "gogoanime",
+            "image-to-video-ai",
+            "nudity",
+            "rule34",
+            "uncensored-ai-chat",
+            "uncensored-ai-image-video-generator",
+            "unrestricted-ai"
+          ],
+          "license": null
+        },
+        {
+          "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
+          "name": "-NSFW-AI-Image-Video-Generator",
+          "html_url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
+          "description": " 2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
+          "language": null,
+          "stargazers_count": 2071,
+          "updated_at": "2026-12-27T11:44:20Z",
+          "pushed_at": "2026-12-26T18:29:53Z",
+          "topics": [
+            "uncensored-ai-image-video-generator"
+          ],
+          "license": null
+        },
+        {
+          "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
+          "name": "Anime-AI-Image-Video-Generator",
+          "html_url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
+          "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
+          "language": "Python",
+          "stargazers_count": 1933,
+          "updated_at": "2026-12-26T15:55:21Z",
+          "pushed_at": "2026-12-17T18:51:53Z",
+          "topics": [
+            "ai-futa-generator",
+            "ai-futanari-generator",
+            "ai-girl",
+            "ai-waifu",
+            "aigirl",
+            "anime-downloader",
+            "anime-streaming",
+            "anime-tv",
+            "chatbots",
+            "desnude-ia",
+            "free-video-generator",
+            "gogoanime",
+            "hanime-api",
+            "manga",
+            "mangareader",
+            "qwen-uncensored",
+            "rule34",
+            "rule34xxx",
+            "uncensored-ai-chat",
+            "xxx"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "lcy362/agnes-video-generator",
+          "name": "agnes-video-generator",
+          "html_url": "https://github.com/lcy362/agnes-video-generator",
+          "description": "Free AI video generator — open-source & self-hosted. Text/image to 4–12s 720P clips and multi-shot stories with free TTS narration + subtitles. No subscription, no watermark, no GPU. Powered by Agnes AI.",
+          "language": "Python",
+          "stargazers_count": 1444,
+          "updated_at": "2026-12-27T11:30:06Z",
+          "pushed_at": "2026-12-26T12:36:55Z",
+          "topics": [
+            "agnes",
+            "agnes-video",
+            "agnes-video-2-5-flash",
+            "ai-video-generator",
+            "ai-video-maker",
+            "free-ai-software",
+            "free-ai-video",
+            "free-ai-video-generator",
+            "free-short-video",
+            "free-video-generator",
+            "image-to-video",
+            "no-watermark",
+            "open-source-ai-video",
+            "open-source-video",
+            "self-hosted",
+            "shortvideo",
+            "text-to-video",
+            "text-to-video-ai",
+            "text-to-video-api",
+            "video-generator"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "Nutlope/blinkshot",
+          "name": "blinkshot",
+          "html_url": "https://github.com/Nutlope/blinkshot",
+          "description": "A realtime AI image generator",
+          "language": "TypeScript",
+          "stargazers_count": 1057,
+          "updated_at": "2026-12-20T02:12:06Z",
+          "pushed_at": "2026-10-26T12:32:24Z",
+          "topics": [],
+          "license": null
+        }
+      ]
     },
     {
-      "category": "wallpaper",
-      "full_name": "dharmx/walls",
-      "stars": 9803
+      "key": "screenshot",
+      "name": "截图工具",
+      "repos": [
+        {
+          "full_name": "dylanaraps/neofetch",
+          "name": "neofetch",
+          "html_url": "https://github.com/dylanaraps/neofetch",
+          "description": "🖼️  A command-line system information tool written in bash 3.2+",
+          "language": "Shell",
+          "stargazers_count": 23590,
+          "updated_at": "2026-12-27T00:36:37Z",
+          "pushed_at": "2024-07-19T20:19:01Z",
+          "topics": [
+            "bash",
+            "command-line",
+            "commandline",
+            "distro",
+            "neofetch",
+            "screenshot",
+            "script"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "mg-chao/snow-shot",
+          "name": "snow-shot",
+          "html_url": "https://github.com/mg-chao/snow-shot",
+          "description": "A free, open-source screenshot tool and screen recorder for Windows and macOS. Take scrolling screenshots, annotate them, and pin them above other windows. Built-in tools include offline OCR and screenshot translation. 免费开源截图工具与录屏软件，支持滚动长截图、标注和贴图，内置离线 OCR 文字识别、截图翻译等效率工具。",
+          "language": "C++",
+          "stargazers_count": 9387,
+          "updated_at": "2026-12-27T11:36:37Z",
+          "pushed_at": "2026-12-26T18:21:09Z",
+          "topics": [
+            "gif-recorder",
+            "image-annotation",
+            "image-viewer",
+            "macos",
+            "macos-app",
+            "ocr",
+            "productivity",
+            "productivity-tools",
+            "screen-capture",
+            "screen-recorder",
+            "screen-recording",
+            "screenshot",
+            "screenshot-tool",
+            "scrolling-screenshot",
+            "snowshot",
+            "tools",
+            "utilities",
+            "windows",
+            "windows-app",
+            "windows-tools"
+          ],
+          "license": "NOASSERTION"
+        },
+        {
+          "full_name": "bbc/wraith",
+          "name": "wraith",
+          "html_url": "https://github.com/bbc/wraith",
+          "description": "Wraith — A responsive screenshot comparison tool",
+          "language": "Ruby",
+          "stargazers_count": 4816,
+          "updated_at": "2026-12-24T05:35:05Z",
+          "pushed_at": "2026-01-16T00:13:59Z",
+          "topics": [],
+          "license": "Apache-2.0"
+        },
+        {
+          "full_name": "sw33tLie/macshot",
+          "name": "macshot",
+          "html_url": "https://github.com/sw33tLie/macshot",
+          "description": "Feature-packed native macOS screenshot & recording tool: annotate, auto-redact PII, record GIFs, OCR + translate, scroll capture, beautify, and more. No Electron, no subscription.",
+          "language": "Swift",
+          "stargazers_count": 4667,
+          "updated_at": "2026-12-27T08:58:49Z",
+          "pushed_at": "2026-12-20T06:54:25Z",
+          "topics": [],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "ksnip/ksnip",
+          "name": "ksnip",
+          "html_url": "https://github.com/ksnip/ksnip",
+          "description": "ksnip the cross-platform screenshot and annotation tool",
+          "language": "C++",
+          "stargazers_count": 3421,
+          "updated_at": "2026-12-26T20:55:11Z",
+          "pushed_at": "2026-12-26T08:39:11Z",
+          "topics": [
+            "annotation",
+            "blur-image",
+            "crop-image",
+            "cross-platform-screenshot",
+            "drawing",
+            "gnome-wayland",
+            "hacktoberfest",
+            "imgur-uploader",
+            "kde-wayland",
+            "ksnip",
+            "linux",
+            "macos",
+            "qt",
+            "screenshot",
+            "script-uploader",
+            "single-instance",
+            "stickers",
+            "wayland",
+            "windows",
+            "x11"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "AnyListen/tools-ocr",
+          "name": "tools-ocr",
+          "html_url": "https://github.com/AnyListen/tools-ocr",
+          "description": "树洞 OCR 文字识别（一款跨平台的 OCR 小工具）",
+          "language": "Java",
+          "stargazers_count": 3055,
+          "updated_at": "2026-12-22T01:52:16Z",
+          "pushed_at": "2024-05-16T17:27:43Z",
+          "topics": [
+            "cross-platform",
+            "javafx",
+            "mac",
+            "ocr",
+            "screenshot",
+            "windows"
+          ],
+          "license": "LGPL-3.0"
+        },
+        {
+          "full_name": "dynobo/normcap",
+          "name": "normcap",
+          "html_url": "https://github.com/dynobo/normcap",
+          "description": "OCR powered screen-capture tool to capture information instead of images",
+          "language": "Python",
+          "stargazers_count": 2811,
+          "updated_at": "2026-12-26T14:24:29Z",
+          "pushed_at": "2026-10-31T14:49:31Z",
+          "topics": [
+            "multiplatform",
+            "ocr",
+            "python",
+            "screenshot",
+            "tesserocr",
+            "tool"
+          ],
+          "license": "NOASSERTION"
+        },
+        {
+          "full_name": "yuan278501381/Tools3000",
+          "name": "Tools3000",
+          "html_url": "https://github.com/yuan278501381/Tools3000",
+          "description": "Pure-native C++20/Rust all-in-one Windows suite (GPUI/Slint, 0 Electron/WebView2): instant NTFS & full-text search (+ MCP), clipboard, 50-lang offline OCR & translate, capture/pins/Studio, QuickLook, To Do, Workflows/Lua, SnapZones & <2 MB viewer.",
+          "language": "C++",
+          "stargazers_count": 2497,
+          "updated_at": "2026-12-27T11:36:59Z",
+          "pushed_at": "2026-12-27T09:23:01Z",
+          "topics": [
+            "clipboard-manager",
+            "file-search",
+            "gpui",
+            "image-viewer",
+            "launcher",
+            "mcp-server",
+            "mouse-gestures",
+            "ocr",
+            "powertoys",
+            "productivity",
+            "quicklook",
+            "rust",
+            "screen-recorder",
+            "screenshot",
+            "text-expander",
+            "todo",
+            "translate",
+            "window-manager",
+            "windows",
+            "windows-utilities"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "wabarc/wayback",
+          "name": "wayback",
+          "html_url": "https://github.com/wabarc/wayback",
+          "description": "An archiving tool with an IM-style interface that prioritizes privacy and accessibility, integrated with various archival services including Internet Archive, archive.today, Ghostarchive, IPFS, Telegraph, and file systems.",
+          "language": "Go",
+          "stargazers_count": 2267,
+          "updated_at": "2026-12-26T02:51:39Z",
+          "pushed_at": "2026-12-24T04:48:56Z",
+          "topics": [
+            "archive",
+            "har",
+            "heroku",
+            "internet-archive",
+            "ipfs",
+            "irc",
+            "mastodon",
+            "matrix",
+            "memento",
+            "nostr",
+            "notion",
+            "save-the-internet",
+            "screenshot",
+            "self-hosted",
+            "snapshot",
+            "snapshot-webpage",
+            "telegram",
+            "telegraph",
+            "twitter",
+            "wayback-machine"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "riccardoperra/codeimage",
+          "name": "codeimage",
+          "html_url": "https://github.com/riccardoperra/codeimage",
+          "description": "A tool to beautify your code screenshots. Built with SolidJS 2 and Fastify.",
+          "language": "TypeScript",
+          "stargazers_count": 2094,
+          "updated_at": "2026-12-17T18:16:45Z",
+          "pushed_at": "2026-12-19T08:22:19Z",
+          "topics": [
+            "beautiful",
+            "code",
+            "codesnippets",
+            "editor",
+            "fastify",
+            "screenshot",
+            "sharing",
+            "snippets",
+            "solid",
+            "solid-js",
+            "tweet",
+            "typescript"
+          ],
+          "license": "MIT"
+        }
+      ]
     },
     {
-      "category": "wallpaper",
-      "full_name": "mjswensen/themer",
-      "stars": 5872
-    },
-    {
-      "category": "wallpaper",
-      "full_name": "t1m0thyj/WinDynamicDesktop",
-      "stars": 5093
-    },
-    {
-      "category": "wallpaper",
-      "full_name": "muzei/muzei",
-      "stars": 4987
-    },
-    {
-      "category": "wallpaper",
-      "full_name": "Almamu/linux-wallpaperengine",
-      "stars": 4815
-    },
-    {
-      "category": "wallpaper",
-      "full_name": "yousifamanuel/terraink",
-      "stars": 4368
-    },
-    {
-      "category": "wallpaper",
-      "full_name": "tanujnotes/Olauncher",
-      "stars": 4099
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "yt-dlp/yt-dlp",
-      "stars": 218721
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "imputnet/cobalt",
-      "stars": 48339
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "JunkFood02/Seal",
-      "stars": 32053
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "iawia002/lux",
-      "stars": 31923
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "Evil0ctal/Douyin_TikTok_Download_API",
-      "stars": 22191
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "Tyrrrz/YoutubeDownloader",
-      "stars": 16982
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "alexta69/metube",
-      "stars": 15548
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "krillinai/OpenCreator",
-      "stars": 15196
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "instaloader/instaloader",
-      "stars": 14222
-    },
-    {
-      "category": "video-downloader",
-      "full_name": "deniscerri/ytdlnis",
-      "stars": 11877
-    },
-    {
-      "category": "ai-image",
-      "full_name": "Anil-matcha/Open-Generative-AI",
-      "stars": 40366
-    },
-    {
-      "category": "ai-image",
-      "full_name": "Anionex/banana-slides",
-      "stars": 16280
-    },
-    {
-      "category": "ai-image",
-      "full_name": "HisMax/RedInk",
-      "stars": 5841
-    },
-    {
-      "category": "ai-image",
-      "full_name": "koishijs/novelai-bot",
-      "stars": 2548
-    },
-    {
-      "category": "ai-image",
-      "full_name": "arezoumarita2-spec/ai-image-video-generators-no-filter",
-      "stars": 2481
-    },
-    {
-      "category": "ai-image",
-      "full_name": "kesnsandi/Uncensored-AI-Image-Video-Generator",
-      "stars": 2380
-    },
-    {
-      "category": "ai-image",
-      "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
-      "stars": 1975
-    },
-    {
-      "category": "ai-image",
-      "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
-      "stars": 1933
-    },
-    {
-      "category": "ai-image",
-      "full_name": "lcy362/agnes-video-generator",
-      "stars": 1443
-    },
-    {
-      "category": "ai-image",
-      "full_name": "Nutlope/blinkshot",
-      "stars": 1057
-    },
-    {
-      "category": "screenshot",
-      "full_name": "dylanaraps/neofetch",
-      "stars": 23590
-    },
-    {
-      "category": "screenshot",
-      "full_name": "mg-chao/snow-shot",
-      "stars": 9385
-    },
-    {
-      "category": "screenshot",
-      "full_name": "bbc/wraith",
-      "stars": 4816
-    },
-    {
-      "category": "screenshot",
-      "full_name": "sw33tLie/macshot",
-      "stars": 4667
-    },
-    {
-      "category": "screenshot",
-      "full_name": "ksnip/ksnip",
-      "stars": 3421
-    },
-    {
-      "category": "screenshot",
-      "full_name": "AnyListen/tools-ocr",
-      "stars": 3055
-    },
-    {
-      "category": "screenshot",
-      "full_name": "dynobo/normcap",
-      "stars": 2811
-    },
-    {
-      "category": "screenshot",
-      "full_name": "yuan278501381/Tools3000",
-      "stars": 2488
-    },
-    {
-      "category": "screenshot",
-      "full_name": "wabarc/wayback",
-      "stars": 2267
-    },
-    {
-      "category": "screenshot",
-      "full_name": "riccardoperra/codeimage",
-      "stars": 2094
-    },
-    {
-      "category": "music-player",
-      "full_name": "pear-devs/pear-desktop",
-      "stars": 34307
-    },
-    {
-      "category": "music-player",
-      "full_name": "qier222/YesPlayMusic",
-      "stars": 34228
-    },
-    {
-      "category": "music-player",
-      "full_name": "nukeop/nuclear",
-      "stars": 19226
-    },
-    {
-      "category": "music-player",
-      "full_name": "algerkong/AlgerMusicPlayer",
-      "stars": 18541
-    },
-    {
-      "category": "music-player",
-      "full_name": "chthollyphile/folia-major",
-      "stars": 15007
-    },
-    {
-      "category": "music-player",
-      "full_name": "realidkroo/Mochy-Music",
-      "stars": 11369
-    },
-    {
-      "category": "music-player",
-      "full_name": "jeffvli/feishin",
-      "stars": 10741
-    },
-    {
-      "category": "music-player",
-      "full_name": "katspaugh/wavesurfer.js",
-      "stars": 10522
-    },
-    {
-      "category": "music-player",
-      "full_name": "rukamori/ArchiveTune",
-      "stars": 9746
-    },
-    {
-      "category": "music-player",
-      "full_name": "trazyn/ieaseMusic",
-      "stars": 8721
+      "key": "music-player",
+      "name": "音乐播放器",
+      "repos": [
+        {
+          "full_name": "pear-devs/pear-desktop",
+          "name": "pear-desktop",
+          "html_url": "https://github.com/pear-devs/pear-desktop",
+          "description": "Pear 🍐 is extension for music player",
+          "language": "TypeScript",
+          "stargazers_count": 34307,
+          "updated_at": "2026-12-27T10:18:21Z",
+          "pushed_at": "2026-12-25T10:52:48Z",
+          "topics": [
+            "desktop-app",
+            "electron",
+            "linux",
+            "mac",
+            "macosx",
+            "music",
+            "music-player",
+            "music-player-application",
+            "music-player-extension",
+            "node",
+            "windows"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "qier222/YesPlayMusic",
+          "name": "YesPlayMusic",
+          "html_url": "https://github.com/qier222/YesPlayMusic",
+          "description": "All your music, in one refined player. An open-source desktop music player for macOS, Windows, and Linux — with plugin support.",
+          "language": "Go",
+          "stargazers_count": 34229,
+          "updated_at": "2026-12-27T10:33:02Z",
+          "pushed_at": "2026-12-21T13:25:20Z",
+          "topics": [
+            "desktop-app",
+            "emby",
+            "go",
+            "jellyfin",
+            "linux",
+            "lyrics",
+            "mac",
+            "macos",
+            "mcp",
+            "music",
+            "music-player",
+            "mygo",
+            "navidrome",
+            "player",
+            "plex",
+            "self-hosted",
+            "streaming",
+            "subsonic",
+            "windows",
+            "yesplaymusic-plugin"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "nukeop/nuclear",
+          "name": "nuclear",
+          "html_url": "https://github.com/nukeop/nuclear",
+          "description": "Streaming music player that finds free music for you",
+          "language": "TypeScript",
+          "stargazers_count": 19228,
+          "updated_at": "2026-12-27T11:20:11Z",
+          "pushed_at": "2026-12-27T02:24:47Z",
+          "topics": [
+            "desktop-app",
+            "linux",
+            "mac",
+            "mcp",
+            "mcp-server",
+            "music",
+            "music-player",
+            "react",
+            "rust",
+            "spotify",
+            "streaming",
+            "tauri",
+            "typescript",
+            "windows"
+          ],
+          "license": "AGPL-3.0"
+        },
+        {
+          "full_name": "algerkong/AlgerMusicPlayer",
+          "name": "AlgerMusicPlayer",
+          "html_url": "https://github.com/algerkong/AlgerMusicPlayer",
+          "description": "一个第三方音乐播放器、本地服务、桌面歌词、音乐下载、远程控制",
+          "language": "TypeScript",
+          "stargazers_count": 18543,
+          "updated_at": "2026-12-27T10:57:57Z",
+          "pushed_at": "2026-12-21T02:01:11Z",
+          "topics": [
+            "alger",
+            "music",
+            "music-player"
+          ],
+          "license": "MIT"
+        },
+        {
+          "full_name": "chthollyphile/folia-major",
+          "name": "folia-major",
+          "html_url": "https://github.com/chthollyphile/folia-major",
+          "description": "专注于绚丽的歌词动画效果的本地音乐/navidrome/第三方多平台在线音乐播放器 A multi-platform music player for local files, Navidrome, and online streaming services, featuring stunning animated lyrics.",
+          "language": "TypeScript",
+          "stargazers_count": 15013,
+          "updated_at": "2026-12-27T11:31:32Z",
+          "pushed_at": "2026-12-27T05:29:34Z",
+          "topics": [
+            "ai",
+            "music",
+            "music-player",
+            "navidrome-client",
+            "player",
+            "pwa",
+            "react",
+            "typescript",
+            "vercel-deployment"
+          ],
+          "license": "AGPL-3.0"
+        },
+        {
+          "full_name": "realidkroo/Mochy-Music",
+          "name": "Mochy-Music",
+          "html_url": "https://github.com/realidkroo/Mochy-Music",
+          "description": "A modern, cool, sleek music player. made with <3",
+          "language": "Kotlin",
+          "stargazers_count": 11375,
+          "updated_at": "2026-12-27T11:27:53Z",
+          "pushed_at": "2026-12-27T09:58:23Z",
+          "topics": [
+            "music",
+            "music-player",
+            "player",
+            "player-video",
+            "players"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "jeffvli/feishin",
+          "name": "feishin",
+          "html_url": "https://github.com/jeffvli/feishin",
+          "description": "A modern self-hosted music player.",
+          "language": "TypeScript",
+          "stargazers_count": 10742,
+          "updated_at": "2026-12-27T10:39:04Z",
+          "pushed_at": "2026-12-24T01:03:25Z",
+          "topics": [
+            "jellyfin",
+            "music-player",
+            "navidrome",
+            "self-hosted",
+            "subsonic",
+            "subsonic-client"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "katspaugh/wavesurfer.js",
+          "name": "wavesurfer.js",
+          "html_url": "https://github.com/katspaugh/wavesurfer.js",
+          "description": "Audio waveform player",
+          "language": "TypeScript",
+          "stargazers_count": 10522,
+          "updated_at": "2026-12-27T07:07:05Z",
+          "pushed_at": "2026-12-27T09:49:15Z",
+          "topics": [
+            "audio",
+            "javascript",
+            "music",
+            "typescript",
+            "waveform",
+            "web-audio"
+          ],
+          "license": "BSD-3-Clause"
+        },
+        {
+          "full_name": "rukamori/ArchiveTune",
+          "name": "ArchiveTune",
+          "html_url": "https://github.com/rukamori/ArchiveTune",
+          "description": "🌸 The Cutest Music Player With Support Local File and Youtube Music for Android!",
+          "language": "Kotlin",
+          "stargazers_count": 9747,
+          "updated_at": "2026-12-27T11:25:46Z",
+          "pushed_at": "2026-12-21T17:05:57Z",
+          "topics": [
+            "android-application",
+            "android-studio",
+            "foss",
+            "jetpack-compose",
+            "kotlin",
+            "material-design",
+            "material-ui",
+            "material3",
+            "material3-android",
+            "music",
+            "music-player",
+            "music-player-foss",
+            "mvvm",
+            "mvvm-architecture",
+            "newpipe",
+            "streaming-apps",
+            "youtube-music",
+            "youtube-music-client"
+          ],
+          "license": "GPL-3.0"
+        },
+        {
+          "full_name": "trazyn/ieaseMusic",
+          "name": "ieaseMusic",
+          "html_url": "https://github.com/trazyn/ieaseMusic",
+          "description": "网易云音乐第三方",
+          "language": "JavaScript",
+          "stargazers_count": 8721,
+          "updated_at": "2026-12-25T07:45:28Z",
+          "pushed_at": "2023-02-16T05:08:28Z",
+          "topics": [
+            "electron",
+            "electron-app",
+            "highquality-music",
+            "jss",
+            "mobx",
+            "music",
+            "music-player",
+            "netease-cloud-music",
+            "netease-cloudmusic",
+            "netease-music",
+            "player",
+            "react",
+            "unblocker",
+            "wang-yi"
+          ],
+          "license": "MIT"
+        }
+      ]
     }
   ]
 }
