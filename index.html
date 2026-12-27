@@ -161,6 +161,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
     <div style="display:flex;gap:8px;margin-bottom:14px">
       <button class="btn btn-green" id="tabLogin" style="flex:1">邮箱登录</button>
       <button class="btn" id="tabRegister" style="flex:1">注册账号</button>
+      <button class="btn" id="tabMember" style="flex:1;color:#e3b341">👑 会员套餐</button>
     </div>
     <div id="formLogin">
       <input id="liEmail" type="email" placeholder="邮箱" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
@@ -176,6 +177,27 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <input id="rgName" placeholder="设置用户名" style="width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
       <input id="rgPass" type="password" placeholder="设置密码（至少 8 位）" style="width:100%;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 12px">
       <button class="btn btn-green" id="doRegister" style="width:100%;padding:10px">注册并登录</button>
+    </div>
+    <div id="formMember" style="display:none">
+      <p id="memberStatus" style="margin-bottom:12px"></p>
+      <div style="display:flex;gap:10px;margin-bottom:14px">
+        <div style="flex:1;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+          <div style="color:var(--muted)">月度会员</div>
+          <div style="font-size:28px;font-weight:700;margin:6px 0">¥7<span style="font-size:14px;color:var(--muted)">/月</span></div>
+          <div style="color:var(--muted);font-size:13px">先体验一个月</div>
+        </div>
+        <div style="flex:1;border:1px solid #e3b341;border-radius:10px;padding:16px;text-align:center">
+          <div style="color:#e3b341">年度会员 · 更划算</div>
+          <div style="font-size:28px;font-weight:700;margin:6px 0">¥58<span style="font-size:14px;color:var(--muted)">/年</span></div>
+          <div style="color:var(--muted);font-size:13px">约 ¥4.8/月，省 ¥26</div>
+        </div>
+      </div>
+      <p style="line-height:1.9">👑 会员权益<br>
+      · 搜索加速不限流，翻页更快<br>
+      · 收藏项目更新提醒<br>
+      · 无广告<br>
+      · 与光屿壁纸站会员互通，一份钱两站用</p>
+      <p style="color:var(--muted);margin-top:12px;line-height:1.8">开通方式：支付宝扫码付款（与<a href="https://guangyulumina.dpdns.org/" target="_blank" rel="noopener">光屿壁纸站</a>同一收款码，在壁纸站会员页扫码），付款备注填你的注册邮箱；付完通过<a href="https://github.com/askaremen/lumina-download/issues" target="_blank" rel="noopener">站长联系方式</a>告知邮箱，手动开通。免费搜索下载不受影响。</p>
     </div>
     <p id="loginHint" style="color:var(--muted);font-size:13px;margin-top:12px"></p>
   </div>
@@ -598,18 +620,27 @@ const modal=document.getElementById('modal');
 function openModal(){modal.style.display='flex';
   document.getElementById('loginHint').textContent='会员开通：支付宝付款后联系站长手动开通（与光屿壁纸站互通）。';}
 document.getElementById('loginBtn').onclick=openModal;
-document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openModal()};
+document.getElementById('memberBtn').onclick=e=>{e.preventDefault();openModal();authTab('member')};
 document.getElementById('modalClose').onclick=()=>modal.style.display='none';
 modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
 const hint=t=>document.getElementById('loginHint').textContent=t;
-function authTab(reg){
-  document.getElementById('formLogin').style.display=reg?'none':'';
-  document.getElementById('formRegister').style.display=reg?'':'none';
-  document.getElementById('tabLogin').className='btn'+(reg?'':' btn-green');
-  document.getElementById('tabRegister').className='btn'+(reg?' btn-green':'');
+function authTab(which){
+  document.getElementById('formLogin').style.display=which==='login'?'':'none';
+  document.getElementById('formRegister').style.display=which==='register'?'':'none';
+  document.getElementById('formMember').style.display=which==='member'?'':'none';
+  document.getElementById('tabLogin').className='btn'+(which==='login'?' btn-green':'');
+  document.getElementById('tabRegister').className='btn'+(which==='register'?' btn-green':'');
+  document.getElementById('tabMember').className='btn'+(which==='member'?' btn-green':'');
+  if(which==='member'){
+    const st=document.getElementById('memberStatus');
+    if(ME&&ME.user&&ME.member)st.innerHTML='👑 你已是会员'+(ME.member_until?'，到期 '+new Date(ME.member_until).toLocaleDateString('zh-CN'):'');
+    else if(ME&&ME.user)st.textContent='你已登录（'+ME.user.username+'），还不是会员，选个套餐开通吧。';
+    else st.textContent='先登录/注册账号，再开通会员。';
+  }
 }
-document.getElementById('tabLogin').onclick=()=>authTab(false);
-document.getElementById('tabRegister').onclick=()=>authTab(true);
+document.getElementById('tabLogin').onclick=()=>authTab('login');
+document.getElementById('tabRegister').onclick=()=>authTab('register');
+document.getElementById('tabMember').onclick=()=>authTab('member');
 async function authPost(path,data){
   const r=await fetchT(API_BASE+path,{method:'POST',credentials:'include',
     headers:{'content-type':'application/json'},body:JSON.stringify(data)},10000);
