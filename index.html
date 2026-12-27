@@ -283,13 +283,25 @@ let boardData=null,trendingData=null;
 async function loadBoard(){
   try{const r=await fetch('data/repos.json');if(r.ok)boardData=await r.json()}catch(e){}
   try{const r=await fetch('data/trending.json');if(r.ok)trendingData=await r.json()}catch(e){}
+  // 实时热门：直接查 GitHub 官方 API（10 分钟本地缓存），失败回退到每日数据
+  try{
+    const c=JSON.parse(localStorage.getItem('lumina-trending-live')||'null');
+    if(c&&Date.now()-c.t<6e5){trendingData=c.d}
+    else{
+      const since=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+      const res=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent('created:>'+since)+'&sort=stars&order=desc&per_page=40');
+      if(res.ok){const items=clean((await res.json()).items||[]).slice(0,25);
+        if(items.length){trendingData={updated_at:new Date().toISOString(),since,repos:items,live:true};
+          localStorage.setItem('lumina-trending-live',JSON.stringify({t:Date.now(),d:trendingData}));}}
+    }
+  }catch(e){}
   renderTabs(0);renderTrending();renderTrend();
   const names=[...new Set([...allRepos(),...((trendingData&&trendingData.repos)||[])].map(r=>r.full_name))];
   document.getElementById('suggest').innerHTML=names.map(n=>'<option value="'+esc(n)+'">').join('');
 }
 function renderTrending(){
   const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,25);
-  const when=trendingData?('更新于 '+fmtDate(trendingData.updated_at)+' · 近 7 天新建项目按星数排序'):'';
+  const when=trendingData?((trendingData.live?'🟢 实时数据 · ':'')+'更新于 '+new Date(trendingData.updated_at).toLocaleString('zh-CN',{hour12:false})+' · 近 7 天新建项目按星数排序'):'';
   $('#results').innerHTML=(when?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">'+when+'</p>':'')
     +(items.length?items.map(repoCard).join(''):'<div class="status">暂无热门数据，直接搜索试试。</div>');
   bindCards($('#results'));
@@ -484,6 +496,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
     e.preventDefault();document.getElementById('q').focus();}});
 renderHistory();
+setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
 document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;const q=document.getElementById('q').value;if(q)search(q)};
 loadBoard();
 </script>
