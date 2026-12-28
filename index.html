@@ -612,7 +612,15 @@ function renderBoard(){
 }
 function renderTrend(){
   const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,8);
-  if(items.length)$('#trend').innerHTML=items.map(r=>'<li><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a><br><span class="stars">★ '+fmtStars(r.stargazers_count)+(r.language?' · '+esc(r.language):'')+'</span></li>').join('');
+  if(!items.length)return;
+  const when=trendingData?((trendingData.live?'🟢 实时':'')+' 更新于 '+new Date(trendingData.updated_at).toLocaleTimeString('zh-CN',{hour12:false})):'';
+  $('#trend').innerHTML='<li style="color:var(--muted);font-size:12px">'+when+' · 近7天新项目</li>'
+   +items.map(r=>'<li><a href="#" class="trend-name" data-full="'+esc(r.full_name)+'">'+esc(r.full_name)+'</a><br>'
+    +'<span class="note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;font-size:12px">📌 '+esc(noteOf(r))+'</span><br>'
+    +'<span class="stars">★ '+fmtStars(r.stargazers_count)+(r.language?' · '+esc(r.language):'')+'</span></li>').join('');
+  $('#trend').querySelectorAll('.trend-name').forEach(a=>a.onclick=e=>{e.preventDefault();
+    document.getElementById('q').value=a.dataset.full;search(a.dataset.full);window.scrollTo(0,0)});
+  translateNotes($('#trend'));
 }
 
 function renderCategory(name,query){
