@@ -229,7 +229,7 @@ table td{border-bottom:1px solid var(--border2)}
 </div>
 
 <div id="memberModal" style="display:none;position:fixed;inset:0;background:rgba(1,4,9,.7);z-index:50;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#161b22;border:1px solid var(--border);border-radius:12px;max-width:440px;width:100%;padding:28px">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:14px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;padding:24px 28px">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2 style="font-size:20px">👑 光屿会员</h2>
       <button class="btn" id="memberClose">✕</button>
@@ -369,12 +369,11 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +'<span>'+starSvg+fmtStars(r.stargazers_count)+'</span>'
    +'<span>更新于 '+fmtDate(r.updated_at||r.pushed_at)+'</span>'
    +((r.license&&r.license.spdx_id?r.license.spdx_id:r.license)?'<span>⚖ '+esc(r.license.spdx_id||r.license)+'</span>':'')+'</div>'
-   +'<div class="actions"><button class="btn btn-green act-quick">⚡ 一键下载推荐版</button><button class="btn act-dl">⬇ 查看下载</button>'
+   +'<div class="actions"><button class="btn btn-green act-dl">⬇ 查看下载</button>'
    +'<button class="btn act-fav">'+(isFav(r.full_name)?'★ 已收藏':'☆ 收藏')+'</button>'
    +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
    +'<button class="btn act-readme">项目介绍</button>'
-   +'<button class="btn act-cmp">⚖ 对比</button>'
-   +'<button class="btn act-detail">📄 项目详情</button>'
+      +'<button class="btn act-detail">📄 项目详情</button>'
    +'<button class="btn act-share">🔗 分享</button>'
    +'<button class="btn act-follow">'+(isFollow(r.full_name)?'🔔 已关注':'🔔 关注更新')+'</button>'
    +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
@@ -404,7 +403,6 @@ function bindCards(scope){
       if(isFav(full)){list=list.filter(r=>r.full_name!==full);e.target.textContent='☆ 收藏'}
       else{const r=REPO_MAP[full];if(r)list.unshift(r);e.target.textContent='★ 已收藏'}
       localStorage.setItem('lumina-favs',JSON.stringify(list.slice(0,100)));syncFavs();};
-    card.querySelector('.act-cmp').onclick=()=>toggleCompare(full);
     card.querySelector('.act-detail').onclick=()=>openDetail(full);
     card.querySelector('.act-share').onclick=e=>{
       const url=location.origin+location.pathname+'?q='+encodeURIComponent(full);
@@ -434,10 +432,13 @@ function bindCards(scope){
         let html=await res.text();
         html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'')
           .replace(/https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//g,'https://cdn.jsdelivr.net/gh/$1/$2@$3/');
-        slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px">项目 README（原文）· <a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a> · 浏览器可右键翻译成中文</p><div class="readme-body">'+html+'</div></div>';
+        slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px">项目介绍（自动翻译成中文）· <a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a></p><div class="readme-body">'+html+'</div></div>';
+        translateReadme(slot.querySelector('.readme-body'));
+        slot.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
+          e.preventDefault();card.scrollIntoView({behavior:'smooth',block:'start'})});
       }catch(e){slot.innerHTML='<div class="status">该项目没有 README，或加载被限流。</div>'}
     };
-    card.querySelector('.act-quick').onclick=async e=>{
+    const _q=card.querySelector('.act-quick');if(_q)_q.onclick=async e=>{
       const btn=e.target;btn.textContent='查找适合你的版本…';btn.disabled=true;
       try{
         const res=await fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},8000);
@@ -974,6 +975,24 @@ async function checkFollowUpdates(){
 }
 setTimeout(checkFollowUpdates,3000);
 
+
+
+async function translateReadme(root){
+  if(!root||!API_BASE)return;
+  const els=[...root.querySelectorAll('p,li,h1,h2,h3,h4,td,th')].filter(e=>{
+    const t=e.textContent.trim();
+    return t.length>3&&t.length<600&&!/[\u4e00-\u9fff]/.test(t)&&!e.querySelector('code,pre')});
+  for(let i=0;i<els.length;i+=15){
+    const batch=els.slice(i,i+15);
+    try{
+      const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
+        headers:{'content-type':'application/json'},
+        body:JSON.stringify({texts:batch.map(e=>e.textContent.trim())})},30000);
+      const d=await r.json();
+      (d.texts||[]).forEach((zh,j)=>{if(zh&&/[\u4e00-\u9fff]/.test(zh))batch[j].textContent=zh});
+    }catch(e){break}
+  }
+}
 
 async function openDetail(full){
   const m=document.getElementById('detailModal');m.style.display='flex';
