@@ -899,20 +899,24 @@ function toggleCompare(full){
 function renderCompare(){
   let bar=document.getElementById('cmpBar');
   if(!bar){bar=document.createElement('div');bar.id='cmpBar';
-    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#161b22;border-top:1px solid var(--border);z-index:60;padding:14px 18px;max-height:55vh;overflow-y:auto';
+    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#0d1117;border-top:1px solid var(--border);z-index:60;padding:16px 18px;max-height:60vh;overflow-y:auto;box-shadow:0 -8px 30px rgba(0,0,0,.5)';
     document.body.appendChild(bar);}
   if(!CMP.length){bar.remove();return}
   const rows=CMP.map(f=>REPO_MAP[f]).filter(Boolean);
-  const cell=(label,fn)=>'<tr><td style="color:var(--muted);padding:6px 10px">'+label+'</td>'+rows.map(r=>'<td style="padding:6px 10px">'+fn(r)+'</td>').join('')+'</tr>';
-  bar.innerHTML='<div style="max-width:1100px;margin:0 auto"><div style="display:flex;justify-content:space-between"><b>⚖ 项目对比（'+rows.length+'/3）</b><button class="btn" onclick="CMP=[];renderCompare()">关闭</button></div>'
-   +'<table style="width:100%;border-collapse:collapse;margin-top:8px">'
-   +cell('项目',r=>'<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a>')
-   +cell('中文备注',r=>'📌 '+esc(noteOf(r)))
-   +cell('星标',r=>'★ '+fmtStars(r.stargazers_count))
-   +cell('语言',r=>esc(r.language||'-'))
-   +cell('许可证',r=>esc((r.license&&(r.license.spdx_id||r.license))||'-'))
-   +cell('最近更新',r=>fmtDate(r.updated_at||r.pushed_at))
-   +'</table></div>';
+  const lic=r=>{const l=r.license;if(!l)return'未标注';return typeof l==='string'?l:(l.spdx_id||l.name||'未标注')};
+  bar.innerHTML='<div style="max-width:1100px;margin:0 auto">'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:16px">⚖ 项目对比（'+rows.length+'/3）</b><button class="btn" onclick="CMP=[];renderCompare()">关闭</button></div>'
+   +'<div style="display:grid;grid-template-columns:repeat('+rows.length+',1fr);gap:14px">'
+   +rows.map(r=>'<div style="background:#161b22;border:1px solid var(--border);border-radius:10px;padding:16px">'
+     +'<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener" style="font-weight:700;font-size:15px">'+esc(r.full_name)+'</a>'
+     +'<p style="color:#3fb950;font-size:13px;margin:8px 0">📌 '+esc(noteOf(r))+'</p>'
+     +'<p style="color:var(--muted);font-size:13px;line-height:1.9;margin:0">★ '+fmtStars(r.stargazers_count)
+     +'<br>语言：'+esc(r.language||'-')
+     +'<br>许可证：'+esc(lic(r))
+     +'<br>最近更新：'+fmtDate(r.updated_at||r.pushed_at)+'</p>'
+     +'<button class="btn" style="margin-top:10px" onclick="toggleCompare(\''+esc(r.full_name)+'\')">移出对比</button>'
+     +'</div>').join('')
+   +'</div></div>';
 }
 async function checkFollowUpdates(){
   const list=follows();if(!list.length)return;
