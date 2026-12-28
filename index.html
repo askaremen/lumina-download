@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://lumina-download-api.champlintremaine2.workers.dev"><link rel="preconnect" href="https://github.com"><link rel="dns-prefetch" href="https://gh-proxy.com">
 <title>光屿开源下载 · GitHub 中文搜索与下载（非官方）</title>
 <meta name="description" content="用中文搜索 GitHub 开源项目，一键直达官方下载：自动标注 Windows/macOS/Linux/Android 版本与文件大小。非官方便利工具，文件来自 GitHub 官方。">
 <link rel="canonical" href="https://gh.guangyulumina.dpdns.org/">
@@ -108,6 +109,33 @@ input,select{border-radius:8px}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:6px}
 table th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
 table td{border-bottom:1px solid var(--border2)}
+
+:root{--bg:#05080f;--header:rgba(8,12,20,.82);--border:#1b2a3d;--border2:#14202f;--text:#e8f4ff;--muted:#8aa3b8;--green:#00e676;--cyan:#00e5ff}
+body{background:
+ radial-gradient(1100px 500px at 85% -120px,rgba(0,229,255,.14),transparent 60%),
+ radial-gradient(900px 480px at 8% -80px,rgba(0,230,118,.12),transparent 60%),
+ linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px),
+ var(--bg);background-size:auto,auto,44px 44px,44px 44px,auto}
+header{border-bottom:1px solid rgba(0,229,255,.18);box-shadow:0 1px 24px rgba(0,229,255,.08)}
+.hero h1{background:linear-gradient(92deg,#fff 20%,#00e5ff 55%,#00e676 90%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.bigsearch input,.hsearch input{background:rgba(10,18,30,.85);border:1px solid rgba(0,229,255,.35);box-shadow:0 0 0 1px rgba(0,229,255,.08),0 0 26px rgba(0,229,255,.12)}
+.bigsearch input:focus,.hsearch input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 32px rgba(0,229,255,.35)}
+.btn{background:rgba(16,28,44,.9);border:1px solid #24405e;color:var(--text);border-radius:9px}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.25)}
+.btn-green{background:linear-gradient(92deg,#00c853,#00e5ff);border:none;color:#03130a;font-weight:800}
+.btn-green:hover{box-shadow:0 0 22px rgba(0,230,118,.5)}
+.chip{background:rgba(12,22,38,.85);border:1px solid #1e3a56;color:#bfe9ff}
+.chip:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 12px rgba(0,229,255,.3)}
+.tab{border:1px solid transparent}
+.tab.on,.tab.active{background:linear-gradient(92deg,rgba(0,200,83,.25),rgba(0,229,255,.25));border-color:rgba(0,229,255,.5);color:#fff}
+.repo,.box{background:linear-gradient(165deg,rgba(17,28,45,.92),rgba(9,15,26,.94));border:1px solid #1d3049;border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.repo:hover{border-color:rgba(0,229,255,.55);box-shadow:0 14px 40px rgba(0,229,255,.14);transform:translateY(-2px)}
+.repo{transition:transform .18s,border-color .18s,box-shadow .18s}
+.note{background:linear-gradient(92deg,rgba(0,200,83,.16),rgba(0,229,255,.10));border:1px solid rgba(0,230,118,.35);color:#b9ffd9}
+a{color:#4dd8ff}
+::selection{background:rgba(0,229,255,.35)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -373,7 +401,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   const parts=r.full_name.split('/');const owner=parts[0],name=parts.slice(1).join('/');
   const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(TOPIC_ZH[t]||t)+'</button>').join('');
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
-   +'<div class="repo-head"><img src="https://github.com/'+esc(owner)+'.png?size=40" alt="" loading="lazy" style="width:22px;height:22px;border-radius:50%">'+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
+   +'<div class="repo-head"><img src="https://github.com/'+esc(owner)+'.png?size=40" alt="" loading="lazy" decoding="async" style="width:22px;height:22px;border-radius:50%">'+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
    +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
