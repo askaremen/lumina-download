@@ -41,6 +41,14 @@ input{background:var(--bg);border:1px solid var(--border);border-radius:6px;colo
   <div id="member" style="border:1px solid var(--border);border-radius:10px;padding:16px;min-width:240px"></div>
 </div>
 <div class="card">
+  <h2 style="margin:0 0 10px">⬇ 下载历史</h2>
+  <div id="dlHistory"></div>
+</div>
+<div class="card">
+  <h2 style="margin:0 0 10px">🔔 关注更新的项目</h2>
+  <div id="followList"></div>
+</div>
+<div class="card">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <h2 style="margin:0">⭐ 我的收藏（<span id="favCount">0</span>）</h2>
     <input id="favSearch" placeholder="搜索收藏…" style="min-width:220px">
@@ -122,6 +130,16 @@ document.getElementById('avatarFile').onchange=e=>{
     }else ITEMS=favs();
   }catch(e){ITEMS=favs()}
   render(true);
+  const dl=JSON.parse(localStorage.getItem('lumina-downloads')||'[]');
+  document.getElementById('dlHistory').innerHTML=dl.length?dl.slice(0,30).map(d=>
+    '<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:14px"><b>'+esc(d.full||'')+'</b> '+esc(d.file||'')
+    +' <span style="color:var(--muted)">'+new Date(d.ts).toLocaleString('zh-CN',{hour12:false})+'</span></div>').join('')
+    :'<p style="color:var(--muted)">还没有下载记录。</p>';
+  const fo=JSON.parse(localStorage.getItem('lumina-follows')||'[]');
+  document.getElementById('followList').innerHTML=fo.length?fo.map(f=>
+    '<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:14px"><a href="./?q='+encodeURIComponent(f.full)+'">'+esc(f.full)+'</a>'
+    +' <span style="color:var(--muted)">当前版本 '+(esc(f.tag||'未知'))+'</span></div>').join('')
+    :'<p style="color:var(--muted)">还没有关注的项目，在项目卡片点「🔔 关注更新」。</p>';
 })();
 </script>
 </body>

@@ -132,6 +132,14 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <button class="chip" data-q="ai tools">AI 工具</button>
       <button class="chip" data-q="download manager">下载工具</button>
     </div>
+    <div class="hot">分类：
+      <button class="chip" data-q="ai tools">🤖 AI 工具</button>
+      <button class="chip" data-q="windows app">🪟 Windows 软件</button>
+      <button class="chip" data-q="developer tools">🛠 开发工具</button>
+      <button class="chip" data-q="media player">🎬 影音工具</button>
+      <button class="chip" data-q="android app">📱 安卓应用</button>
+      <button class="chip" data-q="pdf tools">📄 PDF 工具</button>
+    </div>
     <div class="hot" id="history"></div><datalist id="suggest"></datalist>
   </div>
 </section>
@@ -139,6 +147,12 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
 <div class="wrap" id="discover">
   <main>
     <div style="display:flex;align-items:center;gap:8px"><div class="tabs" id="tabs" style="flex:1"></div><select id="sortSel" class="btn" style="padding:4px 8px"><option value="stars">按星数</option><option value="updated">最近更新</option></select></div>
+    <div id="filters" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0">
+      <select id="fLang" class="btn"><option value="">全部语言</option><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Rust</option><option>Go</option><option>C++</option><option>Java</option><option>C#</option></select>
+      <select id="fStars" class="btn"><option value="">星标不限</option><option value="1000">★ 1000+</option><option value="10000">★ 1万+</option><option value="50000">★ 5万+</option></select>
+      <select id="fUpdated" class="btn"><option value="">更新不限</option><option value="30">近30天更新</option><option value="180">近半年更新</option><option value="365">近一年更新</option></select>
+      <button class="btn" id="fApply">筛选搜索</button>
+    </div>
     <div id="results"><div class="status">加载榜单中…</div></div>
     <div style="text-align:center;padding:18px 0"><button class="btn" id="loadMore" style="display:none;padding:10px 36px;font-size:15px">加载更多 ↓</button><p id="pageInfo" style="color:var(--muted);font-size:12px;margin-top:8px"></p></div>
   </main>
@@ -231,12 +245,16 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
         </div>
         <p id="payHint" style="color:var(--muted);font-size:13px;margin-top:10px"></p>
       </div>
-      <p style="line-height:1.9">👑 会员权益<br>
-      · 搜索加速不限流，翻页更快<br>
-      · 收藏项目更新提醒<br>
-      · 无广告<br>
-      · 与光屿壁纸站会员互通，一份钱两站用</p>
-      <p style="color:var(--muted);margin-top:12px;line-height:1.8">开通方式：支付宝扫码付款（与<a href="https://guangyulumina.dpdns.org/" target="_blank" rel="noopener">光屿壁纸站</a>同一收款码，在壁纸站会员页扫码），付款备注填你的注册邮箱；付完通过<a href="https://github.com/askaremen/lumina-download/issues" target="_blank" rel="noopener">站长联系方式</a>告知邮箱，手动开通。免费搜索下载不受影响。</p>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:6px">
+        <tr><th style="text-align:left;padding:6px">权益</th><th style="padding:6px">免费</th><th style="padding:6px">👑 会员</th></tr>
+        <tr><td style="padding:6px">搜索下载</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+        <tr><td style="padding:6px">搜索速度</td><td style="text-align:center">限流</td><td style="text-align:center;color:#3fb950">加速不限流</td></tr>
+        <tr><td style="padding:6px">收藏云同步</td><td style="text-align:center">登录后 ✓</td><td style="text-align:center">✓</td></tr>
+        <tr><td style="padding:6px">项目更新提醒</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+        <tr><td style="padding:6px">广告</td><td style="text-align:center">少量</td><td style="text-align:center;color:#3fb950">无广告</td></tr>
+        <tr><td style="padding:6px">光屿壁纸站会员</td><td style="text-align:center">—</td><td style="text-align:center;color:#3fb950">互通，一份钱两站用</td></tr>
+      </table>
+      <p style="color:var(--muted);margin-top:12px;line-height:1.8">开通方式：选套餐 → 支付宝扫码（备注填注册邮箱）→ 点「我已付款，通知站长开通」，站长收到邮件确认后开通。免费搜索下载不受影响。</p>
     </div>
   </div>
 </div>
@@ -259,6 +277,16 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
     <h3 style="margin-bottom:10px">⭐ 我的收藏（<span id="pfFavCount">0</span>）</h3>
     <div id="pfFavs"></div>
     <button class="btn" id="pfLogout" style="width:100%;padding:10px;margin-top:16px">退出登录</button>
+  </div>
+</div>
+
+<div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(1,4,9,.7);z-index:55;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:12px;max-width:680px;width:100%;max-height:88vh;overflow-y:auto;padding:26px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="dtTitle" style="font-size:19px"></h2>
+      <button class="btn" id="dtClose">✕</button>
+    </div>
+    <div id="dtBody" style="margin-top:14px"></div>
   </div>
 </div>
 <footer>
@@ -324,6 +352,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
    +'<button class="btn act-readme">项目介绍</button>'
    +'<button class="btn act-cmp">⚖ 对比</button>'
+   +'<button class="btn act-detail">📄 项目详情</button>'
    +'<button class="btn act-share">🔗 分享</button>'
    +'<button class="btn act-follow">'+(isFollow(r.full_name)?'🔔 已关注':'🔔 关注更新')+'</button>'
    +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
@@ -354,6 +383,7 @@ function bindCards(scope){
       else{const r=REPO_MAP[full];if(r)list.unshift(r);e.target.textContent='★ 已收藏'}
       localStorage.setItem('lumina-favs',JSON.stringify(list.slice(0,100)));syncFavs();};
     card.querySelector('.act-cmp').onclick=()=>toggleCompare(full);
+    card.querySelector('.act-detail').onclick=()=>openDetail(full);
     card.querySelector('.act-share').onclick=e=>{
       const url=location.origin+location.pathname+'?q='+encodeURIComponent(full);
       navigator.clipboard.writeText(full+' · 光屿开源下载：'+url);
@@ -680,11 +710,20 @@ async function search(q,fromTab,keepExisting){
       const note=document.querySelector('#results p');
       if(note)note.textContent='⚠️ 直连 GitHub 不稳定，正在显示本站缓存数据（每 6 小时更新），下载可用加速节点。';
     }else{
-      $('#results').innerHTML='<div class="status">'+(e.message==='rate'?'搜索太频繁被 GitHub 限流了，等一分钟再试。':'直连 GitHub 失败。可以先逛今日热门和分类缓存，或用链接中转生成加速链接。')+'</div>';
+      $('#results').innerHTML='<div class="status">'+(e.message==='rate'?'搜索太频繁被 GitHub 限流了，等一分钟再试。':'直连 GitHub 失败。可以先逛今日热门和分类缓存，或用链接中转生成加速链接。')+' <button class="btn" onclick="search(document.getElementById(\'q\').value)">重试</button></div>';
     }
   }
 }
 $('#go').onclick=()=>search($('#q').value);
+document.getElementById('fApply').onclick=()=>{
+  let q=($('#q').value||'').trim();if(!q){alert('先输入关键词再筛选');return}
+  const lang=document.getElementById('fLang').value;
+  const stars=document.getElementById('fStars').value;
+  const upd=document.getElementById('fUpdated').value;
+  if(lang)q+=' language:'+lang;
+  if(stars)q+=' stars:>'+stars;
+  if(upd)q+=' pushed:>'+new Date(Date.now()-upd*864e5).toISOString().slice(0,10);
+  search(q);};
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
@@ -884,6 +923,51 @@ async function checkFollowUpdates(){
   }
 }
 setTimeout(checkFollowUpdates,3000);
+
+
+async function openDetail(full){
+  const m=document.getElementById('detailModal');m.style.display='flex';
+  document.getElementById('dtTitle').textContent=full;
+  const body=document.getElementById('dtBody');
+  body.innerHTML='<div class="status">加载详情中…</div>';
+  try{
+    const [rr,lr]=await Promise.all([
+      fetchT('https://api.github.com/repos/'+full,{},8000),
+      fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},8000).catch(()=>null)]);
+    if(!rr.ok)throw new Error(rr.status);
+    const r=await rr.json();REPO_MAP[full]=r;
+    let rel=null;try{if(lr&&lr.ok)rel=await lr.json()}catch(e){}
+    const assets=(rel&&rel.assets)||[];
+    body.innerHTML=
+      '<p><span style="color:#3fb950;border:1px solid #238636;border-radius:20px;padding:2px 10px;font-size:13px">📌 '+esc(noteOf(r))+'</span></p>'
+      +'<p style="color:var(--muted);margin:10px 0">'+esc(r.description||'')+'</p>'
+      +'<p style="font-size:14px;line-height:1.9">作者：'+esc(r.owner.login)
+      +' · 许可证：'+esc((r.license&&r.license.spdx_id)||'未标注')
+      +'<br>★ '+fmtStars(r.stargazers_count)+' · Fork '+(r.forks_count||0).toLocaleString()
+      +' · 语言：'+esc(r.language||'-')+' · 更新于 '+fmtDate(r.pushed_at)
+      +'<br>官方仓库：<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.html_url)+'</a></p>'
+      +(rel?'<h3 style="margin:14px 0 8px">最新版 '+esc(rel.tag_name)+'（'+fmtDate(rel.published_at)+'）</h3>'
+        +(assets.length?assets.map(a=>'<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">'
+          +'<b>'+esc(a.name)+'</b> <span style="color:var(--muted)">'+osOf(a.name)+' · '+fmtSize(a.size)
+          +(a.digest?' · 校验 '+esc(a.digest.slice(0,24))+'…':'')+'</span><br>'
+          +'<span style="color:var(--muted);word-break:break-all">原始地址：'+esc(a.browser_download_url)+'</span><br>'
+          +'<a class="btn btn-green" href="'+esc(a.browser_download_url)+'" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">官方下载</a> '
+          +'<a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">加速下载（第三方节点）</a></div>').join('')
+          :'<p style="color:var(--muted)">该版本没有附件，可下载源码 zip。</p>')
+        :'<p style="color:var(--muted);margin-top:12px">该项目没有发布 Release，可复制 clone 命令获取源码。</p>');
+  }catch(e){body.innerHTML='<div class="status">详情加载失败（GitHub 限流或网络问题），<button class="btn" onclick="openDetail(\''+esc(full)+'\')">重试</button></div>'}
+}
+document.getElementById('dtClose').onclick=()=>document.getElementById('detailModal').style.display='none';
+document.getElementById('detailModal').addEventListener('click',e=>{if(e.target.id==='detailModal')e.target.style.display='none'});
+function logDownload(full,file){
+  try{let h=JSON.parse(localStorage.getItem('lumina-downloads')||'[]');
+  h.unshift({full,file,ts:Date.now()});
+  localStorage.setItem('lumina-downloads',JSON.stringify(h.slice(0,100)));}catch(e){}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href*="/releases/download/"]');
+  if(a){const card=e.target.closest('.repo');logDownload(card?card.dataset.full:'',a.textContent.trim())}
+});
 
 async function checkMe(){
   if(!API_BASE)return;
