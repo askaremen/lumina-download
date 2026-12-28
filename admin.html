@@ -44,13 +44,26 @@ const saved=localStorage.getItem('lumina-admin-secret');
 load(saved||'');
 
 async function loadLumina(){
+  const el=document.getElementById('lumina');
   try{
-    const r=await fetch('https://guangyulumina.dpdns.org/api/admin/stats',{credentials:'include'});
-    if(!r.ok)throw new Error(r.status);
-    const d=await r.json();
-    document.getElementById('lumina').innerHTML='<pre style="white-space:pre-wrap;font-size:13px;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px">'+JSON.stringify(d,null,2).slice(0,6000)+'</pre>';
+    const [rs,ru]=await Promise.all([
+      fetch('https://guangyulumina.dpdns.org/api/admin/stats',{credentials:'include'}),
+      fetch('https://guangyulumina.dpdns.org/api/admin/users?page=1&page_size=50',{credentials:'include'})]);
+    if(!rs.ok)throw new Error(rs.status);
+    const d=await rs.json(), site=d.site||{}, today=d.today||{}, l7=d.last7||{};
+    let h='<div class="cards">'
+      +[['图片',site.images],['注册用户',site.users],['在续会员',site.vip_active],
+        ['今日PV',today.pv],['今日下载',today.downloads],['近7天收入¥',l7.revenue]]
+        .map(x=>'<div class="card"><b>'+(x[1]??0)+'</b><span>'+x[0]+'</span></div>').join('')+'</div>';
+    const funnel=d.funnel||d.days||[];
+    if(funnel.length)h+='<table><tr><th>日期</th><th>PV</th><th>UV</th><th>注册</th><th>登录</th><th>下载</th><th>上传</th><th>评论</th><th>订单</th><th>收入¥</th></tr>'
+      +funnel.map(x=>'<tr><td>'+x.day+'</td><td>'+(x.pv||0)+'</td><td>'+(x.uv||0)+'</td><td>'+(x.registrations||0)+'</td><td>'+(x.logins||0)+'</td><td>'+(x.downloads||0)+'</td><td>'+(x.uploads||0)+'</td><td>'+(x.comments||0)+'</td><td>'+(x.orders||0)+'</td><td>'+(x.revenue||0)+'</td></tr>').join('')+'</table>';
+    if(ru.ok){const ud=await ru.json();
+      h+='<h2>壁纸站注册用户（共 '+(ud.total??ud.users.length)+'）</h2><table><tr><th>用户名</th><th>邮箱</th><th>注册时间</th><th>会员</th><th>上传</th><th>下载</th><th>评论</th><th>最近登录</th></tr>'
+      +ud.users.map(u=>'<tr><td>'+(u.nickname||u.username||'')+'</td><td>'+(u.email||'')+'</td><td>'+(u.created?new Date(u.created).toLocaleDateString('zh-CN'):'')+'</td><td>'+(u.member_active?'👑 剩'+u.vip_days_left+'天':'—')+'</td><td>'+(u.uploads||0)+'</td><td>'+(u.downloads||0)+'</td><td>'+(u.comments||0)+'</td><td>'+(u.last_login?new Date(u.last_login).toLocaleString('zh-CN'):'')+'</td></tr>').join('')+'</table>';}
+    el.innerHTML=h;
   }catch(e){
-    document.getElementById('lumina').innerHTML='<p class="muted">图片站数据接口对接中，可先去 <a href="https://guangyulumina.dpdns.org/me" target="_blank">图片站后台</a> 查看。</p>';
+    el.innerHTML='<p class="muted">请先登录 <a href="https://guangyulumina.dpdns.org/" target="_blank">光屿壁纸站</a> 站长账号，再刷新本页。</p>';
   }
 }
 loadLumina();
