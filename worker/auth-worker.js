@@ -10,7 +10,7 @@ function setCors(req){
   cors = {
     "access-control-allow-origin": ALLOWED.includes(origin) ? origin : ALLOWED[0],
     "access-control-allow-credentials": "true",
-    "access-control-allow-headers": "content-type",
+    "access-control-allow-headers": "content-type, x-admin-secret",
     "vary": "Origin",
   };
 }
@@ -267,7 +267,8 @@ export default {
     // 管理员后台：埋点 + 统计
     if (url.pathname === "/api/track" && req.method === "POST") {
       const t = String(body.type || "");
-      if (["visit", "download", "search"].includes(t)) await bump(env, t);
+      const me = await currentUser(env, req);
+      if (["visit", "download", "search"].includes(t) && !(me && me.email === "2218960900@qq.com")) await bump(env, t);
       return json({ ok: true });
     }
     if (url.pathname === "/api/admin/stats") {
