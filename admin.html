@@ -29,22 +29,27 @@ tr:hover td{background:#131b26}
 .act:last-child{border-bottom:none}.act time{color:#7d8590;font-size:12px;margin-left:auto;white-space:nowrap}
 .pill{background:#1c2b1f;color:#3fb950;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .err{color:#f85149}.muted{color:#7d8590}
-@media(max-width:760px){.layout{flex-direction:column}.side{width:auto;height:auto;position:static}.nav{flex-direction:row}.main{padding:20px}}
+.nav button{white-space:nowrap}.main{min-width:0}
+:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
+.loginbox{border:1px solid #223041;background:#10161f;border-radius:16px;padding:20px;max-width:560px;line-height:1.9}
+.loginbox a{color:#3fb950;font-weight:700}
+.btn-retry{background:linear-gradient(90deg,#238636,#2ea043);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px;min-height:44px}
+@media(max-width:760px){.layout{flex-direction:column}.side{width:auto;height:auto;position:static;padding:18px 14px}.nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}.nav button{padding:10px 12px;font-size:14px;min-height:44px}.side a{display:inline-block;margin-top:10px;padding:8px 10px 8px 0}.main{padding:20px 16px}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 </style></head><body><div class="layout">
 <aside class="side">
-<div class="brand"><img src="favicon.svg"><div><b>光屿后台</b><span>双站数据中心</span></div></div>
+<div class="brand"><img src="favicon.svg" alt="光屿"><div><b>光屿后台</b><span>双站数据中心</span></div></div>
 <nav class="nav">
-<button class="on" data-v="all">📊 双站总览</button>
-<button data-v="lumina">🖼 光屿壁纸站</button>
-<button data-v="gh">⬇ 开源下载站</button>
+<button class="on" data-v="all" aria-pressed="true">📊 双站总览</button>
+<button data-v="lumina" aria-pressed="false">🖼 光屿壁纸站</button>
+<button data-v="gh" aria-pressed="false">⬇ 开源下载站</button>
 </nav>
 <a href="./">→ 打开开源站</a>
 <a href="https://guangyulumina.dpdns.org/" target="_blank">→ 打开壁纸站</a>
 </aside>
 <main class="main">
-<div id="view-all"><h1>双站总览</h1><p class="sub">两个网站的核心数据</p><div id="all-body"><p class="muted">加载中…</p></div></div>
-<div id="view-lumina" style="display:none"><h1>光屿壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body"><p class="muted">加载中…</p></div></div>
-<div id="view-gh" style="display:none"><h1>光屿开源下载</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body"><p class="muted">加载中…</p></div></div>
+<div id="view-all"><h1>双站总览</h1><p class="sub">两个网站的核心数据</p><div id="all-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
+<div id="view-lumina" style="display:none"><h1>光屿壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
+<div id="view-gh" style="display:none"><h1>光屿开源下载</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
 </main></div><script>
 const API='https://lumina-download-api.champlintremaine2.workers.dev',LUM='https://guangyulumina.dpdns.org';
 let GH=null,LM=null,LMU=null,LMA=null;
@@ -58,7 +63,7 @@ function chart(days,key,label){
     +'</div><div class="barlab">'+days.map(d=>'<span>'+String(d.day).slice(5)+'</span>').join('')+'</div>');
 }
 document.querySelectorAll('.nav button').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.nav button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-pressed',x===t?'true':'false')});
   ['all','lumina','gh'].forEach(v=>document.getElementById('view-'+v).style.display=v===t.dataset.v?'':'none');
 });
 async function loadGH(){
@@ -66,10 +71,11 @@ async function loadGH(){
   if(!r.ok)throw 0; GH=await r.json();
 }
 async function loadLM(){
-  const [rs,ru,ra]=await Promise.all([fetch(LUM+'/api/admin/stats',{credentials:'include'}),
-    fetch(LUM+'/api/admin/users?page=1&page_size=100',{credentials:'include'}),
+  const rs=await fetch(LUM+'/api/admin/stats',{credentials:'include'});
+  if(!rs.ok)throw 0; LM=await rs.json();
+  const [ru,ra]=await Promise.all([fetch(LUM+'/api/admin/users?page=1&page_size=100',{credentials:'include'}),
     fetch(LUM+'/api/admin/activity?limit=50',{credentials:'include'})]);
-  if(!rs.ok)throw 0; LM=await rs.json(); LMU=ru.ok?await ru.json():{users:[],total:0}; LMA=ra.ok?await ra.json():{items:[]};
+  LMU=ru.ok?await ru.json():{users:[],total:0}; LMA=ra.ok?await ra.json():{items:[]};
 }
 function ghHTML(){
   const t=GH.days[GH.days.length-1]||{};
@@ -102,7 +108,11 @@ async function init(){
     h+='<h2>🖼 光屿壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
   if(g.status==='fulfilled'){const t=GH.days[GH.days.length-1]||{};
     h+='<h2>⬇ 光屿开源下载</h2>'+cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日下载',t.download||0]]);}
-  document.getElementById('all-body').innerHTML=h||'<p class="err">两个站都未登录站长账号，请先登录再刷新。</p>';
+  if(!h)h='<div class="loginbox"><p class="err" style="margin:0;font-weight:700">两个站都未登录站长账号</p>'
+    +'<p class="muted" style="margin:6px 0 0">1. 先到<a href="./" target="_blank" rel="noopener">开源下载站</a>用站长 QQ 邮箱登录；<br>2. 再到<a href="'+LUM+'" target="_blank" rel="noopener">光屿壁纸站</a>登录站长账号；<br>3. 回到本页点下面按钮重新检测。</p>'
+    +'<button class="btn-retry" onclick="location.reload()">已登录，重新检测</button></div>';
+  else if(l.status!=='fulfilled'||g.status!=='fulfilled')h+='<p class="muted">提示：'+(g.status!=='fulfilled'?'开源站未登录（到<a href="./" target="_blank" rel="noopener" style="color:#3fb950">开源站</a>登录后刷新）；':'')+(l.status!=='fulfilled'?'壁纸站未登录（到<a href="'+LUM+'" target="_blank" rel="noopener" style="color:#3fb950">壁纸站</a>登录后刷新）。':'')+'</p>';
+  document.getElementById('all-body').innerHTML=h;
 }
 init();
 </script></body></html>
