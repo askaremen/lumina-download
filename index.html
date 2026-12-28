@@ -723,15 +723,18 @@ async function search(q,fromTab,keepExisting){
   }
 }
 $('#go').onclick=()=>search($('#q').value);
-document.getElementById('fApply').onclick=()=>{
-  let q=($('#q').value||'').trim();if(!q){alert('先输入关键词再筛选');return}
+function applyFilters(){
+  let q=($('#q').value||'').trim();
+  if(!q)q='stars:>5000';
   const lang=document.getElementById('fLang').value;
   const stars=document.getElementById('fStars').value;
   const upd=document.getElementById('fUpdated').value;
   if(lang)q+=' language:'+lang;
   if(stars)q+=' stars:>'+stars;
   if(upd)q+=' pushed:>'+new Date(Date.now()-upd*864e5).toISOString().slice(0,10);
-  search(q);};
+  search(q);}
+document.getElementById('fApply').onclick=applyFilters;
+['fLang','fStars','fUpdated'].forEach(id=>document.getElementById(id).onchange=applyFilters);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
