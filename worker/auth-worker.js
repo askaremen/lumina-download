@@ -1,9 +1,9 @@
-// 光屿开源下载后端（Cloudflare Worker，免费额度足够）
+// Ace开源下载中转站后端（Cloudflare Worker，免费额度足够）
 // 功能：邮箱验证码注册/登录（Brevo 发信）/ 会员状态 / 搜索加速代理（带 token+缓存）/ 收藏同步（KV）
 // 部署见 worker/README.md。密钥只放 Worker Secrets，绝不进仓库。
 const SITE = "https://gh.guangyulumina.dpdns.org";
 const ALLOWED = ["https://gh.guangyulumina.dpdns.org","https://lumina-download.pages.dev","https://askaremen.github.io"];
-const FROM = { name: "光屿开源下载", email: "champlintremaine2@gmail.com" }; // Brevo 已验证发件人
+const FROM = { name: "Ace开源下载中转站", email: "champlintremaine2@gmail.com" }; // Brevo 已验证发件人
 let cors = {};
 function setCors(req){
   const origin = req.headers.get("origin") || "";
@@ -79,7 +79,7 @@ async function sendCode(env, email, code) {
     headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({
       sender: FROM, to: [{ email }],
-      subject: `【光屿开源下载】验证码 ${code}`,
+      subject: `【Ace开源下载中转站】验证码 ${code}`,
       textContent: `你的验证码是 ${code}，10 分钟内有效。如非本人操作请忽略。`,
     }),
   });
@@ -87,7 +87,7 @@ async function sendCode(env, email, code) {
   return r.ok;
 }
 
-// Sister-site (光屿 LUMINA) membership sync: same email = same member.
+// Sister-site (Ace二次元壁纸) membership sync: same email = same member.
 // Approve/admin grant here pushes absolute expiry to lumina-api D1;
 // /api/me pulls from there when local KV member is inactive.
 async function mainMemberCall(env, path, payload) {
@@ -315,11 +315,11 @@ export default {
           const ir = await (env.MAIL_RELAY ? env.MAIL_RELAY.fetch("https://lumina-api/api/internal/send-mail", {
             method: "POST",
             headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
-            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】有人付款开通会员", text: notice }),
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【Ace】有人付款开通会员", text: notice }),
           }) : fetch("https://guangyulumina.dpdns.org/api/internal/send-mail", {
             method: "POST",
             headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
-            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】有人付款开通会员", text: notice }),
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【Ace】有人付款开通会员", text: notice }),
           }));
           mailed = ir.ok;
         } catch (e) { console.error("claim mail error", String(e && e.message || e)); }
@@ -370,7 +370,7 @@ export default {
       if (count >= 5) return json({ error: "发送太频繁，请稍后再试" }, 429);
       await env.KV.put(rlKey, String(count + 1), { expirationTtl: 3600 });
       const u = await currentUser(env, req);
-      const text = "【光屿开源下载 · 问题反馈】\n\n" + msg
+      const text = "【Ace开源下载中转站 · 问题反馈】\n\n" + msg
         + "\n\n---\n联系方式：" + (contact || "未留")
         + "\n登录用户：" + (u ? (u.name || "") + "（" + u.email + "）" : "未登录")
         + "\n页面：" + String(body.page || "").slice(0, 200);
@@ -380,11 +380,11 @@ export default {
           const ir = await (env.MAIL_RELAY ? env.MAIL_RELAY.fetch("https://lumina-api/api/internal/send-mail", {
             method: "POST",
             headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
-            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】用户问题反馈", text }),
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【Ace】用户问题反馈", text }),
           }) : fetch("https://guangyulumina.dpdns.org/api/internal/send-mail", {
             method: "POST",
             headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
-            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】用户问题反馈", text }),
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【Ace】用户问题反馈", text }),
           }));
           mailed = ir.ok;
         } catch (e) { console.error("feedback mail error", String(e && e.message || e)); }
