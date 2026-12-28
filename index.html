@@ -139,6 +139,13 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
       <button class="chip" data-q="media player">🎬 影音工具</button>
       <button class="chip" data-q="android app">📱 安卓应用</button>
       <button class="chip" data-q="pdf tools">📄 PDF 工具</button>
+      <button class="chip" data-q="local llm">🧠 本地大模型</button>
+      <button class="chip" data-q="stable diffusion">🎨 AI 绘图</button>
+      <button class="chip" data-q="macos app">🍎 macOS 软件</button>
+      <button class="chip" data-q="network tools">🌐 网络工具</button>
+      <button class="chip" data-q="system utilities">🧰 系统工具</button>
+      <button class="chip" data-q="productivity app">⚡ 效率工具</button>
+      <button class="chip" data-q="open source game">🎮 开源游戏</button>
     </div>
     <div class="hot" id="history"></div><datalist id="suggest"></datalist>
   </div>
@@ -320,7 +327,8 @@ function osOf(name){const n=name.toLowerCase();
   if(/\.(dmg|pkg)$|macos|darwin|osx/.test(n))return'macOS';
   if(/\.apk$|android/.test(n))return'Android';
   if(/\.(deb|rpm|appimage)$|linux/.test(n))return'Linux';
-  return'其他';}
+  if(/\.(zip|7z|tar\.gz|tgz|tar\.xz)$/.test(n))return'压缩包（系统未知）';
+  return'未知';}
 const REPO_MAP={};
 let NOTES={};
 const TOPIC_ZH={'artificial-intelligence':'人工智能','machine-learning':'机器学习','deep-learning':'深度学习','ai':'AI','llm':'大模型','chatgpt':'ChatGPT','python':'Python','javascript':'JavaScript','typescript':'TypeScript','rust':'Rust','golang':'Go','react':'React','vue':'Vue','android':'安卓','ios':'iOS','mobile':'移动应用','game':'游戏','game-development':'游戏开发','web-development':'Web开发','database':'数据库','security':'网络安全','devops':'DevOps','blockchain':'区块链','iot':'物联网','robotics':'机器人','computer-vision':'计算机视觉','data-science':'数据科学','nlp':'自然语言处理','natural-language-processing':'自然语言处理','open-source':'开源','cli':'命令行工具','desktop-app':'桌面应用','windows':'Windows','linux':'Linux','macos':'macOS','api':'API接口','framework':'框架','library':'工具库','tutorial':'教程','awesome-list':'精选合集','self-hosted':'可自建部署','docker':'Docker','kubernetes':'Kubernetes','ai-agent':'AI智能体','agents':'智能体','stable-diffusion':'AI画图','image-generation':'AI生图','text-to-image':'文生图','speech-recognition':'语音识别','automation':'自动化','productivity':'效率工具','editor':'编辑器','terminal':'终端','browser':'浏览器','chat':'聊天','video':'视频','audio':'音频','music':'音乐','wallpaper':'壁纸','download':'下载','downloader':'下载器','screenshot':'截图','pdf':'PDF','note-taking':'笔记','password-manager':'密码管理','vpn':'网络工具','proxy':'代理','compiler':'编译器','interpreter':'解释器','operating-system':'操作系统','embedded':'嵌入式','hardware':'硬件','3d':'3D','graphics':'图形','ui':'界面','frontend':'前端','backend':'后端','fullstack':'全栈','testing':'测试','monitoring':'监控','analytics':'数据分析','visualization':'可视化','education':'学习资料','interview':'面试','algorithms':'算法','data-structures':'数据结构'};
@@ -429,7 +437,7 @@ function bindCards(scope){
         const osList=['全部',...new Set(assets.map(a=>osOf(a.name)))];
         slot.innerHTML='<div class="dl"><div class="dl-head"><b>最新版 '+esc(rel.tag_name)+'</b><span style="color:var(--muted);font-size:12px">'+fmtDate(rel.published_at)+' 发布 · GitHub 官方直链</span>'
           +'<div class="osfilter">'+osList.map((o,i)=>'<button class="osf'+(i?'':' on')+'" data-os="'+o+'">'+o+'</button>').join('')+'</div></div>'
-          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'"'+(osOf(a.name)===MY_OS?' style="background:rgba(35,134,54,.12);border-radius:6px"':'')+'>'+(osOf(a.name)===MY_OS?'<span class="os-tag" style="color:#3fb950;border-color:#238636">⭐ 推荐你下载这个</span>':'')+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速下载</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a></div>').join('')
+          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'"'+(osOf(a.name)===MY_OS?' style="background:rgba(35,134,54,.12);border-radius:6px"':'')+'>'+(osOf(a.name)===MY_OS?'<span class="os-tag" style="color:#3fb950;border-color:#238636">⭐ 推荐你下载这个</span>':'')+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速线路1</a><a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">备用线路2</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a></div>').join('')
           +'<div class="asset">'+fileSvg+'<a class="fn" href="'+esc(rel.zipball_url)+'">Source code (zip)</a><span class="sz">源码</span></div></div>';
         slot.querySelectorAll('.act-copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.url);b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制链接',1500)});
         slot.querySelectorAll('.osf').forEach(b=>b.onclick=()=>{
@@ -937,7 +945,7 @@ async function openDetail(full){
     if(!rr.ok)throw new Error(rr.status);
     const r=await rr.json();REPO_MAP[full]=r;
     let rel=null;try{if(lr&&lr.ok)rel=await lr.json()}catch(e){}
-    const assets=(rel&&rel.assets)||[];
+    const assets=((rel&&rel.assets)||[]).slice().sort((a,b)=>(osOf(b.name)===MY_OS)-(osOf(a.name)===MY_OS));
     body.innerHTML=
       '<p><span style="color:#3fb950;border:1px solid #238636;border-radius:20px;padding:2px 10px;font-size:13px">📌 '+esc(noteOf(r))+'</span></p>'
       +'<p style="color:var(--muted);margin:10px 0">'+esc(r.description||'')+'</p>'
@@ -945,16 +953,26 @@ async function openDetail(full){
       +' · 许可证：'+esc((r.license&&r.license.spdx_id)||'未标注')
       +'<br>★ '+fmtStars(r.stargazers_count)+' · Fork '+(r.forks_count||0).toLocaleString()
       +' · 语言：'+esc(r.language||'-')+' · 更新于 '+fmtDate(r.pushed_at)
-      +'<br>官方仓库：<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.html_url)+'</a></p>'
+      +'<br>官方仓库：<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.html_url)+'</a>'
+      +(Date.now()-new Date(r.pushed_at)>2*365*864e5?'<br><span style="color:#d29922">⚠️ 超过 2 年未更新，可能已停止维护</span>':'')
+      +'</p>'
       +(rel?'<h3 style="margin:14px 0 8px">最新版 '+esc(rel.tag_name)+'（'+fmtDate(rel.published_at)+'）</h3>'
         +(assets.length?assets.map(a=>'<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">'
           +'<b>'+esc(a.name)+'</b> <span style="color:var(--muted)">'+osOf(a.name)+' · '+fmtSize(a.size)
           +(a.digest?' · 校验 '+esc(a.digest.slice(0,24))+'…':'')+'</span><br>'
           +'<span style="color:var(--muted);word-break:break-all">原始地址：'+esc(a.browser_download_url)+'</span><br>'
           +'<a class="btn btn-green" href="'+esc(a.browser_download_url)+'" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">官方下载</a> '
-          +'<a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">加速下载（第三方节点）</a></div>').join('')
+          +'<a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">加速线路1（第三方）</a> '
+          +'<a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">备用线路2（第三方）</a></div>').join('')
           :'<p style="color:var(--muted)">该版本没有附件，可下载源码 zip。</p>')
         :'<p style="color:var(--muted);margin-top:12px">该项目没有发布 Release，可复制 clone 命令获取源码。</p>');
+    const topic=(r.topics||[])[0];
+    if(topic){
+      const rel2=await fetchPage('topic:'+topic+' stars:>1000',1).catch(()=>null);
+      const sim=rel2?clean(rel2.items||[]).filter(x=>x.full_name!==full).slice(0,5):[];
+      if(sim.length)body.innerHTML+='<h3 style="margin:16px 0 8px">相关推荐</h3>'+sim.map(x=>
+        '<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:14px"><a href="#" onclick="openDetail(\''+esc(x.full_name)+'\');return false">'+esc(x.full_name)+'</a> <span style="color:#3fb950;font-size:12px">📌 '+esc(noteOf(x))+'</span> <span style="color:var(--muted)">★ '+fmtStars(x.stargazers_count)+'</span></div>').join('');
+    }
   }catch(e){body.innerHTML='<div class="status">详情加载失败（GitHub 限流或网络问题），<button class="btn" onclick="openDetail(\''+esc(full)+'\')">重试</button></div>'}
 }
 document.getElementById('dtClose').onclick=()=>document.getElementById('detailModal').style.display='none';
