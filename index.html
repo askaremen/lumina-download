@@ -430,8 +430,10 @@ function bindCards(scope){
         const res=await fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},8000);
         if(!res.ok)throw new Error(res.status);
         const rel=await res.json();const assets=rel.assets||[];
-        const pick=assets.find(a=>osOf(a.name)===MY_OS&&/\.(exe|msi|dmg|pkg|apk|deb|appimage)$/i.test(a.name))
-          ||assets.find(a=>osOf(a.name)===MY_OS)||assets[0];
+        const usable=assets.filter(a=>!/sha256|checksum|\.sig$|\.asc$|\.txt$/i.test(a.name));
+        const pick=usable.find(a=>osOf(a.name)===MY_OS&&/\.(exe|msi|dmg|pkg|apk|deb|appimage)$/i.test(a.name))
+          ||usable.find(a=>osOf(a.name)===MY_OS)
+          ||usable.find(a=>/\.(exe|msi|dmg|pkg|apk|deb|appimage)$/i.test(a.name));
         if(!pick)throw new Error('noasset');
         const slot=card.querySelector('.dl-slot');slot.dataset.mode='quick';
         slot.innerHTML='<div class="dl" style="padding:14px"><b>⭐ 推荐你下载：'+esc(pick.name)+'</b> <span style="color:var(--muted)">'+osOf(pick.name)+' · '+fmtSize(pick.size)+' · '+esc(rel.tag_name)+'</span><br>'
