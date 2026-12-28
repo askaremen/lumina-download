@@ -117,6 +117,13 @@ async function memberUntil(env, email) {
   return until;
 }
 
+function trimRepo(r) {
+  return { name: r.name, full_name: r.full_name, html_url: r.html_url, description: r.description || "",
+    language: r.language || null, stargazers_count: r.stargazers_count || 0, forks_count: r.forks_count || 0,
+    topics: r.topics || [], updated_at: r.updated_at, pushed_at: r.pushed_at,
+    license: r.license ? { spdx_id: r.license.spdx_id || null } : null,
+    owner: r.owner ? { login: r.owner.login } : null };
+}
 export default {
   async fetch(req, env) {
     setCors(req);
@@ -184,12 +191,69 @@ export default {
       const avatar = await env.KV.get("avatar:" + u.email);
       return json({ user: { email: u.email, name: u.name, avatar: avatar || null }, member: until > Date.now(), member_until: until || null });
     }
+    // 4b) 今日热门代理：边缘缓存 10 分钟，免浏览器直连 api.github.com（国内可达、不限流）
+    if (url.pathname === "/api/trending") {
+      const cache = caches.default;
+      const cacheKey = new Request("https://cache.lumina/trending-v1");
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+      const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+      const headers = { "user-agent": "lumina-download", accept: "application/vnd.github+json" };
+      if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent("created:>" + since)}&sort=stars&order=desc&per_page=40`, { headers });
+      if (!r.ok) return json({ error: "github_" + r.status, repos: [] }, 502);
+      const d = await r.json();
+      const resp = json({ updated_at: new Date().toISOString(), since, live: true, repos: (d.items || []).map(trimRepo) });
+      resp.headers.set("cache-control", "public, max-age=600");
+      await cache.put(cacheKey, resp.clone());
+      return resp;
+    }
+    // 4c) 最新版下载信息代理：查看下载核心链路，缓存 10 分钟
+    if (url.pathname === "/api/releases") {
+      const repo = url.searchParams.get("repo") || "";
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400);
+      const cache = caches.default;
+      const cacheKey = new Request("https://cache.lumina/releases?repo=" + repo);
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+      const headers = { "user-agent": "lumina-download", accept: "application/vnd.github+json" };
+      if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+      const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
+      if (r.status === 404) return json({ error: "no_release" }, 404);
+      if (!r.ok) return json({ error: "github_" + r.status }, 502);
+      const rel = await r.json();
+      const resp = json({ tag_name: rel.tag_name, name: rel.name, published_at: rel.published_at, html_url: rel.html_url, zipball_url: rel.zipball_url,
+        assets: (rel.assets || []).map(a => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url, digest: a.digest || null })) });
+      resp.headers.set("cache-control", "public, max-age=600");
+      await cache.put(cacheKey, resp.clone());
+      return resp;
+    }
+    // 4d) 项目详情代理：缓存 30 分钟
+    if (url.pathname === "/api/repo") {
+      const repo = url.searchParams.get("repo") || "";
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400);
+      const cache = caches.default;
+      const cacheKey = new Request("https://cache.lumina/repo?repo=" + repo);
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+      const headers = { "user-agent": "lumina-download", accept: "application/vnd.github+json" };
+      if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+      const r = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+      if (!r.ok) return json({ error: "github_" + r.status }, r.status === 404 ? 404 : 502);
+      const resp = json(trimRepo(await r.json()));
+      resp.headers.set("cache-control", "public, max-age=1800");
+      await cache.put(cacheKey, resp.clone());
+      return resp;
+    }
     // 5) 搜索加速代理：带 token（30 次/分钟）+ 边缘缓存；会员不限流，免费用户同 IP 每分钟 20 次
     if (url.pathname === "/api/search") {
-      const q = url.searchParams.get("q") || "";
-      const sort = url.searchParams.get("sort") || "stars";
+      const q = (url.searchParams.get("q") || "").slice(0, 200);
+      const sort = ["stars", "updated", "forks"].includes(url.searchParams.get("sort")) ? url.searchParams.get("sort") : "stars";
       const page = Math.min(Math.max(parseInt(url.searchParams.get("page") || "1", 10) || 1, 1), 50);
       if (!q) return json({ items: [] });
+      const cacheKey0 = new Request(`https://cache.lumina/search?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}`);
+      const hit0 = await caches.default.match(cacheKey0);
+      if (hit0) return hit0;
       const u = await currentUser(env, req);
       const until = u ? await memberUntil(env, u.email) : 0;
       if (!(until > Date.now())) {
