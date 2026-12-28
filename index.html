@@ -320,6 +320,19 @@ table td{border-bottom:1px solid var(--border2)}
   <nav class="foot-in" style="padding-top:0" aria-label="开源项目分类"><span>分类榜单：<a href="c/trending">今日热门</a> · <a href="c/artificial-intelligence">人工智能</a> · <a href="c/machine-learning">机器学习</a> · <a href="c/web-development">Web 开发</a> · <a href="c/mobile">移动应用</a> · <a href="c/game-development">游戏开发</a> · <a href="c/data-science">数据科学</a> · <a href="c/security">网络安全</a> · <a href="c/devops">DevOps</a> · <a href="c/blockchain">区块链</a> · <a href="c/internet-of-things">物联网</a> · <a href="c/robotics">机器人</a> · <a href="c/computer-vision">计算机视觉</a> · <a href="c/database">数据库</a> · <a href="c/open-models">开源模型</a></span></nav>
 </footer>
 
+
+<button id="fbBtn" style="position:fixed;right:16px;bottom:76px;z-index:45;background:#238636;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)">💬 问题反馈</button>
+<div id="fbModal" style="display:none;position:fixed;inset:0;background:rgba(1,4,9,.7);z-index:60;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:14px;max-width:480px;width:100%;padding:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">💬 问题反馈</h2><button class="btn" id="fbClose">✕</button></div>
+    <p style="color:var(--muted);font-size:13px;margin:10px 0">下载不了、搜不到、页面有问题？写下来直接发到站长邮箱。</p>
+    <textarea id="fbMsg" rows="5" placeholder="描述一下你遇到的问题…" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px;resize:vertical"></textarea>
+    <input id="fbContact" placeholder="你的邮箱（选填，方便回复你）" style="width:100%;margin-top:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 12px">
+    <button class="btn btn-green" id="fbSend" style="width:100%;padding:11px;margin-top:14px">发送给站长</button>
+    <p id="fbHint" style="font-size:13px;margin-top:10px"></p>
+  </div>
+</div>
+
 <script>
 const API_BASE='https://lumina-download-api.champlintremaine2.workers.dev';
 async function fetchT(url,opts={},ms=5000){
@@ -1003,6 +1016,27 @@ function toast(msg){
   t.style.cssText='position:fixed;top:70px;right:16px;background:#161b22;border:1px solid #238636;border-radius:10px;padding:12px 16px;z-index:80;max-width:340px;font-size:14px';
   t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
 }
+
+document.getElementById('fbBtn').onclick=()=>document.getElementById('fbModal').style.display='flex';
+document.getElementById('fbClose').onclick=()=>document.getElementById('fbModal').style.display='none';
+document.getElementById('fbSend').onclick=async e=>{
+  const msg=document.getElementById('fbMsg').value.trim();
+  const hint=document.getElementById('fbHint');
+  if(msg.length<2){hint.textContent='请先写一下问题';return}
+  e.target.disabled=true;e.target.textContent='发送中…';
+  try{
+    const r=await fetchT(API_BASE+'/api/feedback',{method:'POST',credentials:'include',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({message:msg,contact:document.getElementById('fbContact').value.trim(),page:location.href})},20000);
+    const d=await r.json();
+    if(d.ok){hint.style.color='#3fb950';hint.textContent='✅ 已发送到站长邮箱，谢谢反馈！';
+      document.getElementById('fbMsg').value='';
+      setTimeout(()=>document.getElementById('fbModal').style.display='none',1500);}
+    else{hint.style.color='#f85149';hint.textContent=d.error||'发送失败，请稍后再试'}
+  }catch(err){hint.style.color='#f85149';hint.textContent='发送失败，请稍后再试'}
+  e.target.disabled=false;e.target.textContent='发送给站长';
+};
+
 async function openDetail(full){
   const m=document.getElementById('detailModal');m.style.display='flex';
   document.getElementById('dtTitle').textContent=full;
