@@ -1037,6 +1037,11 @@ document.getElementById('fbSend').onclick=async e=>{
   e.target.disabled=false;e.target.textContent='发送给站长';
 };
 
+
+function track(type){try{fetch(API_BASE+'/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type}),keepalive:true})}catch(e){}}
+track('visit');
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&/releases\/download|gh-proxy/.test(a.href||''))track('download')});
+
 async function openDetail(full){
   const m=document.getElementById('detailModal');m.style.display='flex';
   document.getElementById('dtTitle').textContent=full;
