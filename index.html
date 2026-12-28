@@ -58,7 +58,7 @@ nav a{color:var(--text);font-weight:600;font-size:14px}
 .tab{padding:8px 11px;color:var(--text);cursor:pointer;border:0;background:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab:hover{border-bottom-color:var(--border)}
 .tab.on{font-weight:600;border-bottom-color:#f78166}
-.repo{padding:20px 0;border-bottom:1px solid var(--border2)}
+.repo{padding:18px;border:1px solid var(--border2);border-radius:12px;margin:14px 0;background:rgba(22,27,34,.55);transition:border-color .15s,transform .15s}.repo:hover{border-color:#3d444d;transform:translateY(-1px)}
 .repo-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .repo-head svg{color:var(--muted);flex:none}
 .repo-name{font-size:18px;font-weight:600}
@@ -296,6 +296,7 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12px}
     <div id="dtBody" style="margin-top:14px"></div>
   </div>
 </div>
+<button id="backTop" class="btn" style="display:none;position:fixed;right:18px;bottom:18px;z-index:65;border-radius:50%;width:44px;height:44px">↑</button>
 <footer>
   <div class="foot-in">
     <span>© 光屿开源下载 · 第三方便利工具，与 GitHub 官方无关</span>
@@ -346,7 +347,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   const parts=r.full_name.split('/');const owner=parts[0],name=parts.slice(1).join('/');
   const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(TOPIC_ZH[t]||t)+'</button>').join('');
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
-   +'<div class="repo-head">'+repoSvg+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
+   +'<div class="repo-head"><img src="https://github.com/'+esc(owner)+'.png?size=40" alt="" loading="lazy" style="width:22px;height:22px;border-radius:50%">'+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
    +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
@@ -355,7 +356,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +'<span>'+starSvg+fmtStars(r.stargazers_count)+'</span>'
    +'<span>更新于 '+fmtDate(r.updated_at||r.pushed_at)+'</span>'
    +((r.license&&r.license.spdx_id?r.license.spdx_id:r.license)?'<span>⚖ '+esc(r.license.spdx_id||r.license)+'</span>':'')+'</div>'
-   +'<div class="actions"><button class="btn btn-green act-dl">⬇ 查看下载</button>'
+   +'<div class="actions"><button class="btn btn-green act-quick">⚡ 一键下载推荐版</button><button class="btn act-dl">⬇ 查看下载</button>'
    +'<button class="btn act-fav">'+(isFav(r.full_name)?'★ 已收藏':'☆ 收藏')+'</button>'
    +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
    +'<button class="btn act-readme">项目介绍</button>'
@@ -423,6 +424,25 @@ function bindCards(scope){
         slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px">项目 README（原文）· <a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a> · 浏览器可右键翻译成中文</p><div class="readme-body">'+html+'</div></div>';
       }catch(e){slot.innerHTML='<div class="status">该项目没有 README，或加载被限流。</div>'}
     };
+    card.querySelector('.act-quick').onclick=async e=>{
+      const btn=e.target;btn.textContent='查找适合你的版本…';btn.disabled=true;
+      try{
+        const res=await fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},8000);
+        if(!res.ok)throw new Error(res.status);
+        const rel=await res.json();const assets=rel.assets||[];
+        const pick=assets.find(a=>osOf(a.name)===MY_OS&&/\.(exe|msi|dmg|pkg|apk|deb|appimage)$/i.test(a.name))
+          ||assets.find(a=>osOf(a.name)===MY_OS)||assets[0];
+        if(!pick)throw new Error('noasset');
+        const slot=card.querySelector('.dl-slot');slot.dataset.mode='quick';
+        slot.innerHTML='<div class="dl" style="padding:14px"><b>⭐ 推荐你下载：'+esc(pick.name)+'</b> <span style="color:var(--muted)">'+osOf(pick.name)+' · '+fmtSize(pick.size)+' · '+esc(rel.tag_name)+'</span><br>'
+          +'<span style="color:var(--muted);font-size:12px;word-break:break-all">原始地址：'+esc(pick.browser_download_url)+'</span>'
+          +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
+          +'<a class="btn btn-green" href="'+esc(pick.browser_download_url)+'">官方下载</a>'
+          +'<a class="btn" href="https://gh-proxy.com/'+esc(pick.browser_download_url)+'" target="_blank" rel="noopener">加速线路1（第三方）</a>'
+          +'<a class="btn" href="https://gh-proxy.org/'+esc(pick.browser_download_url)+'" target="_blank" rel="noopener">备用线路2（第三方）</a></div></div>';
+      }catch(err){
+        card.querySelector('.dl-slot').innerHTML='<div class="status">没找到可直接下载的安装包，点「查看下载」看全部文件，或复制 clone 命令获取源码。</div>';
+      }finally{btn.textContent='⚡ 一键下载推荐版';btn.disabled=false}};
     card.querySelector('.act-dl').onclick=async()=>{
       const slot0=card.querySelector('.dl-slot');slot0.dataset.mode='dl';
       const slot=card.querySelector('.dl-slot');
@@ -1021,6 +1041,8 @@ function syncFavs(){
 }
 checkMe();
 renderHistory();
+window.addEventListener('scroll',()=>{document.getElementById('backTop').style.display=scrollY>600?'':'none'});
+document.getElementById('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 (function(){const q=new URLSearchParams(location.search).get('q');
   if(q){document.getElementById('q').value=q;search(q)}})();
 setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
