@@ -1,95 +1,108 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>光屿双站管理员后台</title><link rel="icon" href="favicon.svg">
+<meta name="robots" content="noindex,nofollow"><title>光屿双站后台</title><link rel="icon" href="favicon.svg">
 <style>
-*{box-sizing:border-box}body{background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;margin:0;padding:24px}
-.wrap{max-width:1080px;margin:auto}h1{font-size:23px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 12px}
-.muted{color:#8b949e;font-size:13px}a{color:#58a6ff}
-.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-.tab{background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:999px;padding:9px 20px;cursor:pointer;font-weight:700;font-size:15px}
-.tab.on{background:#238636;border-color:#238636;color:#fff}
-.cards{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
-.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px 20px;min-width:140px;flex:1}
-.card b{font-size:27px;color:#3fb950;display:block}.card span{color:#8b949e;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 10px;border-bottom:1px solid #21262d;text-align:left;white-space:nowrap}
-th{color:#8b949e}.scroll{overflow-x:auto}
-.act{background:#161b22;border:1px solid #21262d;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:14px}
-.act time{color:#8b949e;font-size:12px;display:block;margin-top:3px}
-input{background:#161b22;border:1px solid #30363d;border-radius:8px;color:#e6edf3;padding:10px 12px}
-button.go{background:#238636;color:#fff;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:700}
-.err{color:#f85149}
-</style></head><body><div class="wrap">
-<h1>👑 光屿双站管理员后台</h1>
-<p class="muted">两个网站数据一页看全 · <a href="./">开源站</a> · <a href="https://guangyulumina.dpdns.org/" target="_blank">壁纸站</a></p>
-<div class="tabs">
-<button class="tab on" data-v="all">📊 双站总览</button>
-<button class="tab" data-v="lumina">🖼 光屿壁纸站</button>
-<button class="tab" data-v="gh">⬇ 光屿开源下载</button>
-</div>
-<div id="view-all"></div>
-<div id="view-lumina" style="display:none"></div>
-<div id="view-gh" style="display:none"></div>
-</div><script>
-const API='https://lumina-download-api.champlintremaine2.workers.dev';
-const LUM='https://guangyulumina.dpdns.org';
+*{box-sizing:border-box}body{margin:0;background:#0a0e14;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.layout{display:flex;min-height:100vh}
+.side{width:220px;flex:none;background:linear-gradient(180deg,#101722,#0a0e14);border-right:1px solid #1e2733;padding:26px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}.brand img{width:36px;height:36px;border-radius:9px}
+.brand b{font-size:17px}.brand span{display:block;color:#7d8590;font-size:12px;font-weight:400}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:6px}
+.nav button{background:none;border:none;color:#aeb6c2;text-align:left;padding:12px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}
+.nav button:hover{background:#161e2a;color:#fff}.nav button.on{background:linear-gradient(90deg,#238636,#2ea043);color:#fff}
+.side a{color:#7d8590;font-size:13px;text-decoration:none;display:block;margin-top:14px;padding:0 14px}.side a:hover{color:#3fb950}
+.main{flex:1;padding:30px 36px;max-width:1180px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:30px 0 14px;color:#c9d1d9}
+.sub{color:#7d8590;font-size:13px;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.card{background:linear-gradient(160deg,#141c28,#10161f);border:1px solid #223041;border-radius:16px;padding:18px}
+.card b{font-size:30px;color:#3fb950;display:block;line-height:1.15}.card span{color:#7d8590;font-size:13px}
+.panel{background:#10161f;border:1px solid #1e2733;border-radius:16px;padding:8px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid #1a222e;text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:none}th{color:#7d8590;font-weight:600;font-size:13px}
+tr:hover td{background:#131b26}
+.bar{display:flex;align-items:flex-end;gap:6px;height:110px;padding:16px 4px 0}
+.bar div{flex:1;background:linear-gradient(180deg,#3fb950,#238636);border-radius:5px 5px 0 0;min-height:3px;position:relative}
+.bar div:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;color:#3fb950}
+.barlab{display:flex;gap:6px;padding:6px 4px 12px}.barlab span{flex:1;text-align:center;color:#7d8590;font-size:11px}
+.act{display:flex;gap:12px;padding:13px 4px;border-bottom:1px solid #1a222e;font-size:14px;align-items:baseline}
+.act:last-child{border-bottom:none}.act time{color:#7d8590;font-size:12px;margin-left:auto;white-space:nowrap}
+.pill{background:#1c2b1f;color:#3fb950;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.err{color:#f85149}.muted{color:#7d8590}
+@media(max-width:760px){.layout{flex-direction:column}.side{width:auto;height:auto;position:static}.nav{flex-direction:row}.main{padding:20px}}
+</style></head><body><div class="layout">
+<aside class="side">
+<div class="brand"><img src="favicon.svg"><div><b>光屿后台</b><span>双站数据中心</span></div></div>
+<nav class="nav">
+<button class="on" data-v="all">📊 双站总览</button>
+<button data-v="lumina">🖼 光屿壁纸站</button>
+<button data-v="gh">⬇ 开源下载站</button>
+</nav>
+<a href="./">→ 打开开源站</a>
+<a href="https://guangyulumina.dpdns.org/" target="_blank">→ 打开壁纸站</a>
+</aside>
+<main class="main">
+<div id="view-all"><h1>双站总览</h1><p class="sub">两个网站的核心数据</p><div id="all-body"><p class="muted">加载中…</p></div></div>
+<div id="view-lumina" style="display:none"><h1>光屿壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body"><p class="muted">加载中…</p></div></div>
+<div id="view-gh" style="display:none"><h1>光屿开源下载</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body"><p class="muted">加载中…</p></div></div>
+</main></div><script>
+const API='https://lumina-download-api.champlintremaine2.workers.dev',LUM='https://guangyulumina.dpdns.org';
 let GH=null,LM=null,LMU=null,LMA=null;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cards=a=>'<div class="cards">'+a.map(x=>'<div class="card"><b>'+esc(x[1]??0)+'</b><span>'+x[0]+'</span></div>').join('')+'</div>';
-const tbl=(head,rows)=>'<div class="scroll"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows+'</table></div>';
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+const panel=inner=>'<div class="panel">'+inner+'</div>';
+const tbl=(h,r)=>panel('<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r+'</table>');
+function chart(days,key,label){
+  const max=Math.max(1,...days.map(d=>d[key]||0));
+  return '<h2>'+label+'</h2>'+panel('<div class="bar">'+days.map(d=>'<div data-v="'+(d[key]||0)+'" style="height:'+Math.max(3,(d[key]||0)/max*100)+'%"></div>').join('')
+    +'</div><div class="barlab">'+days.map(d=>'<span>'+String(d.day).slice(5)+'</span>').join('')+'</div>');
+}
+document.querySelectorAll('.nav button').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===t));
   ['all','lumina','gh'].forEach(v=>document.getElementById('view-'+v).style.display=v===t.dataset.v?'':'none');
 });
 async function loadGH(){
   const r=await fetch(API+'/api/admin/stats',{credentials:'include',headers:{'x-admin-secret':localStorage.getItem('lumina-admin-secret')||''}});
-  if(!r.ok)throw new Error('gh');
-  GH=await r.json();
+  if(!r.ok)throw 0; GH=await r.json();
 }
 async function loadLM(){
-  const [rs,ru,ra]=await Promise.all([
-    fetch(LUM+'/api/admin/stats',{credentials:'include'}),
+  const [rs,ru,ra]=await Promise.all([fetch(LUM+'/api/admin/stats',{credentials:'include'}),
     fetch(LUM+'/api/admin/users?page=1&page_size=100',{credentials:'include'}),
     fetch(LUM+'/api/admin/activity?limit=50',{credentials:'include'})]);
-  if(!rs.ok)throw new Error('lm');
-  LM=await rs.json(); LMU=ru.ok?await ru.json():{users:[],total:0}; LMA=ra.ok?await ra.json():{items:[]};
+  if(!rs.ok)throw 0; LM=await rs.json(); LMU=ru.ok?await ru.json():{users:[],total:0}; LMA=ra.ok?await ra.json():{items:[]};
 }
 function ghHTML(){
   const t=GH.days[GH.days.length-1]||{};
-  let h=cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],
-    ['今日访问',t.visit||0],['今日搜索',t.search||0],['今日下载点击',t.download||0]]);
-  h+='<h2>近 14 天</h2>'+tbl(['日期','访问','搜索','下载','登录','注册','付款申报','反馈'],
+  let h=cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日搜索',t.search||0],['今日下载',t.download||0]]);
+  h+=chart(GH.days,'visit','近 14 天访问');
+  h+='<h2>每日明细</h2>'+tbl(['日期','访问','搜索','下载','登录','注册','付款申报','反馈'],
     GH.days.map(x=>'<tr><td>'+x.day+'</td><td>'+x.visit+'</td><td>'+x.search+'</td><td>'+x.download+'</td><td>'+x.login+'</td><td>'+x.register+'</td><td>'+x.claim+'</td><td>'+x.feedback+'</td></tr>').join(''));
-  h+='<h2>谁注册了</h2>'+tbl(['用户名','邮箱'],
-    GH.recentUsers.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td></tr>').join('')||'<tr><td colspan=2>暂无</td></tr>');
+  h+='<h2>谁注册了</h2>'+tbl(['用户名','邮箱'],GH.recentUsers.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.email)+'</td></tr>').join('')||'<tr><td colspan=2>暂无</td></tr>');
   h+='<h2>待处理付款申报</h2>'+(GH.claimList.length?tbl(['用户','邮箱','套餐','时间'],
-    GH.claimList.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.email)+'</td><td>'+esc(c.plan)+'</td><td>'+new Date(c.ts).toLocaleString('zh-CN')+'</td></tr>').join('')):'<p class="muted">暂无</p>');
+    GH.claimList.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.email)+'</td><td>'+esc(c.plan)+'</td><td>'+new Date(c.ts).toLocaleString('zh-CN')+'</td></tr>').join('')):panel('<p class="muted" style="padding:10px 0">暂无，有人付款申报会显示在这里</p>'));
   return h;
 }
 function lmHTML(){
-  const s=LM.site||{},t=LM.today||{},l7=LM.last7||{};
-  let h=cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads],['近7天收入¥',l7.revenue]]);
-  const f=LM.funnel||LM.days||[];
-  h+='<h2>近 14 天</h2>'+tbl(['日期','PV','UV','注册','登录','下载','上传','评论','订单','收入¥'],
+  const s=LM.site||{},t=LM.today||{},l7=LM.last7||{},f=LM.funnel||LM.days||[];
+  let h=cards([['图片总数',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads],['近7天收入 ¥',l7.revenue]]);
+  h+=chart(f,'pv','近 14 天 PV');
+  h+='<h2>每日明细</h2>'+tbl(['日期','PV','UV','注册','登录','下载','上传','评论','订单','收入¥'],
     f.map(x=>'<tr><td>'+x.day+'</td><td>'+(x.pv||0)+'</td><td>'+(x.uv||0)+'</td><td>'+(x.registrations||0)+'</td><td>'+(x.logins||0)+'</td><td>'+(x.downloads||0)+'</td><td>'+(x.uploads||0)+'</td><td>'+(x.comments||0)+'</td><td>'+(x.orders||0)+'</td><td>'+(x.revenue||0)+'</td></tr>').join(''));
-  h+='<h2>谁注册了（共 '+(LMU.total??LMU.users.length)+'）</h2>'+tbl(['用户名','邮箱','注册时间','会员','上传','下载','评论','最近登录'],
-    LMU.users.map(u=>'<tr><td>'+esc(u.nickname||u.username)+'</td><td>'+esc(u.email)+'</td><td>'+(u.created?new Date(u.created).toLocaleDateString('zh-CN'):'')+'</td><td>'+(u.member_active?'👑 剩'+u.vip_days_left+'天':'—')+'</td><td>'+(u.uploads||0)+'</td><td>'+(u.downloads||0)+'</td><td>'+(u.comments||0)+'</td><td>'+(u.last_login?new Date(u.last_login).toLocaleString('zh-CN'):'')+'</td></tr>').join(''));
-  h+='<h2>最近活动（谁下载/上传/评论/开通）</h2>'+(LMA.items.length?LMA.items.map(a=>
-    '<div class="act"><b>'+esc(a.user||'游客')+'</b> '+esc(a.kind)+' '+esc(a.title||'')+'<time>'+(a.time?new Date(a.time).toLocaleString('zh-CN'):'')+' '+esc(a.detail||'')+'</time></div>').join(''):'<p class="muted">暂无</p>');
+  h+='<h2>谁注册了（共 '+(LMU.total??LMU.users.length)+' 人）</h2>'+tbl(['用户名','邮箱','注册时间','会员','上传','下载','评论','最近登录'],
+    LMU.users.map(u=>'<tr><td><b>'+esc(u.nickname||u.username)+'</b></td><td>'+esc(u.email)+'</td><td>'+(u.created?new Date(u.created).toLocaleDateString('zh-CN'):'')+'</td><td>'+(u.member_active?'<span class="pill">👑 剩'+u.vip_days_left+'天</span>':'—')+'</td><td>'+(u.uploads||0)+'</td><td>'+(u.downloads||0)+'</td><td>'+(u.comments||0)+'</td><td>'+(u.last_login?new Date(u.last_login).toLocaleString('zh-CN'):'')+'</td></tr>').join(''));
+  h+='<h2>最近活动</h2>'+panel(LMA.items.length?LMA.items.map(a=>'<div class="act"><b>'+esc(a.user||'游客')+'</b><span>'+esc(a.kind)+' '+esc(a.title||'')+'</span><time>'+(a.time?new Date(a.time).toLocaleString('zh-CN'):'')+'</time></div>').join(''):'<p class="muted" style="padding:10px 0">暂无</p>');
   return h;
 }
 async function init(){
   const [g,l]=await Promise.allSettled([loadGH(),loadLM()]);
-  document.getElementById('view-gh').innerHTML=g.status==='fulfilled'?ghHTML()
-    :'<p class="err">请先回<a href="./">开源站首页</a>用站长QQ邮箱账号登录，再刷新本页。</p>';
-  document.getElementById('view-lumina').innerHTML=l.status==='fulfilled'?lmHTML()
-    :'<p class="err">请先登录<a href="'+LUM+'" target="_blank">壁纸站</a>站长账号，再刷新本页。</p>';
+  document.getElementById('gh-body').innerHTML=g.status==='fulfilled'?ghHTML():'<p class="err">请先回<a href="./">开源站</a>用站长QQ邮箱登录，再刷新。</p>';
+  document.getElementById('lm-body').innerHTML=l.status==='fulfilled'?lmHTML():'<p class="err">请先登录<a href="'+LUM+'" target="_blank">壁纸站</a>站长账号，再刷新。</p>';
   let h='';
   if(l.status==='fulfilled'){const s=LM.site||{},t=LM.today||{};
-    h+='<h2>🖼 壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
+    h+='<h2>🖼 光屿壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
   if(g.status==='fulfilled'){const t=GH.days[GH.days.length-1]||{};
-    h+='<h2>⬇ 开源下载站</h2>'+cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日下载点击',t.download||0]]);}
-  h+='<p class="muted">点上方标签切换网站，看注册名单、下载/上传活动明细。</p>';
-  document.getElementById('view-all').innerHTML=h||'<p class="err">两个站都未登录站长账号，请先登录再刷新。</p>';
+    h+='<h2>⬇ 光屿开源下载</h2>'+cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日下载',t.download||0]]);}
+  document.getElementById('all-body').innerHTML=h||'<p class="err">两个站都未登录站长账号，请先登录再刷新。</p>';
 }
 init();
 </script></body></html>
