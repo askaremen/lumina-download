@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>光屿双站后台</title><link rel="icon" href="favicon.svg">
+<meta name="robots" content="noindex,nofollow"><title>Ace双站后台</title><link rel="icon" href="favicon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 85% -100px,rgba(0,229,255,.13),transparent),#05080f;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .layout{display:flex;min-height:100vh}
@@ -37,10 +37,10 @@ tr:hover td{background:#131b26}
 @media(max-width:760px){.layout{flex-direction:column}.side{width:auto;height:auto;position:static;padding:18px 14px}.nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}.nav button{padding:10px 12px;font-size:14px;min-height:44px}.side a{display:inline-block;margin-top:10px;padding:8px 10px 8px 0}.main{padding:20px 16px}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 </style></head><body><div class="layout">
 <aside class="side">
-<div class="brand"><img src="favicon.svg" alt="光屿"><div><b>光屿后台</b><span>双站数据中心</span></div></div>
+<div class="brand"><img src="ace-logo.webp" alt="Ace" style="width:52px;height:32px;object-fit:cover;border-radius:8px"><div><b>Ace后台</b><span>双站数据中心</span></div></div>
 <nav class="nav">
 <button class="on" data-v="all" aria-pressed="true">📊 双站总览</button>
-<button data-v="lumina" aria-pressed="false">🖼 光屿壁纸站</button>
+<button data-v="lumina" aria-pressed="false">🖼 Ace壁纸站</button>
 <button data-v="gh" aria-pressed="false">⬇ 开源下载站</button>
 </nav>
 <a href="./">→ 打开开源站</a>
@@ -48,8 +48,8 @@ tr:hover td{background:#131b26}
 </aside>
 <main class="main">
 <div id="view-all"><h1>双站总览</h1><p class="sub">两个网站的核心数据</p><div id="all-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
-<div id="view-lumina" style="display:none"><h1>光屿壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
-<div id="view-gh" style="display:none"><h1>光屿开源下载</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
+<div id="view-lumina" style="display:none"><h1>Ace壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
+<div id="view-gh" style="display:none"><h1>Ace开源下载中转站</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
 </main></div><script>
 const API='https://lumina-download-api.champlintremaine2.workers.dev',LUM='https://guangyulumina.dpdns.org';
 let GH=null,LM=null,LMU=null,LMA=null;
@@ -105,11 +105,11 @@ async function init(){
   document.getElementById('lm-body').innerHTML=l.status==='fulfilled'?lmHTML():'<p class="err">请先登录<a href="'+LUM+'" target="_blank">壁纸站</a>站长账号，再刷新。</p>';
   let h='';
   if(l.status==='fulfilled'){const s=LM.site||{},t=LM.today||{};
-    h+='<h2>🖼 光屿壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
+    h+='<h2>🖼 Ace壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
   if(g.status==='fulfilled'){const t=GH.days[GH.days.length-1]||{};
-    h+='<h2>⬇ 光屿开源下载</h2>'+cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日下载',t.download||0]]);}
+    h+='<h2>⬇ Ace开源下载中转站</h2>'+cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日下载',t.download||0]]);}
   if(!h)h='<div class="loginbox"><p class="err" style="margin:0;font-weight:700">两个站都未登录站长账号</p>'
-    +'<p class="muted" style="margin:6px 0 0">1. 先到<a href="./" target="_blank" rel="noopener">开源下载站</a>用站长 QQ 邮箱登录；<br>2. 再到<a href="'+LUM+'" target="_blank" rel="noopener">光屿壁纸站</a>登录站长账号；<br>3. 回到本页点下面按钮重新检测。</p>'
+    +'<p class="muted" style="margin:6px 0 0">1. 先到<a href="./" target="_blank" rel="noopener">开源下载站</a>用站长 QQ 邮箱登录；<br>2. 再到<a href="'+LUM+'" target="_blank" rel="noopener">Ace壁纸站</a>登录站长账号；<br>3. 回到本页点下面按钮重新检测。</p>'
     +'<button class="btn-retry" onclick="location.reload()">已登录，重新检测</button></div>';
   else if(l.status!=='fulfilled'||g.status!=='fulfilled')h+='<p class="muted">提示：'+(g.status!=='fulfilled'?'开源站未登录（到<a href="./" target="_blank" rel="noopener" style="color:#3fb950">开源站</a>登录后刷新）；':'')+(l.status!=='fulfilled'?'壁纸站未登录（到<a href="'+LUM+'" target="_blank" rel="noopener" style="color:#3fb950">壁纸站</a>登录后刷新）。':'')+'</p>';
   document.getElementById('all-body').innerHTML=h;

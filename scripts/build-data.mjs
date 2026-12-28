@@ -58,33 +58,33 @@ const pick = (r) => ({
 });
 
 function projectPage(repo, categoryName) {
-  const title = `${repo.name} 下载 - ${categoryName}开源项目 | 光屿开源下载`;
+  const title = `${repo.name} 下载 - ${categoryName}开源项目 | Ace开源下载中转站`;
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(repo.description || repo.full_name)}。在光屿开源下载查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
+<meta name="description" content="${esc(repo.description || repo.full_name)}。在Ace开源下载中转站查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
 <link rel="canonical" href="${BASE}/p/${esc(repo.full_name.replace("/", "-"))}">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="光屿开源下载">
+<meta property="og:site_name" content="Ace开源下载中转站">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(repo.description || repo.full_name)}。在光屿开源下载查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
+<meta property="og:description" content="${esc(repo.description || repo.full_name)}。在Ace开源下载中转站查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
 <meta property="og:url" content="${BASE}/p/${esc(repo.full_name.replace("/", "-"))}">
 <meta property="og:image" content="${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1012px;margin:0 auto;padding:32px 16px;line-height:1.6}a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:26px}.muted{color:#8b949e}.btn{display:inline-block;background:#238636;color:#fff;border:1px solid rgba(240,246,252,.1);border-radius:6px;padding:6px 16px;font-weight:500;margin:8px 8px 8px 0;cursor:pointer;font-size:14px}.btn2{background:#21262d;color:#e6edf3;border-color:#30363d}footer{border-top:1px solid #21262d;margin-top:40px;padding-top:16px;color:#8b949e;font-size:12px}.asset{padding:8px 0;border-bottom:1px solid #21262d}</style>
 </head><body><main>
-<p><a href="../">← 光屿开源下载</a> · ${esc(categoryName)}</p>
+<p><a href="../">← Ace开源下载中转站</a> · ${esc(categoryName)}</p>
 <h1>${esc(repo.full_name)}</h1>
 <p>${esc(repo.description || "（作者未填写简介）")}</p>
 <p class="muted">★ ${repo.stargazers_count.toLocaleString()} · ${esc(repo.language || "")} · 最近更新 ${esc(repo.updated_at.slice(0, 10))} · 许可证 ${esc(repo.license || "见原页")}</p>
 <button class="btn" onclick="loadDownloads()">⬇ 查看最新版下载</button>
 <a class="btn btn2" href="${esc(repo.html_url)}" target="_blank" rel="noopener">GitHub 原页 ↗</a>
 <div id="assets"></div>
-<footer>光屿开源下载 · 第三方便利工具，与 GitHub 官方无关，GitHub 商标归其所有者。本站不存储任何文件，下载直达 GitHub 官方；项目版权与许可证归原作者，使用前请阅读其许可证。如认为内容侵权，请通过 <a href="https://github.com/askaremen/lumina-download/issues">仓库 Issues</a> 联系，我们会及时处理。</footer>
+<footer>Ace开源下载中转站 · 第三方便利工具，与 GitHub 官方无关，GitHub 商标归其所有者。本站不存储任何文件，下载直达 GitHub 官方；项目版权与许可证归原作者，使用前请阅读其许可证。如认为内容侵权，请通过 <a href="https://github.com/askaremen/lumina-download/issues">仓库 Issues</a> 联系，我们会及时处理。</footer>
 <script>
 async function loadDownloads(){
   const box=document.getElementById('assets');box.textContent='查询最新版…';
@@ -102,7 +102,7 @@ async function loadDownloads(){
 const NOTES = existsSync("data/notes.json") ? JSON.parse(readFileSync("data/notes.json", "utf8")) : {};
 function categoryPage(slug, name, repos, intro, updated) {
   const url = `${BASE}/c/${slug}`;
-  const title = `${name}开源项目下载推荐 | 光屿开源下载`;
+  const title = `${name}开源项目下载推荐 | Ace开源下载中转站`;
   const desc = `${name}开源项目榜单：${repos.slice(0, 5).map(r => r.name).join("、")} 等。用中文看懂项目用途，下载直达 GitHub 官方链接。非官方便利工具。`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", name: title, url,
     itemListElement: repos.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.full_name, url: r.html_url })) };
@@ -127,7 +127,7 @@ function categoryPage(slug, name, repos, intro, updated) {
 <meta name="robots" content="index,follow">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="光屿开源下载">
+<meta property="og:site_name" content="Ace开源下载中转站">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -137,13 +137,13 @@ function categoryPage(slug, name, repos, intro, updated) {
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1012px;margin:0 auto;padding:32px 16px;line-height:1.6}a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:26px}.muted{color:#8b949e}.note{color:#3fb950}.repo{padding:14px 0;border-bottom:1px solid #21262d}.repo h2{font-size:18px;margin:0 0 4px}footer{border-top:1px solid #21262d;margin-top:40px;padding-top:16px;color:#8b949e;font-size:12px}nav a{margin-right:12px}</style>
 </head><body><main>
-<p><a href="../">← 光屿开源下载</a> · 分类榜单</p>
+<p><a href="../">← Ace开源下载中转站</a> · 分类榜单</p>
 <h1>${esc(name)}开源项目</h1>
 <p>${esc(intro)}</p>
 <p class="muted">榜单数据更新于 ${esc(updated)}，来自 GitHub 公开信息；本站不存储文件，下载直达 GitHub 官方。想用中文搜索更多项目，<a href="../">回首页搜索</a>。</p>
 ${rows}
 <nav><p class="muted">其他分类</p>${other}</nav>
-<footer>光屿开源下载 · 第三方便利工具，与 GitHub 官方无关，GitHub 商标归其所有者。本站不存储任何文件，下载直达 GitHub 官方；项目版权与许可证归原作者，使用前请阅读其许可证。如认为内容侵权，请通过 <a href="https://github.com/askaremen/lumina-download/issues">仓库 Issues</a> 联系，我们会及时处理。</footer>
+<footer>Ace开源下载中转站 · 第三方便利工具，与 GitHub 官方无关，GitHub 商标归其所有者。本站不存储任何文件，下载直达 GitHub 官方；项目版权与许可证归原作者，使用前请阅读其许可证。如认为内容侵权，请通过 <a href="https://github.com/askaremen/lumina-download/issues">仓库 Issues</a> 联系，我们会及时处理。</footer>
 </main></body></html>
 `;
 }
