@@ -415,7 +415,7 @@ function bindCards(scope){
         let tag='';try{const rr=await fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},6000);
           if(rr.ok)tag=(await rr.json()).tag_name||''}catch(err){}
         list.unshift({full,tag,ts:Date.now()});e.target.textContent='🔔 已关注';
-        alert('已关注 '+full+(tag?'（当前 '+tag+'）':'')+'，有新版本时打开网站会提醒你。');}
+        toast('已关注 '+full+(tag?'（当前 '+tag+'）':'')+'，有新版本时打开网站会提醒你。');}
       localStorage.setItem('lumina-follows',JSON.stringify(list.slice(0,50)));};
     card.querySelector('.act-clone').onclick=e=>{
       navigator.clipboard.writeText(e.shiftKey?'git clone https://gh-proxy.com/https://github.com/'+full+'.git':'git clone https://github.com/'+full+'.git');
@@ -435,7 +435,10 @@ function bindCards(scope){
         slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px">项目介绍（自动翻译成中文）· <a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a></p><div class="readme-body">'+html+'</div></div>';
         translateReadme(slot.querySelector('.readme-body'));
         slot.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
-          e.preventDefault();card.scrollIntoView({behavior:'smooth',block:'start'})});
+          e.preventDefault();
+          const id=decodeURIComponent(a.getAttribute('href').slice(1));
+          const target=slot.querySelector('[id="'+CSS.escape(id)+'"]')||slot.querySelector('[id="user-content-'+CSS.escape(id)+'"]');
+          (target||card).scrollIntoView({behavior:'smooth',block:'start'})});
       }catch(e){slot.innerHTML='<div class="status">该项目没有 README，或加载被限流。</div>'}
     };
     const _q=card.querySelector('.act-quick');if(_q)_q.onclick=async e=>{
@@ -523,7 +526,7 @@ function renderTrending(){
     +(items.length?items.map(repoCard).join(''):'<div class="status">暂无热门数据，直接搜索试试。</div>');
   bindCards($('#results'));
   const since=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
-  VIEW={q:'created:>'+since,page:1,total:1000,shown:items.length};
+  VIEW={q:'created:>'+since,page:1,total:items.length,shown:items.length};
   updatePager();
 }
 
@@ -724,7 +727,8 @@ document.getElementById('loadMore').onclick=async e=>{
   e.target.disabled=true;e.target.textContent='加载中…';
   try{
     const data=await fetchPage(VIEW.q,VIEW.page+1);
-    const items=clean(data.items||[]);
+    const existing=new Set([...document.querySelectorAll('#results .repo')].map(e=>e.dataset.full));
+    const items=clean(data.items||[]).filter(r=>!existing.has(r.full_name));
     VIEW.page++;VIEW.total=data.total_count||VIEW.total;VIEW.shown+=items.length;
     const div=document.createElement('div');
     div.innerHTML=items.map(repoCard).join('');
@@ -737,7 +741,7 @@ document.getElementById('loadMore').onclick=async e=>{
 async function search(q,fromTab,keepExisting){
   q=(q||'').trim();if(!q)return;
   const rawQ=q;q=mapQuery(q);
-  $('#q').value=q;$('#hq').value=q;
+  $('#q').value=rawQ;$('#hq').value=rawQ;
   if(!fromTab)renderTabs(-1);
   if(!keepExisting)$('#results').innerHTML='<div class="status">搜索中…</div>';
   try{
@@ -760,7 +764,7 @@ async function search(q,fromTab,keepExisting){
 }
 $('#go').onclick=()=>search($('#q').value);
 function applyFilters(){
-  let q=($('#q').value||'').trim();
+  let q=($('#q').value||'').trim().replace(/\s*(language|stars|pushed):\S+/g,'').trim();
   if(!q)q='stars:>5000';
   const lang=document.getElementById('fLang').value;
   const stars=document.getElementById('fStars').value;
@@ -994,6 +998,11 @@ async function translateReadme(root){
   }
 }
 
+function toast(msg){
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;top:70px;right:16px;background:#161b22;border:1px solid #238636;border-radius:10px;padding:12px 16px;z-index:80;max-width:340px;font-size:14px';
+  t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
+}
 async function openDetail(full){
   const m=document.getElementById('detailModal');m.style.display='flex';
   document.getElementById('dtTitle').textContent=full;
