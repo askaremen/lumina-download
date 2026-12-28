@@ -324,6 +324,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
    +'<button class="btn act-readme">项目介绍</button>'
    +'<button class="btn act-cmp">⚖ 对比</button>'
+   +'<button class="btn act-share">🔗 分享</button>'
    +'<button class="btn act-follow">'+(isFollow(r.full_name)?'🔔 已关注':'🔔 关注更新')+'</button>'
    +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
    +'<div class="dl-slot"></div></article>';
@@ -353,6 +354,10 @@ function bindCards(scope){
       else{const r=REPO_MAP[full];if(r)list.unshift(r);e.target.textContent='★ 已收藏'}
       localStorage.setItem('lumina-favs',JSON.stringify(list.slice(0,100)));syncFavs();};
     card.querySelector('.act-cmp').onclick=()=>toggleCompare(full);
+    card.querySelector('.act-share').onclick=e=>{
+      const url=location.origin+location.pathname+'?q='+encodeURIComponent(full);
+      navigator.clipboard.writeText(full+' · 光屿开源下载：'+url);
+      e.target.textContent='链接已复制 ✓';setTimeout(()=>e.target.textContent='🔗 分享',1500);};
     card.querySelector('.act-follow').onclick=async e=>{
       let list=follows();
       if(isFollow(full)){list=list.filter(x=>x.full!==full);e.target.textContent='🔔 关注更新'}
@@ -899,6 +904,8 @@ function syncFavs(){
 }
 checkMe();
 renderHistory();
+(function(){const q=new URLSearchParams(location.search).get('q');
+  if(q){document.getElementById('q').value=q;search(q)}})();
 setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
 document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;const q=document.getElementById('q').value;if(q)search(q)};
 loadBoard();
