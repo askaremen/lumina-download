@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://askaremen.github.io/lumina-download/sitemap.xml
+
+Sitemap: https://gh.guangyulumina.dpdns.org/sitemap.xml
