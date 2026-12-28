@@ -37,6 +37,13 @@ async function makeSession(env, user) {
     { email: user.email, name: user.name, exp: Date.now() + 30 * 864e5 }))));
   return payload + "." + await hmac(env.SESSION_SECRET, payload);
 }
+async function bump(env, type) {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const k = "stats:" + day + ":" + type;
+    await env.KV.put(k, String(Number(await env.KV.get(k) || 0) + 1), { expirationTtl: 86400 * 90 });
+  } catch (e) {}
+}
 async function currentUser(env, req) {
   const m = (req.headers.get("cookie") || "").match(/lumina_session=([^;]+)/);
   if (!m) return null;
@@ -164,6 +171,7 @@ export default {
         return json({ error: "邮箱或密码不正确" }, 401);
       }
       await env.KV.delete(failKey);
+      await bump(env, "login");
       return json({ ok: true, user: { email: user.email, name: user.name } }, 200,
         { "set-cookie": sessionCookie(encodeURIComponent(await makeSession(env, user)), 30 * 86400) });
     }
@@ -255,6 +263,37 @@ export default {
       return json({ ok: true, mailed, hint: "已通知站长，确认收款后开通" });
     }
 
+
+    // 管理员后台：埋点 + 统计
+    if (url.pathname === "/api/track" && req.method === "POST") {
+      const t = String(body.type || "");
+      if (["visit", "download", "search"].includes(t)) await bump(env, t);
+      return json({ ok: true });
+    }
+    if (url.pathname === "/api/admin/stats") {
+      const me = await currentUser(env, req);
+      if (req.headers.get("x-admin-secret") !== env.ADMIN_SECRET && !(me && me.email === "2218960900@qq.com"))
+        return json({ error: "unauthorized" }, 401);
+      const days = [];
+      for (let i = 13; i >= 0; i--) {
+        const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const row = { day };
+        for (const t of ["visit", "search", "download", "login", "register", "claim", "feedback"])
+          row[t] = Number(await env.KV.get("stats:" + day + ":" + t) || 0);
+        days.push(row);
+      }
+      const users = await env.KV.list({ prefix: "user:", limit: 1000 });
+      const members = await env.KV.list({ prefix: "member:", limit: 1000 });
+      const claims = await env.KV.list({ prefix: "claim:", limit: 100 });
+      const claimList = [];
+      for (const k of claims.keys) { const v = await env.KV.get(k.name); if (v) claimList.push(JSON.parse(v)); }
+      const recentUsers = [];
+      for (const k of users.keys.slice(-50)) {
+        const v = await env.KV.get(k.name);
+        if (v) { const u = JSON.parse(v); recentUsers.push({ email: u.email, name: u.name, created: u.created || null }); }
+      }
+      return json({ days, totals: { users: users.keys.length, members: members.keys.length, pendingClaims: claims.keys.length }, claimList, recentUsers });
+    }
     // 问题反馈：用户留言 -> 邮件直达站长 QQ 邮箱
     if (url.pathname === "/api/feedback" && req.method === "POST") {
       const msg = String(body.message || "").trim().slice(0, 2000);
