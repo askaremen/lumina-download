@@ -19,8 +19,10 @@ a{color:#58a6ff}.muted{color:#8b949e;font-size:13px}
 </div><script>
 const API='https://lumina-download-api.champlintremaine2.workers.dev';
 async function load(secret){
+  document.getElementById('out').innerHTML='<p class="muted">加载中…</p>';
+  try{
   const r=await fetch(API+'/api/admin/stats',{credentials:'include',headers:{'x-admin-secret':secret}});
-  if(!r.ok){document.getElementById('out').innerHTML='<p style="color:#f85149">密钥不对</p>';return}
+  if(!r.ok){document.getElementById('out').innerHTML='<p style="color:#f85149">没通过：请先回首页用站长QQ邮箱账号登录，再回来点查看数据。</p>';return}
   localStorage.setItem('lumina-admin-secret',secret);
   const d=await r.json();
   const today=d.days[d.days.length-1]||{};
@@ -35,6 +37,7 @@ async function load(secret){
   h+='<h2>最近注册用户</h2><table><tr><th>用户名</th><th>邮箱</th></tr>'
     +d.recentUsers.map(u=>'<tr><td>'+(u.name||'')+'</td><td>'+u.email+'</td></tr>').join('')+'</table>';
   document.getElementById('out').innerHTML=h;
+  }catch(e){document.getElementById('out').innerHTML='<p style="color:#f85149">加载失败，刷新重试</p>'}
 }
 document.getElementById('go').onclick=()=>load(document.getElementById('secret').value.trim());
 const saved=localStorage.getItem('lumina-admin-secret');
