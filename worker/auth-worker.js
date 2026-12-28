@@ -254,6 +254,40 @@ export default {
       }
       return json({ ok: true, mailed, hint: "已通知站长，确认收款后开通" });
     }
+
+    // 问题反馈：用户留言 -> 邮件直达站长 QQ 邮箱
+    if (url.pathname === "/api/feedback" && req.method === "POST") {
+      const msg = String(body.message || "").trim().slice(0, 2000);
+      if (msg.length < 2) return json({ error: "请填写反馈内容" }, 400);
+      const contact = String(body.contact || "").trim().slice(0, 100);
+      const ip = req.headers.get("cf-connecting-ip") || "unknown";
+      const rlKey = "fbrl:" + ip;
+      const count = Number(await env.KV.get(rlKey) || 0);
+      if (count >= 5) return json({ error: "发送太频繁，请稍后再试" }, 429);
+      await env.KV.put(rlKey, String(count + 1), { expirationTtl: 3600 });
+      const u = await currentUser(env, req);
+      const text = "【光屿开源下载 · 问题反馈】\n\n" + msg
+        + "\n\n---\n联系方式：" + (contact || "未留")
+        + "\n登录用户：" + (u ? (u.name || "") + "（" + u.email + "）" : "未登录")
+        + "\n页面：" + String(body.page || "").slice(0, 200);
+      let mailed = false;
+      if (env.INTERNAL_MAIL_SECRET) {
+        try {
+          const ir = await (env.MAIL_RELAY ? env.MAIL_RELAY.fetch("https://lumina-api/api/internal/send-mail", {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】用户问题反馈", text }),
+          }) : fetch("https://guangyulumina.dpdns.org/api/internal/send-mail", {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
+            body: JSON.stringify({ to: "2218960900@qq.com", subject: "【光屿】用户问题反馈", text }),
+          }));
+          mailed = ir.ok;
+        } catch (e) { console.error("feedback mail error", String(e && e.message || e)); }
+      }
+      if (!mailed) return json({ error: "发送失败，请稍后再试" }, 502);
+      return json({ ok: true });
+    }
     // 站长一键通过（邮件链接，HMAC 签名防伪造）
     if (url.pathname === "/api/admin/approve") {
       const email = (url.searchParams.get("email") || "").toLowerCase();
