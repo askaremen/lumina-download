@@ -1,9 +1,10 @@
 // 每日数据构建：分类榜单 + 今日热门 -> data/*.json + 项目静态页 p/*.html + sitemap.xml
 // 在 GitHub Actions 中运行（带 GITHUB_TOKEN），也可本地运行：node scripts/build-data.mjs
 // 合规：只使用 GitHub 官方 API 的公开元数据，不存储/转发任何项目文件，下载直达 GitHub 官方。
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, readFileSync, existsSync } from "node:fs";
 
-const BASE = (process.env.BASE_URL || "https://askaremen.github.io/lumina-download").replace(/\/$/, "");
+// 正式域名（canonical/sitemap/robots 统一指向这里；github.io 仅作备份镜像）
+const BASE = (process.env.BASE_URL || "https://gh.guangyulumina.dpdns.org").replace(/\/$/, "");
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const headers = { accept: "application/vnd.github+json", "user-agent": "lumina-download-builder" };
 if (TOKEN) headers.authorization = `Bearer ${TOKEN}`;
@@ -63,10 +64,20 @@ function projectPage(repo, categoryName) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(repo.description || repo.full_name)}。在光屿开源下载查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
-<link rel="canonical" href="${BASE}/p/${esc(repo.full_name.replace("/", "-"))}.html">
+<link rel="canonical" href="${BASE}/p/${esc(repo.full_name.replace("/", "-"))}">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="光屿开源下载">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(repo.description || repo.full_name)}。在光屿开源下载查看 ${esc(repo.name)} 最新版并通过 GitHub 官方链接下载。">
+<meta property="og:url" content="${BASE}/p/${esc(repo.full_name.replace("/", "-"))}">
+<meta property="og:image" content="${BASE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1012px;margin:0 auto;padding:32px 16px;line-height:1.6}a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:26px}.muted{color:#8b949e}.btn{display:inline-block;background:#238636;color:#fff;border:1px solid rgba(240,246,252,.1);border-radius:6px;padding:6px 16px;font-weight:500;margin:8px 8px 8px 0;cursor:pointer;font-size:14px}.btn2{background:#21262d;color:#e6edf3;border-color:#30363d}footer{border-top:1px solid #21262d;margin-top:40px;padding-top:16px;color:#8b949e;font-size:12px}.asset{padding:8px 0;border-bottom:1px solid #21262d}</style>
 </head><body><main>
-<p><a href="../index.html">← 光屿开源下载</a> · ${esc(categoryName)}</p>
+<p><a href="../">← 光屿开源下载</a> · ${esc(categoryName)}</p>
 <h1>${esc(repo.full_name)}</h1>
 <p>${esc(repo.description || "（作者未填写简介）")}</p>
 <p class="muted">★ ${repo.stargazers_count.toLocaleString()} · ${esc(repo.language || "")} · 最近更新 ${esc(repo.updated_at.slice(0, 10))} · 许可证 ${esc(repo.license || "见原页")}</p>
@@ -87,11 +98,62 @@ async function loadDownloads(){
 </script></main></body></html>`;
 }
 
+
+const NOTES = existsSync("data/notes.json") ? JSON.parse(readFileSync("data/notes.json", "utf8")) : {};
+function categoryPage(slug, name, repos, intro, updated) {
+  const url = `${BASE}/c/${slug}`;
+  const title = `${name}开源项目下载推荐 | 光屿开源下载`;
+  const desc = `${name}开源项目榜单：${repos.slice(0, 5).map(r => r.name).join("、")} 等。用中文看懂项目用途，下载直达 GitHub 官方链接。非官方便利工具。`;
+  const ld = { "@context": "https://schema.org", "@type": "ItemList", name: title, url,
+    itemListElement: repos.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.full_name, url: r.html_url })) };
+  const rows = repos.map(r => {
+    const note = NOTES[r.full_name] || "";
+    const slug2 = r.full_name.replace("/", "-");
+    const detail = existsSync(`p/${slug2}.html`) && !BLOCK_RE.test(slug2)
+      ? ` · <a href="../p/${esc(slug2)}">中文详情与下载</a>` : "";
+    return `<div class="repo"><h2><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.full_name)}</a></h2>`
+      + (note ? `<p class="note">📌 ${esc(note)}</p>` : "")
+      + `<p>${esc(r.description || "（作者未填写简介）")}</p>`
+      + `<p class="muted">★ ${r.stargazers_count.toLocaleString()} · ${esc(r.language || "")} · 许可证 ${esc(r.license || "见原页")}${detail}</p></div>`;
+  }).join("");
+  const other = [`<a href="trending">今日热门</a>`]
+    .concat(CATEGORIES.filter(c => c.slug !== slug).map(c => `<a href="${c.slug}">${esc(c.name)}</a>`)).join(" ");
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="光屿开源下载">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;max-width:1012px;margin:0 auto;padding:32px 16px;line-height:1.6}a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:26px}.muted{color:#8b949e}.note{color:#3fb950}.repo{padding:14px 0;border-bottom:1px solid #21262d}.repo h2{font-size:18px;margin:0 0 4px}footer{border-top:1px solid #21262d;margin-top:40px;padding-top:16px;color:#8b949e;font-size:12px}nav a{margin-right:12px}</style>
+</head><body><main>
+<p><a href="../">← 光屿开源下载</a> · 分类榜单</p>
+<h1>${esc(name)}开源项目</h1>
+<p>${esc(intro)}</p>
+<p class="muted">榜单数据更新于 ${esc(updated)}，来自 GitHub 公开信息；本站不存储文件，下载直达 GitHub 官方。想用中文搜索更多项目，<a href="../">回首页搜索</a>。</p>
+${rows}
+<nav><p class="muted">其他分类</p>${other}</nav>
+<footer>光屿开源下载 · 第三方便利工具，与 GitHub 官方无关，GitHub 商标归其所有者。本站不存储任何文件，下载直达 GitHub 官方；项目版权与许可证归原作者，使用前请阅读其许可证。如认为内容侵权，请通过 <a href="https://github.com/askaremen/lumina-download/issues">仓库 Issues</a> 联系，我们会及时处理。</footer>
+</main></body></html>
+`;
+}
+
 mkdirSync("data", { recursive: true });
+mkdirSync("c", { recursive: true });
 mkdirSync("p", { recursive: true });
 
 const categories = [];
-const urls = [`${BASE}/`];
+const urls = new Set([`${BASE}/`, `${BASE}/c/trending`]);
 let total = 0;
 for (const cat of CATEGORIES) {
   const items = clean(await search(cat.q, 14)).slice(0, 10).map(pick);
@@ -99,9 +161,12 @@ for (const cat of CATEGORIES) {
   for (const repo of items) {
     const file = `p/${repo.full_name.replace("/", "-")}.html`;
     writeFileSync(file, projectPage(repo, cat.name));
-    urls.push(`${BASE}/${file}`);
     total++;
   }
+  writeFileSync(`c/${cat.slug}.html`, categoryPage(cat.slug, cat.name, items,
+    `这里汇总 GitHub 上星数靠前的${cat.name}开源项目，附中文说明，方便中文用户快速看懂、直达官方下载。`,
+    new Date().toISOString().slice(0, 10)));
+  urls.add(`${BASE}/c/${cat.slug}`);
   console.log(cat.slug, items.length);
 }
 
@@ -111,6 +176,9 @@ try {
   const trending = clean(await search(`created:>${since}`, 40)).slice(0, 25).map(pick);
   writeFileSync("data/trending.json",
     JSON.stringify({ updated_at: new Date().toISOString(), since, repos: trending }, null, 2));
+  writeFileSync("c/trending.html", categoryPage("trending", "今日热门", trending,
+    "近 7 天新建、星数增长最快的 GitHub 开源项目，附中文说明（有收录时），下载直达 GitHub 官方。",
+    new Date().toISOString().slice(0, 10)));
   console.log("trending", trending.length);
 } catch (e) {
   console.log("trending failed:", e.message);
@@ -118,8 +186,13 @@ try {
 
 writeFileSync("data/repos.json",
   JSON.stringify({ updated_at: new Date().toISOString(), categories }, null, 2));
+for (const f of readdirSync("p").filter(f => f.endsWith(".html")).sort()) {
+  if (!BLOCK_RE.test(f)) urls.add(`${BASE}/p/${f.slice(0, -5)}`);
+}
+const today = new Date().toISOString().slice(0, 10);
 writeFileSync("sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n") + "\n</urlset>\n");
-writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+  [...urls].map((u) => `  <url><loc>${esc(u)}</loc>${u === BASE + "/" || u.includes("/c/") ? `<lastmod>${today}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n");
+writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+console.log("sitemap urls", urls.size);
 console.log("done", total, "projects");
