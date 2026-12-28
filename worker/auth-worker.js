@@ -80,6 +80,36 @@ async function sendCode(env, email, code) {
   return r.ok;
 }
 
+// Sister-site (光屿 LUMINA) membership sync: same email = same member.
+// Approve/admin grant here pushes absolute expiry to lumina-api D1;
+// /api/me pulls from there when local KV member is inactive.
+async function mainMemberCall(env, path, payload) {
+  if (!env.INTERNAL_MAIL_SECRET) return null;
+  try {
+    const init = { method: "POST",
+      headers: { "content-type": "application/json", "x-internal-secret": env.INTERNAL_MAIL_SECRET },
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(4000) };
+    const r = env.MAIL_RELAY ? await env.MAIL_RELAY.fetch("https://lumina-api" + path, init)
+      : await fetch("https://guangyulumina.dpdns.org" + path, init);
+    return r.ok ? await r.json().catch(() => null) : null;
+  } catch { return null; }
+}
+const mainPullChecked = new Map();
+async function memberUntil(env, email) {
+  let until = Number(await env.KV.get("member:" + email) || 0);
+  if (until > Date.now()) return until;
+  const last = mainPullChecked.get(email) || 0;
+  if (Date.now() - last < 10 * 60e3) return until;
+  mainPullChecked.set(email, Date.now());
+  const st = await mainMemberCall(env, "/api/internal/member-status", { email });
+  const mainUntil = st && +st.vip_until_ts ? +st.vip_until_ts * 1000 : 0;
+  if (mainUntil > until) {
+    until = mainUntil;
+    if (until > Date.now()) await env.KV.put("member:" + email, String(until)).catch(() => {});
+  }
+  return until;
+}
+
 export default {
   async fetch(req, env) {
     setCors(req);
@@ -142,7 +172,7 @@ export default {
     if (url.pathname === "/api/me") {
       const u = await currentUser(env, req);
       if (!u) return json({ user: null });
-      const until = Number(await env.KV.get("member:" + u.email) || 0);
+      const until = await memberUntil(env, u.email);
       const avatar = await env.KV.get("avatar:" + u.email);
       return json({ user: { email: u.email, name: u.name, avatar: avatar || null }, member: until > Date.now(), member_until: until || null });
     }
@@ -153,7 +183,7 @@ export default {
       const page = Math.min(Math.max(parseInt(url.searchParams.get("page") || "1", 10) || 1, 1), 50);
       if (!q) return json({ items: [] });
       const u = await currentUser(env, req);
-      const until = u ? Number(await env.KV.get("member:" + u.email) || 0) : 0;
+      const until = u ? await memberUntil(env, u.email) : 0;
       if (!(until > Date.now())) {
         const ip = req.headers.get("cf-connecting-ip") || "unknown";
         const key = `rl:${ip}:${Math.floor(Date.now() / 60000)}`;
@@ -239,14 +269,34 @@ export default {
       const until = Math.max(cur, Date.now()) + days * 864e5;
       await env.KV.put("member:" + email, String(until));
       await env.KV.delete("claim:" + email);
+      await mainMemberCall(env, "/api/internal/member-grant", { email, until_ms: until });
       return page("✅ 已开通会员：" + email + "（" + (plan === "yearly" ? "年度" : "月度") + "），到期 " + new Date(until).toLocaleDateString("zh-CN"));
     }
     if (url.pathname === "/api/admin/member" && req.method === "POST") {
       if (req.headers.get("x-admin-secret") !== env.ADMIN_SECRET) return json({ error: "forbidden" }, 403);
       const { email, days } = body;
-      const until = Date.now() + (days || 30) * 864e5;
-      await env.KV.put("member:" + String(email).toLowerCase(), String(until));
+      const em = String(email).toLowerCase();
+      const cur = Number(await env.KV.get("member:" + em) || 0);
+      const until = Math.max(cur, Date.now()) + (days || 30) * 864e5;
+      await env.KV.put("member:" + em, String(until));
+      await mainMemberCall(env, "/api/internal/member-grant", { email: em, until_ms: until });
       return json({ ok: true, email, member_until: until });
+    }
+    // Sister-site membership sync (shared secret, local KV only, no loop)
+    if ((url.pathname === "/api/internal/member-status" || url.pathname === "/api/internal/member-grant") && req.method === "POST") {
+      if (!env.INTERNAL_MAIL_SECRET || req.headers.get("x-internal-secret") !== env.INTERNAL_MAIL_SECRET)
+        return json({ ok: false, error: "forbidden" }, 403);
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!EMAIL_RE.test(email)) return json({ ok: false, error: "bad_request" }, 400);
+      if (url.pathname === "/api/internal/member-status") {
+        const until = Number(await env.KV.get("member:" + email) || 0);
+        return json({ ok: true, member: until > Date.now(), member_until: until || null });
+      }
+      const until = Math.floor(+body.until_ms || 0);
+      if (!until) return json({ ok: false, error: "bad_request" }, 400);
+      const cur = Number(await env.KV.get("member:" + email) || 0);
+      if (until > cur) await env.KV.put("member:" + email, String(until));
+      return json({ ok: true, applied: true, member_until: Math.max(until, cur) });
     }
     return json({ error: "not found" }, 404);
   },
