@@ -16,13 +16,13 @@ jobs:
       - name: Build data and pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 部署后改成真实站点地址（自定义域名或 github.io 地址）
-          BASE_URL: https://askaremen.github.io/lumina-download
+          # 正式域名：canonical/sitemap/robots 统一指向 gh 子域（github.io 仅备份镜像）
+          BASE_URL: https://gh.guangyulumina.dpdns.org
         run: node scripts/build-data.mjs
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data p sitemap.xml robots.txt
+          git add data p c sitemap.xml robots.txt
           git diff --cached --quiet || git commit -m "data: daily rankings update"
           git push
