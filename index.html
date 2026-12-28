@@ -438,7 +438,7 @@ async function loadBoard(){
           localStorage.setItem('lumina-trending-live',JSON.stringify({t:Date.now(),d:trendingData}));}}
     }
   }catch(e){}
-  renderTabs(0);renderTrending();renderTrend();
+  renderTabs(0);if(!new URLSearchParams(location.search).get('q'))renderTrending();renderTrend();
   const names=[...new Set([...allRepos(),...((trendingData&&trendingData.repos)||[])].map(r=>r.full_name))];
   document.getElementById('suggest').innerHTML=names.map(n=>'<option value="'+esc(n)+'">').join('');
 }
