@@ -501,11 +501,11 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
    +'<span>更新于 '+fmtDate(r.updated_at||r.pushed_at)+'</span>'
    +((r.license&&r.license.spdx_id?r.license.spdx_id:r.license)?'<span>⚖ '+esc(r.license.spdx_id||r.license)+'</span>':'')+'</div>'
    +'<div class="actions"><button class="btn btn-green act-dl">⬇ 查看下载</button>'
+   +'<button class="btn act-detail">📄 项目详情</button>'
    +'<button class="btn act-fav">'+(isFav(r.full_name)?'★ 已收藏':'☆ 收藏')+'</button>'
-   +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
-      +'<button class="btn act-detail">📄 项目详情</button>'
-   +'<button class="btn act-share">🔗 分享</button>'
    +'<button class="btn act-follow">'+(isFollow(r.full_name)?'🔔 已关注':'🔔 关注更新')+'</button>'
+   +'<button class="btn act-share">🔗 分享</button>'
+   +'<button class="btn act-clone" title="按住 Shift 点击复制加速镜像 clone 命令">复制 clone 命令</button>'
    +'<a class="gh-small" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
    +'<div class="dl-slot"></div></article>';
 }
@@ -551,48 +551,6 @@ function bindCards(scope){
     card.querySelector('.act-clone').onclick=e=>{
       navigator.clipboard.writeText(e.shiftKey?'git clone https://gh-proxy.com/https://github.com/'+full+'.git':'git clone https://github.com/'+full+'.git');
       e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='复制 clone 命令',1500);};
-    card.querySelector('.act-readme').onclick=async()=>{
-      const slot=card.querySelector('.dl-slot');
-      if(slot.dataset.mode==='readme'){slot.innerHTML='';slot.dataset.mode='';return}
-      slot.dataset.mode='readme';
-      slot.innerHTML='<div class="status">加载项目介绍中…</div>';
-      try{
-        const res=await fetchT(API_BASE+'/api/readme?repo='+encodeURIComponent(full),
-          {headers:{accept:'application/vnd.github.html+json'}});
-        if(!res.ok)throw new Error(res.status);
-        let html=await res.text();
-        html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'');
-        slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tr-label">项目介绍（原文）</span><button class="btn btn-green tr-btn" type="button">🌐 翻译成中文</button><a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a></p><div class="readme-body">'+html+'</div></div>';
-        fixReadmeDom(slot.querySelector('.readme-body'),full,(REPO_MAP[full]||{}).default_branch||'HEAD');
-        bindTranslateBtn(slot.querySelector('.tr-btn'),slot.querySelector('.readme-body'));
-        slot.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
-          e.preventDefault();
-          const id=decodeURIComponent(a.getAttribute('href').slice(1));
-          const target=slot.querySelector('[id="'+CSS.escape(id)+'"]')||slot.querySelector('[id="user-content-'+CSS.escape(id)+'"]');
-          (target||card).scrollIntoView({behavior:'smooth',block:'start'})});
-      }catch(e){slot.innerHTML='<div class="status">该项目没有 README，或加载被限流。</div>'}
-    };
-    const _q=card.querySelector('.act-quick');if(_q)_q.onclick=async e=>{
-      const btn=e.target;btn.textContent='查找适合你的版本…';btn.disabled=true;
-      try{
-        const res=await ghRelease(full,8000);
-        if(!res.ok)throw new Error(res.status);
-        const rel=await res.json();const assets=rel.assets||[];
-        const usable=assets.filter(a=>!/sha256|checksum|\.sig$|\.asc$|\.txt$/i.test(a.name));
-        const pick=usable.find(a=>osOf(a.name)===MY_OS&&/\.(exe|msi|dmg|pkg|apk|deb|appimage)$/i.test(a.name))
-          ||usable.find(a=>osOf(a.name)===MY_OS)
-          ||usable.find(a=>/\.(exe|msi|dmg|pkg|apk|deb|appimage)$/i.test(a.name));
-        if(!pick)throw new Error('noasset');
-        const slot=card.querySelector('.dl-slot');slot.dataset.mode='quick';
-        slot.innerHTML='<div class="dl" style="padding:14px"><b>⭐ 推荐你下载：'+esc(pick.name)+'</b> <span style="color:var(--muted)">'+osOf(pick.name)+' · '+fmtSize(pick.size)+' · '+esc(rel.tag_name)+'</span><br>'
-          +'<span style="color:var(--muted);font-size:12px;word-break:break-all">原始地址：'+esc(pick.browser_download_url)+'</span>'
-          +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
-          +'<a class="btn btn-green" href="'+esc(pick.browser_download_url)+'">官方下载</a>'
-          +'<a class="btn" href="https://gh-proxy.com/'+esc(pick.browser_download_url)+'" target="_blank" rel="noopener">加速线路1（第三方）</a>'
-          +'<a class="btn" href="https://gh-proxy.org/'+esc(pick.browser_download_url)+'" target="_blank" rel="noopener">备用线路2（第三方）</a></div></div>';
-      }catch(err){
-        card.querySelector('.dl-slot').innerHTML='<div class="status">没找到可直接下载的安装包，点「查看下载」看全部文件，或复制 clone 命令获取源码。</div>';
-      }finally{btn.textContent='⚡ 一键下载推荐版';btn.disabled=false}};
     card.querySelector('.act-dl').onclick=async()=>{
       const slot0=card.querySelector('.dl-slot');slot0.dataset.mode='dl';
       const slot=card.querySelector('.dl-slot');
