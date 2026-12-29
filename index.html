@@ -588,7 +588,7 @@ async function translateNotes(scope){
 }
 function bindCards(scope){
   translateNotes(scope);
-  scope.querySelectorAll('.topic').forEach(b=>b.onclick=()=>search(b.dataset.q));
+  scope.querySelectorAll('.topic').forEach(b=>b.onclick=()=>search(b.dataset.q,false,false,b.textContent.trim()));
   scope.querySelectorAll('.repo').forEach(card=>{
     const full=card.dataset.full;
     card.querySelector('.act-fav').onclick=e=>{
@@ -903,11 +903,19 @@ document.getElementById('loadMore').onclick=async e=>{
   }catch(err){alert('加载失败，等一分钟再试')}
   e.target.disabled=false;e.target.textContent='加载更多 ↓';updatePager();
 };
+const QUAL_RE=/\b(topic|stars|language|pushed|created|fork|forks|archived|is|in|user|org|repo|license|size|followers):\S+/gi;
+function cleanDisplay(t){
+  t=(t||'').trim();if(!t)return '';
+  const m=t.match(/\btopic:([\w-]+)/i);
+  if(m){const c=CATS.find(c=>typeof c[1]==='string'&&c[1].startsWith('topic:'+m[1]+' '));if(c)return c[0].replace(/^[^\u4e00-\u9fffA-Za-z]+/,'');}
+  const out=t.replace(QUAL_RE,'').replace(/\s+/g,' ').trim();
+  return out;
+}
 async function search(q,fromTab,keepExisting,displayQ){
   q=(q||'').trim();
   if(!q){toast('先输入关键词再搜索，比如：视频下载、AI 工具、yt-dlp');$('#q').focus();return}
   const rawQ=q;q=mapQuery(q);
-  const display=(displayQ||rawQ).trim();
+  const display=cleanDisplay(displayQ||rawQ);
   LAST={q:rawQ,display,fromTab:!!fromTab};
   const seq=++SEARCH_SEQ;
   $('#q').value=display;$('#hq').value=display;
@@ -918,7 +926,7 @@ async function search(q,fromTab,keepExisting,displayQ){
     if(seq!==SEARCH_SEQ)return;
     const items=clean(data.items||[]);
     VIEW={q,page:1,total:data.total_count||items.length,shown:items.length};
-    $('#results').innerHTML=(display!==q&&/[\u4e00-\u9fff]/.test(display)?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">已把「'+esc(display)+'」转换为英文搜索词：'+esc(q)+'</p>':'')
+    $('#results').innerHTML=''
       +(items.length?items.map(repoCard).join(''):'<div class="status">没搜到「'+esc(display)+'」，换个关键词试试，或点热门搜索：<br><br><button class="chip" data-sug="video downloader">视频下载</button> <button class="chip" data-sug="ai tools">AI 工具</button> <button class="chip" data-sug="download manager">下载工具</button> <button class="chip" data-sug="wallpaper">壁纸</button></div>');
     document.querySelectorAll('#results [data-sug]').forEach(b=>b.onclick=()=>search(b.dataset.sug,false,false,b.textContent.trim()));
     saveHistory(display);
@@ -941,7 +949,9 @@ async function search(q,fromTab,keepExisting,displayQ){
 }
 $('#go').onclick=()=>search($('#q').value);
 function applyFilters(fromChange){
-  const base=($('#q').value||'').trim().replace(/\s*(language|stars|pushed|topic):\S+/g,'').trim();
+  let base=($('#q').value||'').trim().replace(/\s*(language|stars|pushed):\S+/g,'').trim();
+  const catQ=(LAST&&LAST.fromTab&&base===LAST.display)?LAST.q.replace(/\s*(language|stars|pushed):\S+/g,'').trim():null;
+  if(catQ)base=catQ;
   const lang=document.getElementById('fLang').value;
   const stars=document.getElementById('fStars').value;
   const upd=document.getElementById('fUpdated').value;
@@ -951,7 +961,7 @@ function applyFilters(fromChange){
   if(upd)parts.push('pushed:>'+new Date(Date.now()-upd*864e5).toISOString().slice(0,10));
   if(!parts.length){if(!fromChange)toast('先输入关键词，或选一个筛选条件');return}
   const label=[lang,stars?('★'+stars+'+'):'' ,upd?('近'+upd+'天更新'):''].filter(Boolean).join(' · ');
-  search(parts.join(' '),false,false,base||label||'筛选结果');}
+  search(parts.join(' '),!!catQ,false,catQ?LAST.display:(base||label||'筛选结果'));}
 document.getElementById('fApply').onclick=()=>applyFilters(false);
 ['fLang','fStars','fUpdated'].forEach(id=>document.getElementById(id).onchange=()=>applyFilters(true));
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
@@ -960,15 +970,18 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q,f
 $('#linkgo').onclick=()=>{const o=$('#linkout');o.innerHTML=relayRows($('#linkin').value);bindCopy(o)};
 
 function saveHistory(q){
+  q=cleanDisplay(q);if(!q)return;
   try{let h=JSON.parse(localStorage.getItem('lumina-history')||'[]');
-  h=[q,...h.filter(x=>x!==q)].slice(0,6);
+  h=[q,...h.map(cleanDisplay).filter(x=>x&&x!==q)].slice(0,6);
   localStorage.setItem('lumina-history',JSON.stringify(h));renderHistory();}catch(e){}
 }
 function renderHistory(){
   let h=[];try{h=JSON.parse(localStorage.getItem('lumina-history')||'[]')}catch(e){}
+  h=[...new Set(h.map(cleanDisplay).filter(Boolean))].slice(0,6);
+  try{localStorage.setItem('lumina-history',JSON.stringify(h))}catch(e){}
   const el=document.getElementById('history');
   if(el)el.innerHTML=h.length?('最近搜过：'+h.map(x=>'<button class="chip" data-q="'+esc(x)+'">'+esc(x)+'</button>').join('')):'';
-  if(el)el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+  if(el)el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const cat=CATS.find(x=>x[0].replace(/^[^\u4e00-\u9fffA-Za-z]+/,'')===c.dataset.q&&typeof x[1]==='string'&&x[1].startsWith('topic:'));search(cat?cat[1]:c.dataset.q,!!cat,false,c.dataset.q)});
 }
 const modal=document.getElementById('modal');
 function openModal(){modal.style.display='flex';
@@ -1459,7 +1472,7 @@ async function openDetail(full){
         +'</div><p class="gh-muted" style="font-size:12px;line-height:1.9">'
         +langs.slice(0,6).map(([k,v])=>'<span><i class="dot" style="background:'+(LANG[k]||'#8b949e')+'"></i> '+esc(k)+' '+(v/langTotal*100).toFixed(1)+'%</span>').join('　')+'</p>':'')
       +'</aside></div>';
-    body.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{m.style.display='none';search(b.dataset.q)});
+    body.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{m.style.display='none';search(b.dataset.q,false,false,b.textContent.trim())});
     body.querySelectorAll('.gh-tab').forEach(t=>t.onclick=async()=>{
       body.querySelectorAll('.gh-tab').forEach(x=>x.classList.toggle('on',x===t));
       ['code','releases','contributors','commits'].forEach(k=>{
@@ -1537,7 +1550,7 @@ renderHistory();
 window.addEventListener('scroll',()=>{document.getElementById('backTop').style.display=scrollY>600?'':'none'});
 document.getElementById('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 (function(){const q=new URLSearchParams(location.search).get('q');
-  if(q){document.getElementById('q').value=q;search(q);
+  if(q){search(q,false,false,cleanDisplay(q));
     if(/^[\w.-]+\/[\w.-]+$/.test(q))setTimeout(()=>openDetail(q),600)}})();
 setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
 document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;if(LAST)search(LAST.q,LAST.fromTab,false,LAST.display);else toast('排序已切换，下次搜索/分类时生效')};
