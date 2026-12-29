@@ -75,13 +75,13 @@ let ME=null,ITEMS=[],SHOWN=0;
 const PAGE=20;
 function favs(){try{return JSON.parse(localStorage.getItem('lumina-favs')||'[]')}catch(e){return[]}}
 function card(r){
-  return '<div class="repo"><h3><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.full_name)+'</a></h3>'
+  return '<div class="repo"><h3><a href="./?q='+encodeURIComponent(r.full_name)+'" title="站内查看">'+esc(r.full_name)+'</a></h3>'
   +'<p class="desc">'+esc(r.description||'')+'</p>'
   +'<span class="note">📌 '+(r.language?esc(r.language)+' 项目':'开源项目')+'</span>'
   +'<div class="meta">★ '+(r.stargazers_count||0).toLocaleString()+(r.language?' · '+esc(r.language):'')+'</div>'
-  +'<a class="btn btn-green" href="'+esc(r.html_url)+'/releases/latest" target="_blank" rel="noopener">⬇ 查看下载</a> '
+  +'<a class="btn btn-green" href="./?q='+encodeURIComponent(r.full_name)+'">⬇ 查看下载</a> '
   +'<button class="btn unfav" data-name="'+esc(r.full_name)+'">★ 取消收藏</button> '
-  +'<a class="btn" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>';
+  +'<a href="'+esc(r.html_url)+'" target="_blank" rel="noopener" style="font-size:12px;color:var(--muted,#8b949e)">GitHub 原页 ↗</a></div>';
 }
 function render(reset){
   if(reset)SHOWN=0;
