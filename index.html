@@ -1321,9 +1321,16 @@ async function openDetail(full){
   body.innerHTML='<div class="status">加载详情中…</div>';
   DT.full=full;DT.path='';
   try{
-    const res=await fetchT(API_BASE+'/api/repo-full?repo='+encodeURIComponent(full),{},20000);
-    if(!res.ok)throw new Error(res.status);
-    const d=await res.json();DT.data=d;DT.branch=d.repo.default_branch||'main';
+    let d=null,lastErr=null;
+    for(let attempt=0;attempt<3&&!d;attempt++){
+      if(attempt)body.innerHTML='<div class="status">详情服务忙，自动重试中（'+attempt+'/2）…</div>';
+      try{
+        const res=await fetchT(API_BASE+'/api/repo-full?repo='+encodeURIComponent(full),{},20000);
+        if(!res.ok)throw new Error(res.status);
+        d=await res.json();
+      }catch(e){lastErr=e;if(attempt<2)await new Promise(r=>setTimeout(r,attempt?2500:900))}
+    }
+    if(!d)throw lastErr||new Error('detail');DT.data=d;DT.branch=d.repo.default_branch||'main';
     const r=d.repo;REPO_MAP[full]=r;
     const owner=full.split('/')[0],name=full.split('/').slice(1).join('/');
     const langs=Object.entries(d.languages||{});const langTotal=langs.reduce((a,[,v])=>a+v,0)||1;
