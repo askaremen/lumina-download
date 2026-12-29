@@ -314,7 +314,7 @@ body.modal-open{overflow:hidden}
 
 <div class="wrap" id="discover">
   <main>
-    <div style="display:flex;align-items:center;gap:8px"><div class="tabs" id="tabs" style="flex:1"></div><select id="sortSel" class="btn" aria-label="排序方式" style="padding:4px 8px"><option value="stars">按星数</option><option value="updated">最近更新</option></select></div>
+    <div style="display:flex;align-items:center;gap:8px"><div class="tabs" id="tabs" style="flex:1"></div><select id="sortSel" class="btn" aria-label="排序方式" style="padding:4px 8px"><option value="stars">按星数</option><option value="updated">最近更新</option><option value="forks">按 Fork 数</option></select></div>
     <div id="filters" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0">
       <select id="fLang" class="btn" aria-label="编程语言筛选"><option value="">全部语言</option><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Rust</option><option>Go</option><option>C++</option><option>Java</option><option>C#</option></select>
       <select id="fStars" class="btn" aria-label="星标数筛选"><option value="">星标不限</option><option value="1000">★ 1000+</option><option value="10000">★ 1万+</option><option value="50000">★ 5万+</option></select>
@@ -650,7 +650,7 @@ function bindCards(scope){
   });
 }
 
-const ZH_MAP={'工具':'tools','软件':'software','视频下载器':'video downloader','下载器':'downloader','下载软件':'download manager','迅雷':'download manager','网盘':'cloud drive','图床':'image hosting','音乐播放器':'music player','截图工具':'screenshot tool','录屏工具':'screen recorder','翻译工具':'translator','压缩工具':'file compression','文件传输':'file transfer','远程控制':'remote control','办公软件':'office suite','杀毒':'antivirus','清理工具':'system cleaner','卸载工具':'uninstaller','桌面宠物':'desktop pet','记账':'expense tracker','二维码':'qr code','格式转换':'file converter','视频转换':'video converter','图片编辑':'image editor','视频编辑':'video editor','音频编辑':'audio editor','电子书阅读器':'ebook reader','漫画阅读器':'manga reader','待办事项':'todo app','密码':'password manager','代理工具':'proxy tool','网络加速':'network proxy','免费软件':'free software','开源软件':'open source software','图片压缩':'image compression','本地大模型':'local llm','AI视频生成':'ai video generation','AI 视频生成':'ai video generation','视频播放器':'video player','下载工具':'download manager','开源项目':'open source','视频下载':'video downloader','下载视频':'video downloader','截图':'screenshot','录屏':'screen recorder','翻译':'translator','压缩':'file compression','解压':'archive extractor','播放器':'media player','音乐':'music player','壁纸':'wallpaper','笔记':'note taking','远程桌面':'remote desktop','密码管理':'password manager','浏览器':'web browser','修图':'image editor','图片处理':'image editor','办公':'office suite','下载工具':'download manager','大模型':'large language model','模型':'llm','画图':'stable diffusion','语音转文字':'speech to text','字幕':'subtitle','爬虫':'web scraper','游戏':'game','模拟器':'emulator','清理':'system cleaner','文件管理':'file manager','终端':'terminal','代码编辑器':'code editor','聊天':'chat app','邮箱':'email client','日历':'calendar app','待办':'todo app','思维导图':'mind map','流程图':'diagram editor','电子书':'ebook reader','漫画':'manga reader','直播':'live streaming','录音':'audio recorder','剪辑':'video editor','视频剪辑':'video editor','数据恢复':'data recovery','局域网':'lan file transfer','投屏':'screen mirroring'};
+const ZH_MAP={'工具':'tools','软件':'software','视频下载器':'video downloader','下载器':'downloader','下载软件':'download manager','迅雷':'download manager','网盘':'cloud drive','图床':'image hosting','音乐播放器':'music player','截图工具':'screenshot tool','录屏工具':'screen recorder','翻译工具':'translator','压缩工具':'file compression','文件传输':'file transfer','远程控制':'remote control','办公软件':'office suite','杀毒':'antivirus','清理工具':'system cleaner','卸载工具':'uninstaller','桌面宠物':'desktop pet','记账':'expense tracker','二维码':'qr code','格式转换':'file converter','视频转换':'video converter','图片编辑':'image editor','视频编辑':'video editor','音频编辑':'audio editor','电子书阅读器':'ebook reader','漫画阅读器':'manga reader','待办事项':'todo app','密码':'password manager','代理工具':'proxy tool','网络加速':'network proxy','免费软件':'free software','开源软件':'open source software','图片压缩':'image compression','本地大模型':'local llm','AI视频生成':'ai video generation','AI 视频生成':'ai video generation','视频播放器':'video player','下载工具':'download manager','开源项目':'open source','视频下载':'video downloader','下载视频':'video downloader','截图':'screenshot','录屏':'screen recorder','翻译':'translator','压缩':'file compression','解压':'archive extractor','播放器':'media player','音乐':'music player','壁纸':'wallpaper','笔记':'note taking','远程桌面':'remote desktop','密码管理':'password manager','浏览器':'web browser','修图':'image editor','图片处理':'image editor','办公':'office suite','下载工具':'download manager','大模型':'large language model','模型':'llm','画图':'stable diffusion','语音转文字':'speech to text','字幕':'subtitle','爬虫':'web scraper','游戏':'game','模拟器':'emulator','清理':'system cleaner','文件管理':'file manager','终端':'terminal','代码编辑器':'code editor','聊天':'chat app','邮箱':'email client','日历':'calendar app','待办':'todo app','思维导图':'mind map','流程图':'diagram editor','电子书':'ebook reader','漫画':'manga reader','直播':'live streaming','录音':'audio recorder','剪辑':'video editor','视频剪辑':'video editor','数据恢复':'data recovery','局域网':'lan file transfer','投屏':'screen mirroring','下载':'downloader','启动器':'launcher','机器人':'bot','智能体':'agent','人工智能':'artificial intelligence','机器学习':'machine learning','深度学习':'deep learning','哔哩哔哩':'bilibili','B站':'bilibili','抖音':'douyin','微信':'wechat','小红书':'xiaohongshu','网易云音乐':'netease music','原神':'genshin','我的世界':'minecraft','输入法':'input method','动态壁纸':'live wallpaper','屏保':'screensaver','天气':'weather app','股票':'stock','加密货币':'cryptocurrency','区块链':'blockchain','数据库':'database','博客':'blog','自动化':'automation','脚本':'script','插件':'plugin','主题':'theme','图标':'icon','字体':'font','键盘':'keyboard','鼠标':'mouse','安卓':'android','编辑':'editor','相册':'photo gallery','文件同步':'file sync','备份':'backup','监控':'monitoring','抓包':'packet capture','测速':'speed test','相框':'photo frame','日记':'diary app','记账软件':'expense tracker','看图':'image viewer','图片查看器':'image viewer','PDF编辑':'pdf editor','安卓应用':'android app','手机应用':'mobile app'};
 function mapQuery(q){
   if(!/[\u4e00-\u9fff]/.test(q))return q;
   let out=q;
@@ -659,7 +659,7 @@ function mapQuery(q){
   out=out.replace(/[\u4e00-\u9fff]+/g,' ').replace(/\s+/g,' ').trim();
   return out||q;
 }
-let SORT='stars';
+let SORT='stars';let LAST=null,SEARCH_SEQ=0;
 let boardData=null,trendingData=null;
 async function loadBoard(){
   await Promise.all([['data/notes.json',d=>NOTES=d],['data/repos.json',d=>boardData=d],['data/trending.json',d=>trendingData=d]].map(async([u,set])=>{try{const r=await fetch(u);if(r.ok)set(await r.json())}catch(e){}}));
@@ -689,7 +689,7 @@ function renderTrending(){
     +(items.length?items.map(repoCard).join(''):'<div class="status">暂无热门数据，直接搜索试试。</div>');
   bindCards($('#results'));
   const since=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
-  VIEW={q:'created:>'+since,page:1,total:items.length,shown:items.length};
+  VIEW={q:'created:>'+since,page:1,total:items.length,shown:items.length};LAST=null;
   updatePager();
 }
 
@@ -699,7 +699,7 @@ async function renderModels(){
   try{
     const data=await fetchPage('llm created:>'+since,1);
     const items=clean(data.items||[]);
-    VIEW={q:'llm created:>'+since,page:1,total:data.total_count||items.length,shown:items.length};
+    VIEW={q:'llm created:>'+since,page:1,total:data.total_count||items.length,shown:items.length};LAST={q:'llm created:>'+since,display:'开源模型',fromTab:true};
     $('#results').innerHTML='<p style="color:var(--muted);font-size:12px;padding:12px 0 0">近 30 天新发布、星数最高的开源大模型项目 · 模型权重请到项目原页按其许可证下载</p>'
       +items.map(repoCard).join('');
     bindCards($('#results'));updatePager();
@@ -723,7 +723,7 @@ const CONFIG_TIERS=[
    ['vllm-project/vllm','高性能模型部署引擎，自己搭服务用']]]
 ];
 async function renderConfig(){
-  $('#results').innerHTML='<div class="status">按配置整理中…</div>';
+  LAST=null;$('#results').innerHTML='<div class="status">按配置整理中…</div>';
   const cacheKey='lumina-config-cache';
   let data=null;
   try{const c=JSON.parse(localStorage.getItem(cacheKey)||'null');
@@ -791,7 +791,7 @@ function bindCopy(scope){
     b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制',1500);});
 }
 function renderRelay(){
-  VIEW={q:'',page:1,total:0,shown:0};updatePager();
+  VIEW={q:'',page:1,total:0,shown:0};LAST=null;updatePager();
   $('#results').innerHTML=
     '<h2 style="font-size:20px;margin:20px 0 6px">🔗 GitHub 链接中转</h2>'
     +'<p style="color:var(--muted);margin-bottom:14px">粘贴任意 GitHub 链接——仓库、Release 安装包、源码文件——一键生成官方链接、CDN 链接和社区加速链接，克隆命令也能加速。</p>'
@@ -828,7 +828,7 @@ function renderRelay(){
 
 }
 function renderFavs(){
-  VIEW={q:'',page:1,total:0,shown:0};updatePager();
+  VIEW={q:'',page:1,total:0,shown:0};LAST=null;updatePager();
   const items=favs();
   $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">还没有收藏。看到喜欢的项目，点「☆ 收藏」就会出现在这里。</div>';
   bindCards($('#results'));
@@ -846,7 +846,7 @@ function allRepos(){
   return items.sort((a,b)=>b.stargazers_count-a.stargazers_count);
 }
 function renderBoard(){
-  const items=allRepos();
+  LAST=null;const items=allRepos();
   $('#results').innerHTML=items.length?items.map(repoCard).join(''):'<div class="status">榜单数据暂未生成，直接搜索试试。</div>';
   bindCards($('#results'));
 }
@@ -872,14 +872,14 @@ function renderCategory(name,query){
       +clean(cat.repos).map(repoCard).join('');
     bindCards($('#results'));
   }
-  search(query,true,true);
+  search(query,true,true,name);
 }
 let VIEW={q:'',page:1,total:0,shown:0};
 function updatePager(){
   const btn=document.getElementById('loadMore'),info=document.getElementById('pageInfo');
   const more=VIEW.q&&VIEW.shown<Math.min(VIEW.total,1000);
   btn.style.display=more?'':'none';
-  info.textContent=VIEW.q&&VIEW.total?('已显示 '+VIEW.shown+' / 共 '+VIEW.total.toLocaleString()+' 个项目'):'';
+  info.textContent=VIEW.q&&VIEW.total?('已显示 '+Math.min(VIEW.shown,VIEW.total)+' / 共 '+VIEW.total.toLocaleString()+' 个项目'):'';
 }
 async function fetchPage(q,page){
   const res=await fetchT(API_BASE+'/api/search?q='+encodeURIComponent(q)+'&sort='+SORT+'&page='+page,{credentials:'include'});
@@ -887,9 +887,11 @@ async function fetchPage(q,page){
   return res.json();
 }
 document.getElementById('loadMore').onclick=async e=>{
+  const seq=SEARCH_SEQ,q0=VIEW.q;
   e.target.disabled=true;e.target.textContent='加载中…';
   try{
-    const data=await fetchPage(VIEW.q,VIEW.page+1);
+    const data=await fetchPage(q0,VIEW.page+1);
+    if(seq!==SEARCH_SEQ)return;
     const existing=new Set([...document.querySelectorAll('#results .repo')].map(e=>e.dataset.full));
     const items=clean(data.items||[]).filter(r=>!existing.has(r.full_name));
     VIEW.page++;VIEW.total=data.total_count||VIEW.total;VIEW.shown+=items.length;
@@ -901,22 +903,29 @@ document.getElementById('loadMore').onclick=async e=>{
   }catch(err){alert('加载失败，等一分钟再试')}
   e.target.disabled=false;e.target.textContent='加载更多 ↓';updatePager();
 };
-async function search(q,fromTab,keepExisting){
-  q=(q||'').trim();if(!q)return;
+async function search(q,fromTab,keepExisting,displayQ){
+  q=(q||'').trim();
+  if(!q){toast('先输入关键词再搜索，比如：视频下载、AI 工具、yt-dlp');$('#q').focus();return}
   const rawQ=q;q=mapQuery(q);
-  $('#q').value=rawQ;$('#hq').value=rawQ;
+  const display=(displayQ||rawQ).trim();
+  LAST={q:rawQ,display,fromTab:!!fromTab};
+  const seq=++SEARCH_SEQ;
+  $('#q').value=display;$('#hq').value=display;
   if(!fromTab)renderTabs(-1);
   if(!keepExisting)$('#results').innerHTML='<div class="status">搜索中…</div>';
   try{
     const data=await fetchPage(q,1);
+    if(seq!==SEARCH_SEQ)return;
     const items=clean(data.items||[]);
     VIEW={q,page:1,total:data.total_count||items.length,shown:items.length};
-    $('#results').innerHTML=(rawQ!==q?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">已把「'+esc(rawQ)+'」转换为英文搜索词：'+esc(q)+'</p>':'')
-      +(items.length?items.map(repoCard).join(''):'<div class="status">没搜到，换个关键词试试。</div>');
-    saveHistory(rawQ);
+    $('#results').innerHTML=(display!==q&&/[\u4e00-\u9fff]/.test(display)?'<p style="color:var(--muted);font-size:12px;padding:12px 0 0">已把「'+esc(display)+'」转换为英文搜索词：'+esc(q)+'</p>':'')
+      +(items.length?items.map(repoCard).join(''):'<div class="status">没搜到「'+esc(display)+'」，换个关键词试试，或点热门搜索：<br><br><button class="chip" data-sug="video downloader">视频下载</button> <button class="chip" data-sug="ai tools">AI 工具</button> <button class="chip" data-sug="download manager">下载工具</button> <button class="chip" data-sug="wallpaper">壁纸</button></div>');
+    document.querySelectorAll('#results [data-sug]').forEach(b=>b.onclick=()=>search(b.dataset.sug,false,false,b.textContent.trim()));
+    saveHistory(display);
     bindCards($('#results'));updatePager();
     document.getElementById('discover').scrollIntoView({behavior:'smooth'});
   }catch(e){
+    if(seq!==SEARCH_SEQ)return;
     if(keepExisting&&document.querySelector('#results .repo')){
       const note=document.querySelector('#results p');
       if(note)note.textContent='正在显示本站缓存数据（每 6 小时更新），下载可用加速节点。';
@@ -931,21 +940,23 @@ async function search(q,fromTab,keepExisting){
   }
 }
 $('#go').onclick=()=>search($('#q').value);
-function applyFilters(){
-  let q=($('#q').value||'').trim().replace(/\s*(language|stars|pushed):\S+/g,'').trim();
-  if(!q)q='stars:>5000';
+function applyFilters(fromChange){
+  const base=($('#q').value||'').trim().replace(/\s*(language|stars|pushed|topic):\S+/g,'').trim();
   const lang=document.getElementById('fLang').value;
   const stars=document.getElementById('fStars').value;
   const upd=document.getElementById('fUpdated').value;
-  if(lang)q+=' language:'+lang;
-  if(stars)q+=' stars:>'+stars;
-  if(upd)q+=' pushed:>'+new Date(Date.now()-upd*864e5).toISOString().slice(0,10);
-  search(q);}
-document.getElementById('fApply').onclick=applyFilters;
-['fLang','fStars','fUpdated'].forEach(id=>document.getElementById(id).onchange=applyFilters);
+  const parts=[];if(base)parts.push(base);
+  if(lang)parts.push('language:'+lang);
+  if(stars)parts.push('stars:>'+stars);
+  if(upd)parts.push('pushed:>'+new Date(Date.now()-upd*864e5).toISOString().slice(0,10));
+  if(!parts.length){if(!fromChange)toast('先输入关键词，或选一个筛选条件');return}
+  const label=[lang,stars?('★'+stars+'+'):'' ,upd?('近'+upd+'天更新'):''].filter(Boolean).join(' · ');
+  search(parts.join(' '),false,false,base||label||'筛选结果');}
+document.getElementById('fApply').onclick=()=>applyFilters(false);
+['fLang','fStars','fUpdated'].forEach(id=>document.getElementById(id).onchange=()=>applyFilters(true));
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q,false,false,c.textContent.trim().replace(/^[^\u4e00-\u9fffA-Za-z]+/,'')));
 $('#linkgo').onclick=()=>{const o=$('#linkout');o.innerHTML=relayRows($('#linkin').value);bindCopy(o)};
 
 function saveHistory(q){
@@ -1529,7 +1540,7 @@ document.getElementById('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'
   if(q){document.getElementById('q').value=q;search(q);
     if(/^[\w.-]+\/[\w.-]+$/.test(q))setTimeout(()=>openDetail(q),600)}})();
 setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
-document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;const q=document.getElementById('q').value;if(q)search(q)};
+document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;if(LAST)search(LAST.q,LAST.fromTab,false,LAST.display);else toast('排序已切换，下次搜索/分类时生效')};
 loadBoard();
 /* scroll-lock observer: any modal visible -> lock body, all closed -> restore */
 (function(){const ids=['modal','memberModal','profileModal','detailModal','fbModal'];
