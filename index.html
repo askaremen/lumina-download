@@ -219,6 +219,24 @@ nav a:hover{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.65);box-
 body.modal-open{overflow:hidden}
 #modal>div,#memberModal>div,#profileModal>div,#detailModal>div,#fbModal>div{overscroll-behavior:contain}
 @media(max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-stats{margin-left:0}.gh-cmsg{max-width:200px}}
+/* readme lines: distinct like GitHub original (hr / heading underline / table / quote) */
+.readme-body{--md-line:#3d5a7d;--md-line-soft:#2b4563}
+.readme-body hr{height:.25em;padding:0;margin:24px 0;border:0;border-radius:99px;background:linear-gradient(90deg,rgba(0,229,255,.65),#3d5a7d 18%,#3d5a7d 82%,rgba(0,230,118,.55))}
+.readme-body h1,.readme-body h2{border-bottom:1px solid var(--md-line);padding-bottom:.3em}
+.readme-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;margin:16px 0}
+.readme-body th,.readme-body td{border:1px solid var(--md-line);padding:6px 13px}
+.readme-body th{background:rgba(0,229,255,.08);font-weight:700}
+.readme-body tr:nth-child(2n){background:rgba(120,180,255,.05)}
+.readme-body blockquote{border-left:4px solid #2f7ea6;padding:2px 0 2px 16px;margin:16px 0;color:var(--muted)}
+.readme-body pre{background:#0a1420;border:1px solid var(--md-line-soft);border-radius:8px}
+.readme-body code{background:rgba(110,150,190,.28)}
+.readme-body pre code{background:transparent}
+.readme-body kbd{border:1px solid var(--md-line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:#132238;font-size:12px}
+.readme-body details{border:1px solid var(--md-line-soft);border-radius:8px;padding:10px 14px;margin:12px 0}
+.gh-tabs{border-bottom-color:#2b4563}
+.gh-commitbar,.gh-files,.gh-code,.gh-rel,.gh-stats span,.gh-select{border-color:#2b4563}
+.gh-frow,.gh-commitrow{border-bottom-color:#223a55}
+.gh-person{border-color:#2b4563}
 </style>
 </head>
 <body>
