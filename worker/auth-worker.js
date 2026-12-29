@@ -407,7 +407,7 @@ export default {
       const sort = ["stars", "updated", "forks"].includes(url.searchParams.get("sort")) ? url.searchParams.get("sort") : "stars";
       const page = Math.min(Math.max(parseInt(url.searchParams.get("page") || "1", 10) || 1, 1), 50);
       if (!q) return json({ items: [] });
-      const cacheKey0 = new Request(`https://cache.lumina/search?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}`);
+      const cacheKey0 = new Request(`https://cache.lumina/search2?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}`);
       const hit0 = await caches.default.match(cacheKey0);
       if (hit0) return hit0;
       const u = await currentUser(env, req);
@@ -419,14 +419,15 @@ export default {
         await env.KV.put(key, String(n), { expirationTtl: 120 });
         if (n > 20) return json({ error: "rate_limited", hint: "开通会员可不限流搜索" }, 429);
       }
-      const cacheKey = new Request(`https://cache.lumina/search?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}`);
+      const cacheKey = new Request(`https://cache.lumina/search2?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}`);
       const cache = caches.default;
       const hit = await cache.match(cacheKey);
       if (hit) return hit;
       const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=${sort}&order=desc&per_page=20&page=${page}`, {
         headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, "user-agent": "lumina-download" },
       });
-      const bodyText = await r.text();
+      let bodyText = await r.text();
+      if (r.ok) { try { const d = JSON.parse(bodyText); const slim = (d.items || []).map(x => ({ name: x.name, full_name: x.full_name, html_url: x.html_url, description: x.description, homepage: x.homepage, language: x.language, topics: x.topics || [], stargazers_count: x.stargazers_count, forks_count: x.forks_count, watchers_count: x.watchers_count, open_issues_count: x.open_issues_count, size: x.size, archived: x.archived, created_at: x.created_at, updated_at: x.updated_at, pushed_at: x.pushed_at, license: x.license ? { spdx_id: x.license.spdx_id } : null, owner: x.owner ? { login: x.owner.login, avatar_url: x.owner.avatar_url } : null })); bodyText = JSON.stringify({ total_count: d.total_count, incomplete_results: d.incomplete_results, items: slim }); } catch (e) {} }
       const resp = new Response(bodyText, { status: r.status, headers: { "content-type": "application/json", ...cors, "cache-control": "public, max-age=300" } });
       if (r.ok) await cache.put(cacheKey, resp.clone());
       return resp;
