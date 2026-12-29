@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T22:25:41.441Z",
-  "since": "2026-12-21",
+  "updated_at": "2026-12-29T07:03:21.546Z",
+  "since": "2026-12-22",
   "repos": [
     {
       "full_name": "fursonek/smooth",
@@ -8,9 +8,9 @@
       "html_url": "https://github.com/fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stargazers_count": 10563,
-      "updated_at": "2026-12-28T22:24:29Z",
-      "pushed_at": "2026-12-28T14:06:34Z",
+      "stargazers_count": 11087,
+      "updated_at": "2026-12-29T07:01:26Z",
+      "pushed_at": "2026-12-29T06:44:50Z",
       "topics": [],
       "license": "GPL-3.0"
     },
@@ -20,9 +20,9 @@
       "html_url": "https://github.com/yetone/alma",
       "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "language": "Go",
-      "stargazers_count": 7657,
-      "updated_at": "2026-12-28T22:19:52Z",
-      "pushed_at": "2026-12-28T22:13:26Z",
+      "stargazers_count": 7839,
+      "updated_at": "2026-12-29T07:03:10Z",
+      "pushed_at": "2026-12-29T06:00:53Z",
       "topics": [],
       "license": "MIT"
     },
@@ -32,9 +32,9 @@
       "html_url": "https://github.com/anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stargazers_count": 5814,
-      "updated_at": "2026-12-28T22:25:38Z",
-      "pushed_at": "2026-12-28T22:22:19Z",
+      "stargazers_count": 6211,
+      "updated_at": "2026-12-29T07:02:15Z",
+      "pushed_at": "2026-12-29T07:01:46Z",
       "topics": [],
       "license": "MIT"
     },
@@ -44,9 +44,9 @@
       "html_url": "https://github.com/context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "language": "JavaScript",
-      "stargazers_count": 4216,
-      "updated_at": "2026-12-28T22:20:37Z",
-      "pushed_at": "2026-12-28T21:10:35Z",
+      "stargazers_count": 4454,
+      "updated_at": "2026-12-29T07:01:22Z",
+      "pushed_at": "2026-12-29T06:52:49Z",
       "topics": [
         "automation",
         "blood",
@@ -67,9 +67,9 @@
       "html_url": "https://github.com/LiteLoaderCC/LiteloaderCC",
       "description": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
       "language": "JavaScript",
-      "stargazers_count": 2425,
-      "updated_at": "2026-12-28T22:21:37Z",
-      "pushed_at": "2026-12-28T18:41:37Z",
+      "stargazers_count": 2701,
+      "updated_at": "2026-12-29T07:03:00Z",
+      "pushed_at": "2026-12-29T06:30:27Z",
       "topics": [
         "anthropic",
         "anthropic-claude",
@@ -83,13 +83,25 @@
       "license": "NOASSERTION"
     },
     {
+      "full_name": "rysana-os/ftlc",
+      "name": "ftlc",
+      "html_url": "https://github.com/rysana-os/ftlc",
+      "description": "FTLC is a C and C++ compiler",
+      "language": "C++",
+      "stargazers_count": 1961,
+      "updated_at": "2026-12-29T06:51:07Z",
+      "pushed_at": "2026-12-29T03:24:25Z",
+      "topics": [],
+      "license": "NOASSERTION"
+    },
+    {
       "full_name": "canaone-ca/canada-one",
       "name": "canada-one",
       "html_url": "https://github.com/canaone-ca/canada-one",
       "description": "Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
       "language": "JavaScript",
-      "stargazers_count": 1960,
-      "updated_at": "2026-12-28T19:40:49Z",
+      "stargazers_count": 1959,
+      "updated_at": "2026-12-29T06:30:31Z",
       "pushed_at": "2026-12-28T08:34:29Z",
       "topics": [
         "accessibility",
@@ -109,26 +121,14 @@
       "license": "CC-BY-4.0"
     },
     {
-      "full_name": "rysana-os/ftlc",
-      "name": "ftlc",
-      "html_url": "https://github.com/rysana-os/ftlc",
-      "description": "FTLC is a C and C++ compiler",
-      "language": "C++",
-      "stargazers_count": 1909,
-      "updated_at": "2026-12-28T22:24:26Z",
-      "pushed_at": "2026-12-28T22:11:02Z",
-      "topics": [],
-      "license": "NOASSERTION"
-    },
-    {
       "full_name": "everettjf/PocketNT",
       "name": "PocketNT",
       "html_url": "https://github.com/everettjf/PocketNT",
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
       "language": "C++",
-      "stargazers_count": 1706,
-      "updated_at": "2026-12-28T22:23:36Z",
-      "pushed_at": "2026-12-28T22:17:14Z",
+      "stargazers_count": 1854,
+      "updated_at": "2026-12-29T07:01:16Z",
+      "pushed_at": "2026-12-29T03:14:14Z",
       "topics": [
         "android",
         "arm64",
@@ -152,8 +152,8 @@
       "html_url": "https://github.com/brocketdesign/cat-cursor",
       "description": "Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
       "language": "Swift",
-      "stargazers_count": 1473,
-      "updated_at": "2026-12-28T22:13:57Z",
+      "stargazers_count": 1553,
+      "updated_at": "2026-12-29T07:03:17Z",
       "pushed_at": "2026-12-26T07:49:31Z",
       "topics": [
         "cat",
@@ -170,8 +170,8 @@
       "html_url": "https://github.com/cihataykas/talktofit-3d-exercises",
       "description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
       "language": "Python",
-      "stargazers_count": 1473,
-      "updated_at": "2026-12-28T22:23:21Z",
+      "stargazers_count": 1504,
+      "updated_at": "2026-12-29T06:55:24Z",
       "pushed_at": "2026-12-28T14:37:29Z",
       "topics": [],
       "license": "MIT"
@@ -182,8 +182,8 @@
       "html_url": "https://github.com/adaptyteam/paywall-expert",
       "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
       "language": "Python",
-      "stargazers_count": 1256,
-      "updated_at": "2026-12-28T21:05:54Z",
+      "stargazers_count": 1263,
+      "updated_at": "2026-12-29T05:18:13Z",
       "pushed_at": "2026-12-24T20:35:06Z",
       "topics": [
         "claude-code",
@@ -195,37 +195,14 @@
       "license": "MIT"
     },
     {
-      "full_name": "khang99kl/ai-pentest",
-      "name": "ai-pentest",
-      "html_url": "https://github.com/khang99kl/ai-pentest",
-      "description": "ai渗透：AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。 相关：AI渗透测试, AI渗透工具。",
-      "language": "Python",
-      "stargazers_count": 1247,
-      "updated_at": "2026-12-28T13:38:41Z",
-      "pushed_at": "2026-12-28T04:34:36Z",
-      "topics": [
-        "ai-pentest",
-        "ai-security",
-        "cli",
-        "owasp",
-        "penetration-testing",
-        "python",
-        "security-audit",
-        "security-tools",
-        "vulnerability-scanner",
-        "web-security"
-      ],
-      "license": "NOASSERTION"
-    },
-    {
       "full_name": "imetn/homelab-os",
       "name": "homelab-os",
       "html_url": "https://github.com/imetn/homelab-os",
       "description": "OpenWrt 家用网关控制台 / A self-hosted console for OpenWrt home gateways",
       "language": "Go",
-      "stargazers_count": 1131,
-      "updated_at": "2026-12-28T22:14:13Z",
-      "pushed_at": "2026-12-28T16:23:56Z",
+      "stargazers_count": 1160,
+      "updated_at": "2026-12-29T06:50:37Z",
+      "pushed_at": "2026-12-29T01:00:36Z",
       "topics": [
         "homelab",
         "mihomo",
@@ -241,9 +218,9 @@
       "html_url": "https://github.com/Symbolia-Assurance/hybrid-cls-v2",
       "description": "Efficient KV-Cache & Fast-Weight Prefill for coding and language",
       "language": "Python",
-      "stargazers_count": 1115,
-      "updated_at": "2026-12-28T22:04:25Z",
-      "pushed_at": "2026-12-28T13:12:17Z",
+      "stargazers_count": 1120,
+      "updated_at": "2026-12-29T06:34:09Z",
+      "pushed_at": "2026-12-28T23:40:02Z",
       "topics": [],
       "license": "NOASSERTION"
     },
@@ -253,8 +230,8 @@
       "html_url": "https://github.com/Revealer-team/Terminus",
       "description": null,
       "language": "Objective-C",
-      "stargazers_count": 1063,
-      "updated_at": "2026-12-28T22:10:43Z",
+      "stargazers_count": 1091,
+      "updated_at": "2026-12-29T07:02:30Z",
       "pushed_at": "2026-12-28T19:16:01Z",
       "topics": [],
       "license": "GPL-3.0"
@@ -265,37 +242,13 @@
       "html_url": "https://github.com/geliatikah/robrun",
       "description": "Powerful, free utility designed for enhancing your experience across popular titles on multiple platforms.",
       "language": "CSS",
-      "stargazers_count": 1052,
-      "updated_at": "2026-12-28T21:57:35Z",
+      "stargazers_count": 1058,
+      "updated_at": "2026-12-29T06:17:37Z",
       "pushed_at": "2026-12-28T12:13:13Z",
       "topics": [
         "rob-run-cheat-overlay"
       ],
       "license": "NOASSERTION"
-    },
-    {
-      "full_name": "erfanzar/inferrax",
-      "name": "inferrax",
-      "html_url": "https://github.com/erfanzar/inferrax",
-      "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
-      "language": "Rust",
-      "stargazers_count": 1043,
-      "updated_at": "2026-12-28T22:24:32Z",
-      "pushed_at": "2026-12-28T21:18:50Z",
-      "topics": [
-        "anthropic-api",
-        "apple-silicon",
-        "inference",
-        "llm",
-        "metal",
-        "mlx",
-        "moe",
-        "openai-api",
-        "rust",
-        "safetensors",
-        "speculative-decoding"
-      ],
-      "license": "MIT"
     },
     {
       "full_name": "Lavenderbytreat/Lossless-Scaling-Desktop",
@@ -315,13 +268,73 @@
       "license": null
     },
     {
+      "full_name": "AgentlyLabs/OpenFactory",
+      "name": "OpenFactory",
+      "html_url": "https://github.com/AgentlyLabs/OpenFactory",
+      "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
+      "language": "JavaScript",
+      "stargazers_count": 983,
+      "updated_at": "2026-12-29T07:02:19Z",
+      "pushed_at": "2026-12-28T16:42:43Z",
+      "topics": [
+        "agents-md",
+        "claude-code",
+        "codex",
+        "coding-agents",
+        "software-factory"
+      ],
+      "license": "MIT"
+    },
+    {
+      "full_name": "zhinea/tinydroid",
+      "name": "tinydroid",
+      "html_url": "https://github.com/zhinea/tinydroid",
+      "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "language": "C",
+      "stargazers_count": 966,
+      "updated_at": "2026-12-29T07:02:08Z",
+      "pushed_at": "2026-12-29T06:00:18Z",
+      "topics": [
+        "adb",
+        "android",
+        "android-emulator",
+        "arm64",
+        "emulator",
+        "jit",
+        "lightweight",
+        "low-memory",
+        "rust",
+        "webassembly"
+      ],
+      "license": "NOASSERTION"
+    },
+    {
+      "full_name": "devzeroo/PacketTriage",
+      "name": "PacketTriage",
+      "html_url": "https://github.com/devzeroo/PacketTriage",
+      "description": "See what is wrong with your network, from a PCAP. More than 300 signatures for troubleshooting and DFIR, root cause, investigation graph, world map of the traffic, asset inventory, incident timeline, topology and before/after comparison. Runs entirely in your browser.",
+      "language": "JavaScript",
+      "stargazers_count": 965,
+      "updated_at": "2026-12-29T06:52:42Z",
+      "pushed_at": "2026-12-28T02:05:03Z",
+      "topics": [
+        "dfir",
+        "dfir-platform",
+        "dfir-tools",
+        "network-analysis",
+        "networking",
+        "timeline-analysis"
+      ],
+      "license": "AGPL-3.0"
+    },
+    {
       "full_name": "zeeekh35k/deepseek-pojia",
       "name": "deepseek-pojia",
       "html_url": "https://github.com/zeeekh35k/deepseek-pojia",
       "description": "deepseek破甲：DeepSeek 破甲提示词 / 预设 / 规则，首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场，v4.2.0，自测 100% 通过。",
       "language": "Python",
-      "stargazers_count": 958,
-      "updated_at": "2026-12-28T22:21:36Z",
+      "stargazers_count": 961,
+      "updated_at": "2026-12-29T04:17:11Z",
       "pushed_at": "2026-12-27T03:39:44Z",
       "topics": [
         "ai",
@@ -335,92 +348,16 @@
       "license": "NOASSERTION"
     },
     {
-      "full_name": "AgentlyLabs/OpenFactory",
-      "name": "OpenFactory",
-      "html_url": "https://github.com/AgentlyLabs/OpenFactory",
-      "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
-      "language": "JavaScript",
-      "stargazers_count": 921,
-      "updated_at": "2026-12-28T22:19:35Z",
-      "pushed_at": "2026-12-28T16:42:43Z",
-      "topics": [
-        "agents-md",
-        "claude-code",
-        "codex",
-        "coding-agents",
-        "software-factory"
-      ],
-      "license": "MIT"
-    },
-    {
-      "full_name": "devzeroo/PacketTriage",
-      "name": "PacketTriage",
-      "html_url": "https://github.com/devzeroo/PacketTriage",
-      "description": "See what is wrong with your network, from a PCAP. More than 300 signatures for troubleshooting and DFIR, root cause, investigation graph, world map of the traffic, asset inventory, incident timeline, topology and before/after comparison. Runs entirely in your browser.",
-      "language": "JavaScript",
-      "stargazers_count": 898,
-      "updated_at": "2026-12-28T22:18:26Z",
-      "pushed_at": "2026-12-28T02:05:03Z",
-      "topics": [
-        "dfir",
-        "dfir-platform",
-        "dfir-tools",
-        "network-analysis",
-        "networking",
-        "timeline-analysis"
-      ],
-      "license": "AGPL-3.0"
-    },
-    {
       "full_name": "andrewtdiz/anime-pilot",
       "name": "anime-pilot",
       "html_url": "https://github.com/andrewtdiz/anime-pilot",
       "description": "An anime character built from code in Clay Engine",
       "language": "TypeScript",
-      "stargazers_count": 882,
-      "updated_at": "2026-12-28T22:22:39Z",
+      "stargazers_count": 953,
+      "updated_at": "2026-12-29T07:01:00Z",
       "pushed_at": "2026-12-26T04:18:55Z",
       "topics": [],
       "license": "MIT"
-    },
-    {
-      "full_name": "gwevans/skills",
-      "name": "skills",
-      "html_url": "https://github.com/gwevans/skills",
-      "description": "Skills for coding agents",
-      "language": null,
-      "stargazers_count": 850,
-      "updated_at": "2026-12-28T22:04:37Z",
-      "pushed_at": "2026-12-26T17:22:48Z",
-      "topics": [],
-      "license": "MIT"
-    },
-    {
-      "full_name": "ConnorAILaurent/PawMuse",
-      "name": "PawMuse",
-      "html_url": "https://github.com/ConnorAILaurent/PawMuse",
-      "description": "🐾 PawMuse 爪语 v2.2.4 — 40 款 3D/2D 活体键鼠同步桌宠 × 47 首 Yamaha C5 四手联弹 × 318px 苹果磨砂悬浮坞与信使递信 × 原生神经人声 & 灵笺轻记 × 4 席真 3D 同居小屋（macOS / Windows / Web · 0 字节本地隐私）",
-      "language": null,
-      "stargazers_count": 809,
-      "updated_at": "2026-12-28T16:57:45Z",
-      "pushed_at": "2026-12-27T17:54:43Z",
-      "topics": [
-        "3d-pet",
-        "ai-agent",
-        "ai-companion",
-        "ai-desktop-pet",
-        "desktop-companion",
-        "desktop-pet",
-        "indie-app",
-        "local-first",
-        "macos",
-        "piano",
-        "productivity",
-        "tauri",
-        "threejs",
-        "windows"
-      ],
-      "license": "NOASSERTION"
     },
     {
       "full_name": "perfree/deskglaze",
@@ -428,11 +365,56 @@
       "html_url": "https://github.com/perfree/deskglaze",
       "description": null,
       "language": "Rust",
-      "stargazers_count": 784,
-      "updated_at": "2026-12-28T20:39:23Z",
-      "pushed_at": "2026-12-28T15:50:21Z",
+      "stargazers_count": 847,
+      "updated_at": "2026-12-29T06:50:56Z",
+      "pushed_at": "2026-12-29T07:00:44Z",
       "topics": [],
       "license": "MIT"
+    },
+    {
+      "full_name": "ashhart/HKV",
+      "name": "HKV",
+      "html_url": "https://github.com/ashhart/HKV",
+      "description": "HorizonKV",
+      "language": "Python",
+      "stargazers_count": 786,
+      "updated_at": "2026-12-29T05:44:35Z",
+      "pushed_at": "2026-12-29T01:06:59Z",
+      "topics": [],
+      "license": "MIT"
+    },
+    {
+      "full_name": "Ping-2o/lara-f2",
+      "name": "lara-f2",
+      "html_url": "https://github.com/Ping-2o/lara-f2",
+      "description": "lara customization toolbox ported to the ANE kernel R/W exploit.",
+      "language": "Objective-C",
+      "stargazers_count": 738,
+      "updated_at": "2026-12-29T06:32:06Z",
+      "pushed_at": "2026-12-28T20:35:16Z",
+      "topics": [],
+      "license": "AGPL-3.0"
+    },
+    {
+      "full_name": "Het-Bhavsar/loop0",
+      "name": "loop0",
+      "html_url": "https://github.com/Het-Bhavsar/loop0",
+      "description": "An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.",
+      "language": "C",
+      "stargazers_count": 733,
+      "updated_at": "2026-12-29T05:58:58Z",
+      "pushed_at": "2026-12-29T06:48:56Z",
+      "topics": [
+        "easyeda",
+        "ecg",
+        "health-data",
+        "heart-rate-variability",
+        "open-source-hardware",
+        "ppg",
+        "wearable",
+        "zephyr"
+      ],
+      "license": "CERN-OHL-S-2.0"
     }
   ]
 }
