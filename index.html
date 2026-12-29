@@ -208,6 +208,13 @@ nav a:hover{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.65);box-
 .gh-commitrow{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border2);align-items:flex-start}
 .gh-commitrow img{border-radius:50%;flex:none}
 .readme-body img{max-width:100%;height:auto}
+.readme-body .code-wrap{position:relative;margin:12px 0}
+.readme-body .code-wrap pre{margin:0;padding-right:52px}
+.code-copy{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:7px;border:1px solid rgba(0,229,255,.35);background:rgba(13,17,23,.88);color:#bfe9ff;font-size:12px;cursor:pointer;opacity:.0;transition:opacity .15s,border-color .15s,color .15s}
+.code-wrap:hover .code-copy,.code-copy:focus-visible{opacity:1}
+.code-copy:hover{border-color:var(--cyan);color:#fff}
+.code-copy.ok{opacity:1;color:#00e676;border-color:rgba(0,230,118,.6)}
+@media(hover:none){.code-copy{opacity:.85}}
 @media(max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-stats{margin-left:0}.gh-cmsg{max-width:200px}}
 </style>
 </head>
@@ -1188,7 +1195,34 @@ function relTime(s){if(!s)return'';const d=(Date.now()-new Date(s))/1e3;
   if(d<86400)return Math.round(d/3600)+' 小时前';
   if(d<2592000)return Math.round(d/86400)+' 天前';
   return fmtDate(s)}
+
+function addCopyButtons(root){
+  if(!root)return;
+  root.querySelectorAll('clipboard-copy').forEach(e=>e.remove());
+  root.querySelectorAll('pre').forEach(pre=>{
+    if(pre.closest('.code-wrap'))return;
+    const wrap=document.createElement('div');wrap.className='code-wrap';
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
+    const btn=document.createElement('button');btn.type='button';btn.className='code-copy';btn.title='复制代码';btn.setAttribute('aria-label','复制代码');
+    btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>复制</span>';
+    btn.onclick=async()=>{
+      const text=(pre.innerText||pre.textContent||'').replace(/\n$/,'');
+      let ok=false;
+      try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+        const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+        document.body.appendChild(ta);ta.select();
+        try{ok=document.execCommand('copy')}catch(_){}
+        ta.remove();
+      }
+      if(ok){btn.classList.add('ok');btn.querySelector('span').textContent='已复制 ✓';toast('代码已复制 ✓');
+        setTimeout(()=>{btn.classList.remove('ok');btn.querySelector('span').textContent='复制'},1600);}
+      else toast('复制失败，请手动选中复制');
+    };
+    wrap.appendChild(btn);
+  });
+}
 function fixReadmeDom(root,full,branch){
+  addCopyButtons(root);
   const rawBase='https://raw.githubusercontent.com/'+full+'/'+(branch||'HEAD')+'/';
   root.querySelectorAll('img').forEach(img=>{
     let src=img.getAttribute('src')||'';
@@ -1292,7 +1326,7 @@ async function dtFile(path){
       if(d.kind==='html')box.innerHTML=back+'<div class="dl" style="padding:20px;overflow-x:auto"><div class="readme-body">'+d.html.replace(/<script[\s\S]*?<\/script>/gi,'')+'</div></div>';
       else if(d.kind==='binary')box.innerHTML=back+'<div class="status">二进制文件（'+fmtSize(d.size)+'），请到 Release 下载或复制 clone 命令获取。</div>';
       else box.innerHTML=back+'<pre class="gh-code">'+esc(d.text)+'</pre>'+(d.truncated?'<p class="gh-muted">文件较大，仅显示前 200KB。</p>':'');
-      const rb=box.querySelector('.readme-body');if(rb)fixReadmeDom(rb,DT.full,DT.branch);
+      const rb=box.querySelector('.readme-body');if(rb)fixReadmeDom(rb,DT.full,DT.branch);addCopyButtons(box);
     }
   }catch(e){box.innerHTML=back+'<div class="status">文件加载失败，稍后再试。</div>'}
   const b=document.getElementById('dtBack');if(b)b.onclick=()=>dtNav(DT.path);
