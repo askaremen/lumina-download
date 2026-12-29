@@ -173,6 +173,42 @@ nav a:hover{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.65);box-
 #loginBtn{height:40px;padding:0 22px;border-radius:999px;background:linear-gradient(92deg,#00c853,#00e5ff);color:#03130a;font-weight:800;border:none;box-shadow:0 0 18px rgba(0,229,255,.35)}
 @media(max-width:1180px){header{grid-template-columns:auto 1fr auto}.logo{font-size:15px}}
 @media(max-width:760px){header{display:flex;padding:10px 12px}.hsearch{display:none}nav a:not(#memberBtn){display:none}}
+
+/* GitHub 原页式详情 */
+.gh-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.gh-head>img{border-radius:50%;background:#21262d;flex:none}
+.gh-title{font-size:20px}
+.gh-stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.gh-stats span{border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;background:rgba(22,27,34,.7)}
+.gh-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border2);margin:14px 0 16px;flex-wrap:wrap}
+.gh-tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--text);padding:8px 14px;font-size:14px;cursor:pointer;margin-bottom:-1px;min-height:40px}
+.gh-tab.on{font-weight:700;border-bottom-color:#f78166}
+.gh-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.gh-side h4{margin:18px 0 8px;font-size:14px}.gh-side h4:first-child{margin-top:0}
+.gh-muted{color:var(--muted)}
+.gh-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.gh-select{background:#21262d;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;max-width:220px}
+.gh-crumb{font-size:14px;overflow-wrap:anywhere}
+.gh-commitbar{display:flex;gap:8px;align-items:center;background:rgba(22,27,34,.85);border:1px solid var(--border);border-bottom:0;border-radius:8px 8px 0 0;padding:9px 14px;font-size:13px;flex-wrap:wrap}
+.gh-commitbar img{border-radius:50%}
+.gh-cmsg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:460px}
+.gh-files{border:1px solid var(--border);border-radius:0 0 8px 8px;overflow:hidden}
+.gh-frow{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border2);font-size:14px;cursor:pointer}
+.gh-frow:last-child{border-bottom:0}.gh-frow:hover{background:rgba(56,139,253,.08)}
+.gh-frow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gh-code{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.55;max-height:70vh;white-space:pre}
+.gh-rel{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
+.gh-relbody{white-space:pre-wrap;color:var(--muted);font-size:13px;margin:8px 0;max-height:180px;overflow:auto}
+.gh-contrib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gh-person{border:1px solid var(--border2);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.gh-person img,.gh-avatars img{border-radius:50%;background:#21262d}
+.gh-avatars{display:flex;flex-wrap:wrap;gap:5px}
+.gh-langbar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-bottom:6px;background:#21262d}
+.gh-langbar i{display:block;height:100%}
+.gh-commitrow{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border2);align-items:flex-start}
+.gh-commitrow img{border-radius:50%;flex:none}
+.readme-body img{max-width:100%;height:auto}
+@media(max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-stats{margin-left:0}.gh-cmsg{max-width:200px}}
 </style>
 </head>
 <body>
@@ -366,7 +402,7 @@ nav a:hover{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.65);box-
 </div>
 
 <div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(1,4,9,.7);z-index:55;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#161b22;border:1px solid var(--border);border-radius:12px;max-width:960px;width:100%;max-height:92vh;overflow-y:auto;padding:26px">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:12px;max-width:1180px;width:100%;max-height:94vh;overflow-y:auto;padding:26px">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2 id="dtTitle" style="font-size:19px"></h2>
       <button class="btn" id="dtClose" aria-label="关闭项目详情">✕</button>
@@ -445,7 +481,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   const parts=r.full_name.split('/');const owner=parts[0],name=parts.slice(1).join('/');
   const topics=(r.topics||[]).slice(0,5).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(TOPIC_ZH[t]||t)+'</button>').join('');
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
-   +'<div class="repo-head"><img src="https://github.com/'+esc(owner)+'.png?size=44" alt="" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'" style="width:22px;height:22px;border-radius:50%;flex:none;background:#21262d">'+'<a class="repo-name act-name" href="#" title="站内查看详情"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
+   +'<div class="repo-head"><img src="'+API_BASE+'/api/img?u='+encodeURIComponent('https://github.com/'+owner+'.png?size=44')+'" alt="" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'" style="width:22px;height:22px;border-radius:50%;flex:none;background:#21262d">'+'<a class="repo-name act-name" href="#" title="站内查看详情"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
    +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">🤖 AI一句话：'+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
@@ -516,9 +552,9 @@ function bindCards(scope){
           {headers:{accept:'application/vnd.github.html+json'}});
         if(!res.ok)throw new Error(res.status);
         let html=await res.text();
-        html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'')
-          .replace(/https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//g,'https://cdn.jsdelivr.net/gh/$1/$2@$3/');
+        html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'');
         slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tr-label">项目介绍（原文）</span><button class="btn btn-green tr-btn" type="button">🌐 翻译成中文</button><a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a></p><div class="readme-body">'+html+'</div></div>';
+        fixReadmeDom(slot.querySelector('.readme-body'),full,(REPO_MAP[full]||{}).default_branch||'HEAD');
         bindTranslateBtn(slot.querySelector('.tr-btn'),slot.querySelector('.readme-body'));
         slot.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
           e.preventDefault();
@@ -1143,69 +1179,235 @@ function track(type){try{fetch(API_BASE+'/api/track',{method:'POST',headers:{'co
 track('visit');
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&/releases\/download|gh-proxy/.test(a.href||''))track('download')});
 
+/* GitHub 原页式详情：文件/分支/提交/README(图片云端代理)/Release/贡献者/语言 */
+const DT={full:'',branch:'',path:'',data:null};
+const imgProxy=u=>API_BASE+'/api/img?u='+encodeURIComponent(u);
+const avatarUrl=(login,size)=>imgProxy('https://github.com/'+login+'.png?size='+(size||64));
+function relTime(s){if(!s)return'';const d=(Date.now()-new Date(s))/1e3;
+  if(d<3600)return Math.max(1,Math.round(d/60))+' 分钟前';
+  if(d<86400)return Math.round(d/3600)+' 小时前';
+  if(d<2592000)return Math.round(d/86400)+' 天前';
+  return fmtDate(s)}
+function fixReadmeDom(root,full,branch){
+  const rawBase='https://raw.githubusercontent.com/'+full+'/'+(branch||'HEAD')+'/';
+  root.querySelectorAll('img').forEach(img=>{
+    let src=img.getAttribute('src')||'';
+    if(src&&!/^data:/.test(src)){
+      try{src=new URL(src,rawBase).href}catch(e){}
+      img.src=imgProxy(src);
+    }
+    const ss=img.getAttribute('srcset');
+    if(ss){img.srcset=ss.split(',').map(p=>{const t=p.trim().split(/\s+/);
+      try{t[0]=imgProxy(new URL(t[0],rawBase).href)}catch(e){}return t.join(' ')}).join(', ')}
+    img.loading='lazy';img.referrerPolicy='no-referrer';
+    img.onerror=()=>{img.style.display='none'};
+  });
+  root.querySelectorAll('a').forEach(a=>{
+    const href=a.getAttribute('href')||'';
+    if(href.startsWith('#')){a.onclick=e=>{e.preventDefault();
+      const id=decodeURIComponent(href.slice(1));
+      const t=root.querySelector('[id="'+CSS.escape(id)+'"]')||root.querySelector('[id="user-content-'+CSS.escape(id)+'"]');
+      if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};return}
+    let abs;try{abs=new URL(href,'https://github.com/'+full+'/blob/'+(branch||'HEAD')+'/')}catch(e){return}
+    const m=abs.pathname.match(/^\/([\w.-]+)\/([\w.-]+)(?:\/(blob|tree)\/([^/]+)\/(.+))?\/?$/);
+    if(abs.hostname==='github.com'&&m){
+      const target=m[1]+'/'+m[2];
+      a.onclick=e=>{e.preventDefault();
+        if(target!==full){openDetail(target);return}
+        if(m[3]){const p=decodeURIComponent(m[5]);
+          if(m[3]==='tree')dtNav(p);else dtFile(p)}
+        else document.getElementById('detailModal').querySelector('div').scrollTo({top:0,behavior:'smooth'})};
+      a.href='#';return;
+    }
+    a.target='_blank';a.rel='noopener';
+  });
+  root.querySelectorAll('script,iframe,object,embed,form').forEach(e=>e.remove());
+}
 async function loadDetailReadme(full){
   const box=document.getElementById('dtReadme');if(!box)return;
   try{
-    const res=await fetchT(API_BASE+'/api/readme?repo='+encodeURIComponent(full),{headers:{accept:'application/vnd.github.html+json'}});
+    const res=await fetchT(API_BASE+'/api/readme?repo='+encodeURIComponent(full),{headers:{accept:'application/vnd.github.html+json'}},15000);
     if(!res.ok)throw new Error(res.status);
     let html=await res.text();
-    html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'')
-      .replace(/https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//g,'https://cdn.jsdelivr.net/gh/$1/$2@$3/');
-    if(document.getElementById('dtTitle').textContent!==full)return;
+    html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'');
+    if(DT.full!==full||!document.getElementById('dtReadme'))return;
     box.innerHTML='<p style="margin:0 0 12px"><button class="btn btn-green tr-btn" type="button">🌐 翻译成中文</button> <span style="color:var(--muted);font-size:12px">默认显示原文，点按钮翻译</span></p><div class="readme-body">'+html+'</div>';
+    fixReadmeDom(box.querySelector('.readme-body'),full,DT.branch);
     bindTranslateBtn(box.querySelector('.tr-btn'),box.querySelector('.readme-body'));
-    box.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
-      e.preventDefault();
-      const id=decodeURIComponent(a.getAttribute('href').slice(1));
-      const t=box.querySelector('[id="'+CSS.escape(id)+'"]')||box.querySelector('[id="user-content-'+CSS.escape(id)+'"]');
-      if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-    // README 内的 GitHub 仓库链接也尽量站内打开
-    box.querySelectorAll('.readme-body a[href^="https://github.com/"]').forEach(a=>{
-      const m=a.getAttribute('href').match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/);
-      if(m&&m[1]+'/'+m[2]!==full){a.onclick=e=>{e.preventDefault();openDetail(m[1]+'/'+m[2])}}});
-  }catch(e){box.innerHTML='<div class="status">该项目没有 README，或加载被限流，稍后再试。</div>'}
+  }catch(e){if(box)box.innerHTML='<div class="status">该项目没有 README，或加载被限流，稍后再试。</div>'}
+}
+function dtCommitBar(c,total){
+  if(!c)return'';
+  return '<div class="gh-commitbar">'
+    +(c.author&&c.author.login?'<img src="'+avatarUrl(c.author.login,40)+'" alt="" width="20" height="20" onerror="this.style.display=\'none\'">':'')
+    +'<b>'+esc(c.author?c.author.login:'')+'</b><span class="gh-cmsg" title="'+esc(c.message)+'">'+esc(c.message)+'</span>'
+    +'<span class="gh-muted">'+esc(c.sha)+' · '+relTime(c.date)+'</span>'
+    +(total?'<span class="gh-muted" style="margin-left:auto">🕐 '+total.toLocaleString()+' 次提交</span>':'')
+    +'</div>';
+}
+function dtFileRows(contents,path){
+  const up=path?'<div class="gh-frow" data-nav="'+esc(path.split('/').slice(0,-1).join('/'))+'"><span>📁</span><a href="#">..</a><span class="gh-muted">上一级</span></div>':'';
+  return up+contents.map(x=>x.type==='dir'
+    ?'<div class="gh-frow" data-nav="'+esc(x.path)+'"><span>📁</span><a href="#">'+esc(x.name)+'</a><span class="gh-muted">文件夹</span></div>'
+    :'<div class="gh-frow" data-file="'+esc(x.path)+'"><span>'+(/\.md$/i.test(x.name)?'📖':/\.(png|jpe?g|gif|svg|webp)$/i.test(x.name)?'🖼️':'📄')+'</span><a href="#">'+esc(x.name)+'</a><span class="gh-muted">'+fmtSize(x.size)+'</span></div>'
+  ).join('');
+}
+function dtBindFiles(scope){
+  scope.querySelectorAll('[data-nav]').forEach(el=>el.onclick=e=>{e.preventDefault();dtNav(el.dataset.nav)});
+  scope.querySelectorAll('[data-file]').forEach(el=>el.onclick=e=>{e.preventDefault();dtFile(el.dataset.file)});
+}
+async function dtNav(path){
+  DT.path=path||'';
+  const box=document.getElementById('dtFiles');if(!box)return;
+  box.innerHTML='<div class="status">加载文件列表中…</div>';
+  const crumb=document.getElementById('dtCrumb');
+  if(crumb)crumb.innerHTML='<a href="#" data-nav="">'+esc(DT.full.split('/')[1])+'</a>'
+    +(DT.path?DT.path.split('/').map((s,i,arr)=>' / <a href="#" data-nav="'+esc(arr.slice(0,i+1).join('/'))+'">'+esc(s)+'</a>').join(''):'');
+  if(crumb)dtBindFiles(crumb);
+  try{
+    let contents,commit,total;
+    if(!DT.path&&DT.branch===(DT.data.repo.default_branch||'main')){
+      contents=DT.data.contents;commit=DT.data.latest_commit;total=DT.data.commits_total;
+    }else{
+      const r=await fetchT(API_BASE+'/api/contents?repo='+encodeURIComponent(DT.full)+'&path='+encodeURIComponent(DT.path)+'&ref='+encodeURIComponent(DT.branch),{},15000);
+      if(!r.ok)throw new Error(r.status);
+      const d=await r.json();contents=d.contents;commit=d.latest_commit;total=d.commits_total;
+    }
+    box.innerHTML=dtCommitBar(commit,total)+'<div class="gh-files">'+dtFileRows(contents,DT.path)+'</div>';
+    dtBindFiles(box);
+  }catch(e){box.innerHTML='<div class="status">文件列表加载失败，<button class="btn" onclick="dtNav(DT.path)">重试</button></div>'}
+}
+async function dtFile(path){
+  const box=document.getElementById('dtFiles');if(!box)return;
+  box.innerHTML='<div class="status">加载文件 '+esc(path)+' 中…</div>';
+  const back='<p style="margin:0 0 10px"><button class="btn" id="dtBack">← 返回文件列表</button> <b>'+esc(path)+'</b></p>';
+  try{
+    if(/\.(png|jpe?g|gif|svg|webp|ico)$/i.test(path)){
+      const raw='https://raw.githubusercontent.com/'+DT.full+'/'+DT.branch+'/'+path.split('/').map(encodeURIComponent).join('/');
+      box.innerHTML=back+'<div style="text-align:center;padding:16px;border:1px solid var(--border);border-radius:8px"><img src="'+imgProxy(raw)+'" alt="'+esc(path)+'" style="max-width:100%"></div>';
+    }else{
+      const r=await fetchT(API_BASE+'/api/file?repo='+encodeURIComponent(DT.full)+'&path='+encodeURIComponent(path)+'&ref='+encodeURIComponent(DT.branch),{},20000);
+      if(!r.ok)throw new Error(r.status);
+      const d=await r.json();
+      if(d.kind==='html')box.innerHTML=back+'<div class="dl" style="padding:20px;overflow-x:auto"><div class="readme-body">'+d.html.replace(/<script[\s\S]*?<\/script>/gi,'')+'</div></div>';
+      else if(d.kind==='binary')box.innerHTML=back+'<div class="status">二进制文件（'+fmtSize(d.size)+'），请到 Release 下载或复制 clone 命令获取。</div>';
+      else box.innerHTML=back+'<pre class="gh-code">'+esc(d.text)+'</pre>'+(d.truncated?'<p class="gh-muted">文件较大，仅显示前 200KB。</p>':'');
+      const rb=box.querySelector('.readme-body');if(rb)fixReadmeDom(rb,DT.full,DT.branch);
+    }
+  }catch(e){box.innerHTML=back+'<div class="status">文件加载失败，稍后再试。</div>'}
+  const b=document.getElementById('dtBack');if(b)b.onclick=()=>dtNav(DT.path);
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function dtReleaseHtml(rel,full){
+  const assets=(rel.assets||[]).slice().sort((a,b)=>(osOf(b.name)===MY_OS)-(osOf(a.name)===MY_OS));
+  return '<div class="gh-rel"><h3>'+esc(rel.name||rel.tag_name)+' <span class="public">'+esc(rel.tag_name)+'</span>'
+    +(rel.prerelease?' <span class="public" style="color:#d29922;border-color:#d29922">预发布</span>':'')+'</h3>'
+    +'<p class="gh-muted">'+fmtDate(rel.published_at)+' 发布</p>'
+    +(rel.body?'<div class="gh-relbody">'+esc(rel.body)+'</div>':'')
+    +(assets.length?assets.map(a=>'<div style="padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px">'
+      +'<b>'+esc(a.name)+'</b> <span class="gh-muted">'+osOf(a.name)+' · '+fmtSize(a.size)
+      +(a.download_count?' · 下载 '+a.download_count.toLocaleString()+' 次':'')
+      +(a.digest?' · 校验 '+esc(a.digest.slice(0,24))+'…':'')+'</span><br>'
+      +'<a class="btn btn-green" href="'+esc(a.browser_download_url)+'" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">官方下载</a> '
+      +'<a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">加速线路1（第三方）</a> '
+      +'<a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">备用线路2（第三方）</a></div>').join('')
+      :'<p class="gh-muted">该版本没有附件，可下载源码：<a href="'+esc(rel.zipball_url)+'">Source code (zip)</a></p>')
+    +'</div>';
 }
 async function openDetail(full){
   const m=document.getElementById('detailModal');m.style.display='flex';
   document.getElementById('dtTitle').textContent=full;
   const body=document.getElementById('dtBody');
   body.innerHTML='<div class="status">加载详情中…</div>';
+  DT.full=full;DT.path='';
   try{
-    const [rr,lr]=await Promise.all([
-      ghRepo(full,8000),
-      ghRelease(full,8000).catch(()=>null)]);
-    if(!rr.ok)throw new Error(rr.status);
-    const r=await rr.json();REPO_MAP[full]=r;
-    let rel=null;try{if(lr&&lr.ok)rel=await lr.json()}catch(e){}
-    const assets=((rel&&rel.assets)||[]).slice().sort((a,b)=>(osOf(b.name)===MY_OS)-(osOf(a.name)===MY_OS));
+    const res=await fetchT(API_BASE+'/api/repo-full?repo='+encodeURIComponent(full),{},20000);
+    if(!res.ok)throw new Error(res.status);
+    const d=await res.json();DT.data=d;DT.branch=d.repo.default_branch||'main';
+    const r=d.repo;REPO_MAP[full]=r;
+    const owner=full.split('/')[0],name=full.split('/').slice(1).join('/');
+    const langs=Object.entries(d.languages||{});const langTotal=langs.reduce((a,[,v])=>a+v,0)||1;
+    const rel0=(d.releases||[])[0];
     body.innerHTML=
-      '<p><span style="color:#3fb950;border:1px solid #238636;border-radius:20px;padding:2px 10px;font-size:13px">📌 '+esc(noteOf(r))+'</span></p>'
-      +'<p style="color:var(--muted);margin:10px 0">'+esc(r.description||'')+'</p>'
-      +'<p style="font-size:14px;line-height:1.9">作者：'+esc(r.owner.login)
-      +' · 许可证：'+esc((r.license&&r.license.spdx_id)||'未标注')
-      +'<br>★ '+fmtStars(r.stargazers_count)+' · Fork '+(r.forks_count||0).toLocaleString()
-      +' · 语言：'+esc(r.language||'-')+' · 更新于 '+fmtDate(r.pushed_at)
-      +' <a class="gh-small" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a>'
-      +(Date.now()-new Date(r.pushed_at)>2*365*864e5?'<br><span style="color:#d29922">⚠️ 超过 2 年未更新，可能已停止维护</span>':'')
-      +'</p>'
-      +(rel?'<h3 style="margin:14px 0 8px">最新版 '+esc(rel.tag_name)+'（'+fmtDate(rel.published_at)+'）</h3>'
-        +(assets.length?assets.map(a=>'<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">'
-          +'<b>'+esc(a.name)+'</b> <span style="color:var(--muted)">'+osOf(a.name)+' · '+fmtSize(a.size)
-          +(a.digest?' · 校验 '+esc(a.digest.slice(0,24))+'…':'')+'</span><br>'
-          +'<span style="color:var(--muted);word-break:break-all">原始地址：'+esc(a.browser_download_url)+'</span><br>'
-          +'<a class="btn btn-green" href="'+esc(a.browser_download_url)+'" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">官方下载</a> '
-          +'<a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">加速线路1（第三方）</a> '
-          +'<a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">备用线路2（第三方）</a></div>').join('')
-          :'<p style="color:var(--muted)">该版本没有附件，可下载源码 zip。</p>')
-        :'<p style="color:var(--muted);margin-top:12px">该项目没有发布 Release，可复制 clone 命令获取源码。</p>');
-    body.innerHTML+='<h3 style="margin:20px 0 8px">📖 项目介绍</h3><div id="dtReadme" style="overflow-x:auto"><div class="status">加载介绍中…</div></div>';
+      '<div class="gh-head"><img src="'+avatarUrl(owner,80)+'" alt="" width="40" height="40" onerror="this.style.display=\'none\'">'
+      +'<div style="min-width:0"><div class="gh-title"><span class="gh-muted">'+esc(owner)+'</span> / <b>'+esc(name)+'</b> <span class="public">Public</span>'
+      +(r.archived?' <span class="public" style="color:#d29922;border-color:#d29922">已归档</span>':'')+'</div>'
+      +'<div class="gh-muted" style="font-size:13px">'+esc(r.description||'')+'</div></div>'
+      +'<div class="gh-stats"><span>👁 '+fmtStars(r.watchers_count)+' 关注</span><span>★ '+fmtStars(r.stargazers_count)+'</span><span>🍴 '+fmtStars(r.forks_count)+' Fork</span></div></div>'
+      +'<p style="margin:10px 0"><span style="color:#3fb950;border:1px solid #238636;border-radius:20px;padding:2px 10px;font-size:13px">📌 '+esc(noteOf(r))+'</span></p>'
+      +(r.topics&&r.topics.length?'<div class="topics">'+r.topics.slice(0,8).map(t=>'<button class="topic" data-q="'+esc(t)+'">'+esc(TOPIC_ZH[t]||t)+'</button>').join('')+'</div>':'')
+      +'<div class="gh-tabs">'
+      +'<button class="gh-tab on" data-tab="code">📁 代码</button>'
+      +'<button class="gh-tab" data-tab="releases">🏷️ 发布'+(d.releases&&d.releases.length?' ('+d.releases.length+'+)':'')+'</button>'
+      +'<button class="gh-tab" data-tab="contributors">👥 贡献者</button>'
+      +'<button class="gh-tab" data-tab="commits">🕐 提交历史</button>'
+      +'<a class="gh-small" style="margin-left:auto;align-self:center" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">GitHub 原页 ↗</a></div>'
+      +'<div class="gh-grid"><div class="gh-main">'
+      +'<div id="dtTab-code">'
+      +'<div class="gh-toolbar"><select id="dtBranch" class="gh-select" aria-label="选择分支">'
+      +(d.branches&&d.branches.length?d.branches:[DT.branch]).map(b=>'<option value="'+esc(b)+'"'+(b===DT.branch?' selected':'')+'>⎇ '+esc(b)+'</option>').join('')
+      +'</select><span id="dtCrumb" class="gh-crumb"></span>'
+      +'<button class="btn btn-green" id="dtClone" style="margin-left:auto">&lt;&gt; Code · 复制 clone</button></div>'
+      +'<div id="dtFiles"></div>'
+      +'<h3 style="margin:20px 0 8px">📖 README</h3><div id="dtReadme" style="overflow-x:auto"><div class="status">加载介绍中…</div></div>'
+      +'</div>'
+      +'<div id="dtTab-releases" style="display:none">'
+      +(d.releases&&d.releases.length?d.releases.map(rel=>dtReleaseHtml(rel,full)).join(''):'<div class="status">该项目没有发布 Release，可复制 clone 命令获取源码。</div>')
+      +'</div>'
+      +'<div id="dtTab-contributors" style="display:none"><div class="gh-contrib">'
+      +(d.contributors&&d.contributors.length?d.contributors.map(c=>'<div class="gh-person"><img src="'+imgProxy(c.avatar_url+'&s=80')+'" alt="" width="40" height="40" loading="lazy" onerror="this.style.display=\'none\'"><b>'+esc(c.login)+'</b><span class="gh-muted">'+c.contributions.toLocaleString()+' 次贡献</span></div>').join(''):'<div class="status">暂无贡献者数据</div>')
+      +'</div></div>'
+      +'<div id="dtTab-commits" style="display:none"><div class="status">点「提交历史」加载…</div></div>'
+      +'</div>'
+      +'<aside class="gh-side">'
+      +'<h4>关于</h4><p class="gh-muted" style="font-size:13px">'+esc(r.description||'暂无简介')+'</p>'
+      +(r.homepage?'<p style="font-size:13px;margin-top:6px">🔗 <a href="'+esc(r.homepage)+'" target="_blank" rel="noopener">'+esc(r.homepage)+'</a></p>':'')
+      +'<p class="gh-muted" style="font-size:13px;margin-top:8px;line-height:1.9">'
+      +'⚖ 许可证：'+esc(r.license_name||'未标注')+'<br>'
+      +'🐛 Issues：'+(r.open_issues_count||0).toLocaleString()+'<br>'
+      +'📦 仓库大小：'+fmtSize((r.size||0)*1024)+'<br>'
+      +'🗓 创建于 '+fmtDate(r.created_at)+' · 更新于 '+relTime(r.pushed_at)+'</p>'
+      +(Date.now()-new Date(r.pushed_at)>2*365*864e5?'<p style="color:#d29922;font-size:13px">⚠️ 超过 2 年未更新，可能已停止维护</p>':'')
+      +(rel0?'<h4>最新发布</h4><p style="font-size:13px">🏷️ <b>'+esc(rel0.tag_name)+'</b> <span class="gh-muted">'+relTime(rel0.published_at)+'</span></p>':'')
+      +(d.contributors&&d.contributors.length?'<h4>贡献者</h4><div class="gh-avatars">'
+        +d.contributors.map(c=>'<img src="'+imgProxy(c.avatar_url+'&s=56')+'" title="'+esc(c.login)+'（'+c.contributions+' 次贡献）" alt="'+esc(c.login)+'" width="28" height="28" loading="lazy" onerror="this.style.display=\'none\'">').join('')+'</div>':'')
+      +(langs.length?'<h4>语言</h4><div class="gh-langbar">'
+        +langs.map(([k,v])=>'<i style="width:'+(v/langTotal*100).toFixed(1)+'%;background:'+(LANG[k]||'#8b949e')+'" title="'+esc(k)+' '+(v/langTotal*100).toFixed(1)+'%"></i>').join('')
+        +'</div><p class="gh-muted" style="font-size:12px;line-height:1.9">'
+        +langs.slice(0,6).map(([k,v])=>'<span><i class="dot" style="background:'+(LANG[k]||'#8b949e')+'"></i> '+esc(k)+' '+(v/langTotal*100).toFixed(1)+'%</span>').join('　')+'</p>':'')
+      +'</aside></div>';
+    body.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{m.style.display='none';search(b.dataset.q)});
+    body.querySelectorAll('.gh-tab').forEach(t=>t.onclick=async()=>{
+      body.querySelectorAll('.gh-tab').forEach(x=>x.classList.toggle('on',x===t));
+      ['code','releases','contributors','commits'].forEach(k=>{
+        const el=document.getElementById('dtTab-'+k);if(el)el.style.display=k===t.dataset.tab?'':'none'});
+      if(t.dataset.tab==='commits'&&!t.dataset.loaded){
+        t.dataset.loaded='1';
+        const box=document.getElementById('dtTab-commits');
+        try{
+          const rr=await fetchT(API_BASE+'/api/commits?repo='+encodeURIComponent(full)+'&ref='+encodeURIComponent(DT.branch),{},15000);
+          if(!rr.ok)throw new Error(rr.status);
+          const cd=await rr.json();
+          box.innerHTML=cd.commits.map(c=>'<div class="gh-commitrow">'
+            +(c.author&&c.author.login?'<img src="'+avatarUrl(c.author.login,40)+'" alt="" width="20" height="20" loading="lazy" onerror="this.style.display=\'none\'">':'')
+            +'<div style="min-width:0"><div class="gh-cmsg">'+esc(c.message)+'</div>'
+            +'<div class="gh-muted" style="font-size:12px">'+esc(c.author?c.author.login:'')+' · '+relTime(c.date)+' · '+esc(c.sha)+'</div></div></div>').join('')
+            ||'<div class="status">暂无提交</div>';
+        }catch(e){box.innerHTML='<div class="status">提交历史加载失败，稍后再试。</div>';delete t.dataset.loaded}
+      }
+    });
+    document.getElementById('dtBranch').onchange=e=>{DT.branch=e.target.value;DT.path='';dtNav('')};
+    document.getElementById('dtClone').onclick=e=>{
+      navigator.clipboard.writeText('git clone https://github.com/'+full+'.git');
+      e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='<> Code · 复制 clone',1500)};
+    dtNav('');
     loadDetailReadme(full);
     const topic=(r.topics||[])[0];
     if(topic){
       const rel2=await fetchPage('topic:'+topic+' stars:>1000',1).catch(()=>null);
       const sim=rel2?clean(rel2.items||[]).filter(x=>x.full_name!==full).slice(0,5):[];
-      if(sim.length)body.innerHTML+='<h3 style="margin:16px 0 8px">相关推荐</h3>'+sim.map(x=>
-        '<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:14px"><a href="#" onclick="openDetail(\''+esc(x.full_name)+'\');return false">'+esc(x.full_name)+'</a> <span style="color:#3fb950;font-size:12px">📌 '+esc(noteOf(x))+'</span> <span style="color:var(--muted)">★ '+fmtStars(x.stargazers_count)+'</span></div>').join('');
+      if(sim.length&&DT.full===full)body.insertAdjacentHTML('beforeend','<h3 style="margin:16px 0 8px">相关推荐</h3>'+sim.map(x=>
+        '<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:14px"><a href="#" onclick="openDetail(\''+esc(x.full_name)+'\');return false">'+esc(x.full_name)+'</a> <span style="color:#3fb950;font-size:12px">📌 '+esc(noteOf(x))+'</span> <span style="color:var(--muted)">★ '+fmtStars(x.stargazers_count)+'</span></div>').join(''));
     }
   }catch(e){body.innerHTML='<div class="status">详情加载失败（GitHub 限流或网络问题），<button class="btn" onclick="openDetail(\''+esc(full)+'\')">重试</button></div>'}
 }
