@@ -34,7 +34,7 @@ function sessionCookie(value, maxAge) {
 }
 async function makeSession(env, user) {
   const payload = btoa(unescape(encodeURIComponent(JSON.stringify(
-    { email: user.email, name: user.name, exp: Date.now() + 30 * 864e5 }))));
+    { email: user.email, name: user.name, exp: Date.now() + sessionDays(user) * 864e5 }))));
   return payload + "." + await hmac(env.SESSION_SECRET, payload);
 }
 async function bump(env, type) {
@@ -56,6 +56,13 @@ async function currentUser(env, req) {
   } catch { return null; }
 }
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const OWNER_EMAIL = "2218960900@qq.com";
+const sessionDays = user => user && user.email === OWNER_EMAIL ? 90 : 30; // 站长 90 天免登录，普通用户 30 天
+async function isAdmin(env, req) {
+  if (env.ADMIN_SECRET && req.headers.get("x-admin-secret") === env.ADMIN_SECRET) return true;
+  const me = await currentUser(env, req);
+  return !!(me && me.email === OWNER_EMAIL);
+}
 async function sendCode(env, email, code) {
   // Primary: sister site lumina-api internal relay (QQ SMTP, proven working).
   // Brevo SMTP account is not activated (403 permission_denied), kept as fallback.
@@ -320,32 +327,57 @@ export default {
       await env.KV.put("user:" + email, JSON.stringify(user));
       await env.KV.delete("code:" + email);
       return json({ ok: true, user: { email, name } }, 200,
-        { "set-cookie": sessionCookie(encodeURIComponent(await makeSession(env, user)), 30 * 86400) });
+        { "set-cookie": sessionCookie(encodeURIComponent(await makeSession(env, user)), sessionDays(user) * 86400) });
     }
-    // 3) 登录：邮箱 + 密码（失败限频）
+    // 2b) 验证码登录发码（已注册邮箱，后台站内一键登录用；限频同注册）
+    if (url.pathname === "/auth/login-code" && req.method === "POST") {
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!EMAIL_RE.test(email)) return json({ error: "邮箱格式不正确" }, 400);
+      const raw = await env.KV.get("user:" + email);
+      if (!raw) return json({ error: "该邮箱未注册" }, 400);
+      if (JSON.parse(raw).disabled) return json({ error: "账号已被禁用，请联系站长" }, 403);
+      const dayKey = `codecnt:${email}:${new Date().toISOString().slice(0, 10)}`;
+      const n = Number(await env.KV.get(dayKey) || 0);
+      if (n >= 5) return json({ error: "今日验证码次数已达上限" }, 429);
+      if (await env.KV.get("codecd:" + email)) return json({ error: "发送太频繁，请 60 秒后再试" }, 429);
+      const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
+      await env.KV.put("code:" + email, await hmac(env.SESSION_SECRET, email + code), { expirationTtl: 600 });
+      let sent = await sendCode(env, email, code).catch(()=>false);
+      if (!sent) { await new Promise(r=>setTimeout(r,800)); sent = await sendCode(env, email, code).catch(()=>false); }
+      if (!sent) return json({ error: "验证码发送失败，请稍后再试" }, 502);
+      await env.KV.put("codecd:" + email, "1", { expirationTtl: 60 });
+      await env.KV.put(dayKey, String(n + 1), { expirationTtl: 86400 });
+      return json({ ok: true });
+    }
+    // 3) 登录：邮箱 + 密码（失败限频）或邮箱 + 验证码
     if (url.pathname === "/auth/login" && req.method === "POST") {
       const email = String(body.email || "").trim().toLowerCase();
       const failKey = "loginfail:" + email;
       if (Number(await env.KV.get(failKey) || 0) >= 10) return json({ error: "尝试次数过多，请 15 分钟后再试" }, 429);
       const raw = await env.KV.get("user:" + email);
       const user = raw ? JSON.parse(raw) : null;
-      if (!user || user.pw !== await hashPassword(env, email, String(body.password || ""))) {
+      if (user && user.disabled) return json({ error: "账号已被禁用，请联系站长" }, 403);
+      const codeOk = body.code ? (await env.KV.get("code:" + email)) === await hmac(env.SESSION_SECRET, email + String(body.code)) : false;
+      if (!user || !(codeOk || user.pw === await hashPassword(env, email, String(body.password || "")))) {
         await env.KV.put(failKey, String(Number(await env.KV.get(failKey) || 0) + 1), { expirationTtl: 900 });
         return json({ error: "邮箱或密码不正确" }, 401);
       }
       await env.KV.delete(failKey);
+      if (codeOk) await env.KV.delete("code:" + email);
       await bump(env, "login");
       return json({ ok: true, user: { email: user.email, name: user.name } }, 200,
-        { "set-cookie": sessionCookie(encodeURIComponent(await makeSession(env, user)), 30 * 86400) });
+        { "set-cookie": sessionCookie(encodeURIComponent(await makeSession(env, user)), sessionDays(user) * 86400) });
     }
     if (url.pathname === "/auth/logout") return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) });
     // 4) 当前用户 + 会员状态（KV: member:{email} = 到期时间戳）
     if (url.pathname === "/api/me") {
       const u = await currentUser(env, req);
       if (!u) return json({ user: null });
+      const rawU = await env.KV.get("user:" + u.email);
+      if (rawU && JSON.parse(rawU).disabled) return json({ user: null, disabled: true });
       const until = await memberUntil(env, u.email);
       const avatar = await env.KV.get("avatar:" + u.email);
-      return json({ user: { email: u.email, name: u.name, avatar: avatar || null }, member: until > Date.now(), member_until: until || null });
+      return json({ user: { email: u.email, name: u.name, avatar: avatar || null }, member: until > Date.now(), member_until: until || null, is_owner: u.email === OWNER_EMAIL });
     }
     // 4b) 今日热门代理：边缘缓存 10 分钟，免浏览器直连 api.github.com（国内可达、不限流）
     if (url.pathname === "/api/trending") {
@@ -493,9 +525,7 @@ export default {
       return json({ ok: true });
     }
     if (url.pathname === "/api/admin/stats") {
-      const me = await currentUser(env, req);
-      if (req.headers.get("x-admin-secret") !== env.ADMIN_SECRET && !(me && me.email === "2218960900@qq.com"))
-        return json({ error: "unauthorized" }, 401);
+      if (!await isAdmin(env, req)) return json({ error: "unauthorized" }, 401);
       const days = [];
       for (let i = 13; i >= 0; i--) {
         const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
@@ -508,13 +538,17 @@ export default {
       const members = await env.KV.list({ prefix: "member:", limit: 1000 });
       const claims = await env.KV.list({ prefix: "claim:", limit: 100 });
       const claimList = [];
-      for (const k of claims.keys) { const v = await env.KV.get(k.name); if (v) claimList.push(JSON.parse(v)); }
+      for (const k of claims.keys) { const v = await env.KV.get(k.name); if (v) { const c = JSON.parse(v); if (c.status === "pending") claimList.push({ email: c.email, name: c.name, plan: c.plan, days: c.days, ts: c.ts }); } }
+      claimList.sort((a, b) => b.ts - a.ts);
+      let activeMembers = 0;
+      for (const k of members.keys) { if (Number(await env.KV.get(k.name) || 0) > Date.now()) activeMembers++; }
       const recentUsers = [];
-      for (const k of users.keys.slice(-50)) {
+      for (const k of users.keys) {
         const v = await env.KV.get(k.name);
-        if (v) { const u = JSON.parse(v); recentUsers.push({ email: u.email, name: u.name, created: u.created || null }); }
+        if (v) { const u = JSON.parse(v); recentUsers.push({ email: u.email, name: u.name, created: u.created || null, disabled: !!u.disabled }); }
       }
-      return json({ days, totals: { users: users.keys.length, members: members.keys.length, pendingClaims: claims.keys.length }, claimList, recentUsers });
+      recentUsers.sort((a, b) => (b.created || 0) - (a.created || 0));
+      return json({ days, totals: { users: users.keys.length, members: activeMembers, pendingClaims: claimList.length }, claimList, recentUsers: recentUsers.slice(0, 50) });
     }
     // 问题反馈：用户留言 -> 邮件直达站长 QQ 邮箱
     if (url.pathname === "/api/feedback" && req.method === "POST") {
@@ -567,8 +601,72 @@ export default {
       await mainMemberCall(env, "/api/internal/member-grant", { email, until_ms: until });
       return page("✅ 已开通会员：" + email + "（" + (plan === "yearly" ? "年度" : "月度") + "），到期 " + new Date(until).toLocaleDateString("zh-CN"));
     }
+    // 后台账号管理：站长登录态（或 ADMIN_SECRET）才能用，绝不裸奔
+    if (url.pathname === "/api/admin/users" && req.method === "GET") {
+      if (!await isAdmin(env, req)) return json({ error: "unauthorized" }, 401);
+      const q = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 80);
+      const filter = url.searchParams.get("filter") || "all";
+      const list = await env.KV.list({ prefix: "user:", limit: 1000 });
+      const out = [];
+      for (const k of list.keys) {
+        const v = await env.KV.get(k.name); if (!v) continue;
+        const u = JSON.parse(v);
+        const until = Number(await env.KV.get("member:" + u.email) || 0);
+        const claimRaw = await env.KV.get("claim:" + u.email);
+        const claim = claimRaw ? JSON.parse(claimRaw) : null;
+        const row = { email: u.email, name: u.name, created: u.created || null, disabled: !!u.disabled,
+          member: until > Date.now(), member_until: until || null,
+          member_days_left: until > Date.now() ? Math.ceil((until - Date.now()) / 864e5) : 0,
+          claim: claim && claim.status === "pending" ? { plan: claim.plan, days: claim.days, ts: claim.ts } : null,
+          is_owner: u.email === OWNER_EMAIL };
+        if (q && !(row.email.includes(q) || (row.name || "").toLowerCase().includes(q))) continue;
+        if (filter === "member" && !row.member) continue;
+        if (filter === "disabled" && !row.disabled) continue;
+        if (filter === "claim" && !row.claim) continue;
+        out.push(row);
+      }
+      out.sort((a, b) => (b.created || 0) - (a.created || 0));
+      return json({ ok: true, users: out.slice(0, 200), total: out.length });
+    }
+    if (url.pathname === "/api/admin/user-action" && req.method === "POST") {
+      if (!await isAdmin(env, req)) return json({ error: "unauthorized" }, 401);
+      const email = String(body.email || "").trim().toLowerCase();
+      const action = String(body.action || "");
+      if (!EMAIL_RE.test(email)) return json({ error: "邮箱不正确" }, 400);
+      if (action === "grant") {
+        const days = Math.floor(Number(body.days) || 0);
+        if (days < 1 || days > 3650) return json({ error: "天数需为 1–3650" }, 400);
+        const cur = Number(await env.KV.get("member:" + email) || 0);
+        const until = Math.max(cur, Date.now()) + days * 864e5;
+        await env.KV.put("member:" + email, String(until));
+        await mainMemberCall(env, "/api/internal/member-grant", { email, until_ms: until });
+        return json({ ok: true, email, member_until: until, message: "已开通/延长 " + days + " 天（双站同步）" });
+      }
+      if (action === "disable" || action === "enable") {
+        if (email === OWNER_EMAIL) return json({ error: "不能禁用站长账号" }, 400);
+        const raw = await env.KV.get("user:" + email);
+        if (!raw) return json({ error: "用户不存在（可能只在壁纸站注册）" }, 404);
+        const u = JSON.parse(raw); u.disabled = action === "disable";
+        await env.KV.put("user:" + email, JSON.stringify(u));
+        return json({ ok: true, email, disabled: u.disabled, message: u.disabled ? "已禁用（下载站无法登录）" : "已解除禁用" });
+      }
+      if (action === "claim-approve" || action === "claim-reject") {
+        const raw = await env.KV.get("claim:" + email);
+        if (!raw) return json({ error: "没有待处理申报" }, 404);
+        const c = JSON.parse(raw);
+        await env.KV.delete("claim:" + email);
+        if (action === "claim-reject") return json({ ok: true, message: "已驳回申报" });
+        const days = c.days || (c.plan === "yearly" ? 365 : 30);
+        const cur = Number(await env.KV.get("member:" + email) || 0);
+        const until = Math.max(cur, Date.now()) + days * 864e5;
+        await env.KV.put("member:" + email, String(until));
+        await mainMemberCall(env, "/api/internal/member-grant", { email, until_ms: until });
+        return json({ ok: true, email, member_until: until, message: "已通过并开通 " + days + " 天（双站同步）" });
+      }
+      return json({ error: "未知操作" }, 400);
+    }
     if (url.pathname === "/api/admin/member" && req.method === "POST") {
-      if (req.headers.get("x-admin-secret") !== env.ADMIN_SECRET) return json({ error: "forbidden" }, 403);
+      if (!await isAdmin(env, req)) return json({ error: "forbidden" }, 403);
       const { email, days } = body;
       const em = String(email).toLowerCase();
       const cur = Number(await env.KV.get("member:" + em) || 0);
