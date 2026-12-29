@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://lumina-download-api.champlintremaine2.workers.dev"><link rel="preconnect" href="https://github.com"><link rel="dns-prefetch" href="https://avatars.githubusercontent.com"><link rel="dns-prefetch" href="https://gh-proxy.com">
+<link rel="preconnect" href="https://github.com"><link rel="dns-prefetch" href="https://avatars.githubusercontent.com"><link rel="dns-prefetch" href="https://gh-proxy.com">
 <title>Ace开源下载中转站 · GitHub 中文搜索与下载（非官方）</title>
 <meta name="description" content="用中文搜索 GitHub 开源项目，一键直达官方下载：自动标注 Windows/macOS/Linux/Android 版本与文件大小。非官方便利工具，文件来自 GitHub 官方。">
 <link rel="canonical" href="https://gh.guangyulumina.dpdns.org/">
@@ -384,7 +384,7 @@ footer nav.foot-in{white-space:normal;flex-wrap:wrap;margin-left:0}
 </div>
 
 <script>
-const API_BASE='https://lumina-download-api.champlintremaine2.workers.dev';
+const API_BASE=location.hostname==='gh.guangyulumina.dpdns.org'?'':'https://gh.guangyulumina.dpdns.org';
 async function fetchT(url,opts={},ms=5000){
   const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{return await fetch(url,{...opts,signal:c.signal})}finally{clearTimeout(t)}
@@ -409,14 +409,10 @@ function osOf(name){const n=name.toLowerCase();
 const REPO_MAP={};
 // 下载/详情链路走本站 Worker 代理（国内可达+token+缓存），失败回退直连 GitHub
 async function ghRelease(full,ms=8000){
-  try{const r=await fetchT(API_BASE+'/api/releases?repo='+encodeURIComponent(full),{},ms);
-    if(r.ok||r.status===404)return r;}catch(e){}
-  return fetchT('https://api.github.com/repos/'+full+'/releases/latest',{},ms);
+  return fetchT(API_BASE+'/api/releases?repo='+encodeURIComponent(full),{},ms);
 }
 async function ghRepo(full,ms=8000){
-  try{const r=await fetchT(API_BASE+'/api/repo?repo='+encodeURIComponent(full),{},ms);
-    if(r.ok)return r;}catch(e){}
-  return fetchT('https://api.github.com/repos/'+full,{},ms);
+  return fetchT(API_BASE+'/api/repo?repo='+encodeURIComponent(full),{},ms);
 }
 let NOTES={};
 const TOPIC_ZH={'artificial-intelligence':'人工智能','machine-learning':'机器学习','deep-learning':'深度学习','ai':'AI','llm':'大模型','chatgpt':'ChatGPT','python':'Python','javascript':'JavaScript','typescript':'TypeScript','rust':'Rust','golang':'Go','react':'React','vue':'Vue','android':'安卓','ios':'iOS','mobile':'移动应用','game':'游戏','game-development':'游戏开发','web-development':'Web开发','database':'数据库','security':'网络安全','devops':'DevOps','blockchain':'区块链','iot':'物联网','robotics':'机器人','computer-vision':'计算机视觉','data-science':'数据科学','nlp':'自然语言处理','natural-language-processing':'自然语言处理','open-source':'开源','cli':'命令行工具','desktop-app':'桌面应用','windows':'Windows','linux':'Linux','macos':'macOS','api':'API接口','framework':'框架','library':'工具库','tutorial':'教程','awesome-list':'精选合集','self-hosted':'可自建部署','docker':'Docker','kubernetes':'Kubernetes','ai-agent':'AI智能体','agents':'智能体','stable-diffusion':'AI画图','image-generation':'AI生图','text-to-image':'文生图','speech-recognition':'语音识别','automation':'自动化','productivity':'效率工具','editor':'编辑器','terminal':'终端','browser':'浏览器','chat':'聊天','video':'视频','audio':'音频','music':'音乐','wallpaper':'壁纸','download':'下载','downloader':'下载器','screenshot':'截图','pdf':'PDF','note-taking':'笔记','password-manager':'密码管理','vpn':'网络工具','proxy':'代理','compiler':'编译器','interpreter':'解释器','operating-system':'操作系统','embedded':'嵌入式','hardware':'硬件','3d':'3D','graphics':'图形','ui':'界面','frontend':'前端','backend':'后端','fullstack':'全栈','testing':'测试','monitoring':'监控','analytics':'数据分析','visualization':'可视化','education':'学习资料','interview':'面试','algorithms':'算法','data-structures':'数据结构'};
@@ -500,7 +496,7 @@ function bindCards(scope){
       slot.dataset.mode='readme';
       slot.innerHTML='<div class="status">加载项目介绍中…</div>';
       try{
-        const res=await fetchT(API_BASE?API_BASE+'/api/readme?repo='+encodeURIComponent(full):'https://api.github.com/repos/'+full+'/readme',
+        const res=await fetchT(API_BASE+'/api/readme?repo='+encodeURIComponent(full),
           {headers:{accept:'application/vnd.github.html+json'}});
         if(!res.ok)throw new Error(res.status);
         let html=await res.text();
@@ -584,9 +580,7 @@ async function loadBoard(){
       let items=null;
       try{const wr=await fetchT(API_BASE+'/api/trending',{},8000);
         if(wr.ok){const wd=await wr.json();if(wd&&wd.repos&&wd.repos.length)items=clean(wd.repos).slice(0,25);}}catch(e){}
-      if(!items){
-        const res=await fetchT('https://api.github.com/search/repositories?q='+encodeURIComponent('created:>'+since)+'&sort=stars&order=desc&per_page=40');
-        if(res.ok)items=clean((await res.json()).items||[]).slice(0,25);}
+
       if(items){
         if(items.length){trendingData={updated_at:new Date().toISOString(),since,repos:items,live:true};
           localStorage.setItem('lumina-trending-live',JSON.stringify({t:Date.now(),d:trendingData}));}}
@@ -796,7 +790,7 @@ function updatePager(){
   info.textContent=VIEW.q&&VIEW.total?('已显示 '+VIEW.shown+' / 共 '+VIEW.total.toLocaleString()+' 个项目'):'';
 }
 async function fetchPage(q,page){
-  const res=await fetchT(API_BASE?API_BASE+'/api/search?q='+encodeURIComponent(q)+'&sort='+SORT+'&page='+page:'https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort='+SORT+'&order=desc&per_page=20&page='+page,{credentials:'include'});
+  const res=await fetchT(API_BASE+'/api/search?q='+encodeURIComponent(q)+'&sort='+SORT+'&page='+page,{credentials:'include'});
   if(res.status===403||res.status===429)throw new Error('rate');
   return res.json();
 }
@@ -833,9 +827,14 @@ async function search(q,fromTab,keepExisting){
   }catch(e){
     if(keepExisting&&document.querySelector('#results .repo')){
       const note=document.querySelector('#results p');
-      if(note)note.textContent='⚠️ 直连 GitHub 不稳定，正在显示本站缓存数据（每 6 小时更新），下载可用加速节点。';
+      if(note)note.textContent='正在显示本站缓存数据（每 6 小时更新），下载可用加速节点。';
     }else{
-      $('#results').innerHTML='<div class="status">'+(e.message==='rate'?'搜索太频繁被 GitHub 限流了，等一分钟再试。':'直连 GitHub 失败。可以先逛今日热门和分类缓存，或用链接中转生成加速链接。')+' <button class="btn" onclick="search(document.getElementById(\'q\').value)">重试</button></div>';
+      const kw=rawQ.toLowerCase().split(/\s+/).filter(Boolean);
+      const cached=clean(allRepos()).filter(r=>kw.every(k=>(r.full_name+' '+(r.description||'')+' '+(r.topics||[]).join(' ')).toLowerCase().includes(k)));
+      if(cached.length){VIEW={q,page:1,total:cached.length,shown:cached.length};
+        $('#results').innerHTML='<p style="color:var(--muted);font-size:12px;padding:12px 0 0">网络波动，正在显示本站缓存结果（每 6 小时更新）</p>'+cached.map(repoCard).join('');
+        bindCards($('#results'));updatePager();}
+      else $('#results').innerHTML='<div class="status">'+(e.message==='rate'?'搜索太频繁了，等一分钟再试。':'搜索服务暂时繁忙，请稍后重试，或先逛今日热门。')+' <button class="btn" onclick="search(document.getElementById(\'q\').value)">重试</button></div>';
     }
   }
 }
