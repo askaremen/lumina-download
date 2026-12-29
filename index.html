@@ -53,8 +53,8 @@ nav a{color:var(--text);font-weight:600;font-size:14px;padding:7px 10px;border-r
 .hot{margin-top:16px;color:var(--muted);font-size:13px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
 .chip{border:1px solid var(--border);border-radius:999px;padding:2px 12px;color:var(--link);cursor:pointer;background:transparent;font-size:13px}
 .chip:hover{background:var(--accent-bg)}
-.wrap{max-width:1280px;margin:0 auto;padding:24px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.wrap{max-width:1680px;margin:0 auto;padding:24px 28px 48px;display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:32px;align-items:start}.side{position:sticky;top:76px}.hero-in,.foot-in{max-width:1680px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:18px 14px 40px}.side{position:static}}
 .tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--border2);margin-bottom:4px}
 .tab{padding:8px 11px;color:var(--text);cursor:pointer;border:0;background:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab:hover{border-bottom-color:var(--border)}
@@ -432,7 +432,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
    +'<div class="repo-head"><img src="https://github.com/'+esc(owner)+'.png?size=44" alt="" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'" style="width:22px;height:22px;border-radius:50%;flex:none;background:#21262d">'+'<a class="repo-name" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
-   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
+   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">🤖 AI一句话：'+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
    +'<div class="meta">'
    +(r.language?'<span><i class="dot" style="background:'+(LANG[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'')
@@ -460,7 +460,7 @@ async function translateNotes(scope){
     const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
       headers:{'content-type':'application/json'},body:JSON.stringify({texts})},25000);
     const d=await r.json();
-    (d.texts||[]).forEach((zh,i)=>{if(zh&&zh!==texts[i])els[i].textContent='📌 '+zh});
+    (d.texts||[]).forEach((zh,i)=>{if(zh&&zh!==texts[i])els[i].textContent='🤖 AI一句话：'+zh.replace(/[。.]$/,'')});
   }catch(e){}
 }
 function bindCards(scope){
@@ -546,9 +546,19 @@ function bindCards(scope){
         const osList=['全部',...new Set(assets.map(a=>osOf(a.name)))];
         slot.innerHTML='<div class="dl"><div class="dl-head"><b>最新版 '+esc(rel.tag_name)+'</b><span style="color:var(--muted);font-size:12px">'+fmtDate(rel.published_at)+' 发布 · GitHub 官方直链</span>'
           +'<div class="osfilter">'+osList.map((o,i)=>'<button class="osf'+(i?'':' on')+'" data-os="'+o+'">'+o+'</button>').join('')+'</div></div>'
-          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'"'+(osOf(a.name)===MY_OS?' style="background:rgba(35,134,54,.12);border-radius:6px"':'')+'>'+(osOf(a.name)===MY_OS?'<span class="os-tag" style="color:#3fb950;border-color:#238636">⭐ 推荐你下载这个</span>':'')+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速线路1</a><a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">备用线路2</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a></div>').join('')
+          +assets.map(a=>'<div class="asset" data-os="'+osOf(a.name)+'"'+(osOf(a.name)===MY_OS?' style="background:rgba(35,134,54,.12);border-radius:6px"':'')+'>'+(osOf(a.name)===MY_OS?'<span class="os-tag" style="color:#3fb950;border-color:#238636">⭐ 推荐你下载这个</span>':'')+fileSvg+'<a class="fn" href="'+esc(a.browser_download_url)+'">'+esc(a.name)+'</a><span class="os-tag">'+osOf(a.name)+'</span><span class="sz">'+fmtSize(a.size)+'</span><button class="btn act-copy" data-url="'+esc(a.browser_download_url)+'">复制链接</button><a class="btn" href="https://gh-proxy.com/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">加速线路1</a><a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener">备用线路2</a><a class="btn btn-green" href="'+esc(a.browser_download_url)+'">官方下载</a><button class="btn act-speed" data-url="'+esc(a.browser_download_url)+'">⚡测速选最快</button></div>').join('')
           +'<div class="asset">'+fileSvg+'<a class="fn" href="'+esc(rel.zipball_url)+'">Source code (zip)</a><span class="sz">源码</span></div></div>';
         slot.querySelectorAll('.act-copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.url);b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制链接',1500)});
+        slot.querySelectorAll('.act-speed').forEach(b=>b.onclick=async()=>{const row=b.closest('.asset');b.disabled=true;b.textContent='测速中…';
+          const lines=[['官方',b.dataset.url],['加速1','https://gh-proxy.com/'+b.dataset.url],['备用2','https://gh-proxy.org/'+b.dataset.url]];
+          const res=await Promise.all(lines.map(async([n,u])=>{const t0=performance.now();try{const c=new AbortController();setTimeout(()=>c.abort(),6000);await fetch(u,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:c.signal});return[n,Math.round(performance.now()-t0)]}catch(e){return[n,Infinity]}}));
+          res.sort((a,b2)=>a[1]-b2[1]);const best=res[0];
+          b.textContent='⚡最快：'+best[0]+(isFinite(best[1])?' '+best[1]+'ms':'（均超时）');b.disabled=false;
+          row.querySelectorAll('a.btn').forEach(a=>a.style.outline='');
+          const map={'官方':'官方下载','加速1':'加速线路1','备用2':'备用线路2'};
+          const link=[...row.querySelectorAll('a.btn')].find(a=>a.textContent.includes(map[best[0]]));
+          if(link){link.style.outline='2px solid #00e676';link.textContent='⭐最快·'+link.textContent.replace('⭐最快·','')}
+          toast('测速完成（连接耗时参考）：'+res.map(x=>x[0]+' '+(isFinite(x[1])?x[1]+'ms':'超时')).join(' / '));});
         slot.querySelectorAll('.osf').forEach(b=>b.onclick=()=>{
           slot.querySelectorAll('.osf').forEach(x=>x.classList.toggle('on',x===b));
           slot.querySelectorAll('.asset[data-os]').forEach(row=>row.style.display=(b.dataset.os==='全部'||row.dataset.os===b.dataset.os)?'':'none');});
