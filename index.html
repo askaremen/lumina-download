@@ -215,6 +215,9 @@ nav a:hover{background:rgba(0,229,255,.16);border-color:rgba(0,229,255,.65);box-
 .code-copy:hover{border-color:var(--cyan);color:#fff}
 .code-copy.ok{opacity:1;color:#00e676;border-color:rgba(0,230,118,.6)}
 @media(hover:none){.code-copy{opacity:.85}}
+/* scroll-lock: modal open -> background frozen, wheel only scrolls modal */
+body.modal-open{overflow:hidden}
+#modal>div,#memberModal>div,#profileModal>div,#detailModal>div,#fbModal>div{overscroll-behavior:contain}
 @media(max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-stats{margin-left:0}.gh-cmsg{max-width:200px}}
 </style>
 </head>
@@ -1499,6 +1502,14 @@ document.getElementById('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'
 setInterval(()=>{const on=document.querySelector('.tab.on');if(on&&on.textContent.includes('今日热门')){localStorage.removeItem('lumina-trending-live');loadBoard()}},6e5);
 document.getElementById('sortSel').onchange=e=>{SORT=e.target.value;const q=document.getElementById('q').value;if(q)search(q)};
 loadBoard();
+/* scroll-lock observer: any modal visible -> lock body, all closed -> restore */
+(function(){const ids=['modal','memberModal','profileModal','detailModal','fbModal'];
+function sync(){const open=ids.some(id=>{const el=document.getElementById(id);return el&&el.style.display&&el.style.display!=='none'});
+ if(open&&!document.body.classList.contains('modal-open')){const sw=window.innerWidth-document.documentElement.clientWidth;document.body.style.paddingRight=sw>0?sw+'px':'';document.body.classList.add('modal-open')}
+ else if(!open&&document.body.classList.contains('modal-open')){document.body.classList.remove('modal-open');document.body.style.paddingRight=''}}
+const mo=new MutationObserver(sync);
+ids.forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['style']})});
+sync();})();
 </script>
 </body>
 </html>
