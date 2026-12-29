@@ -131,11 +131,124 @@ function ghHeaders(env, accept) {
   if (env.GITHUB_TOKEN) h.authorization = `Bearer ${env.GITHUB_TOKEN}`;
   return h;
 }
-async function ghJson(env, path) {
-  const r = await fetch("https://api.github.com" + path, { headers: ghHeaders(env) });
-  if (!r.ok) return { _status: r.status, _link: r.headers.get("link") || "" };
+async function ghJson(env, path, attempt = 0) {
+  let r;
+  try { r = await fetch("https://api.github.com" + path, { headers: ghHeaders(env) }); }
+  catch (e) {
+    if (attempt < 1) { await new Promise(x => setTimeout(x, 700)); return ghJson(env, path, attempt + 1); }
+    return { _status: 0, _link: "" };
+  }
+  if (!r.ok) {
+    // 限流/上游抖动只短重试一次，避免放大请求量
+    if ((r.status === 403 || r.status === 429 || r.status >= 500) && attempt < 1) {
+      const ra = Math.min(Number(r.headers.get("retry-after") || 0), 2);
+      await new Promise(x => setTimeout(x, ra ? ra * 1000 : 800));
+      return ghJson(env, path, attempt + 1);
+    }
+    return { _status: r.status, _link: r.headers.get("link") || "",
+      _remaining: r.headers.get("x-ratelimit-remaining"), _reset: r.headers.get("x-ratelimit-reset") };
+  }
   const d = await r.json().catch(() => null);
   if (d && typeof d === "object") d._link = r.headers.get("link") || "";
+  return d;
+}
+const REPO_FULL_QUERY = `query($owner:String!,$name:String!){repository(owner:$owner,name:$name){
+ name nameWithOwner url description stargazerCount forkCount updatedAt pushedAt homepageUrl isArchived isFork diskUsage createdAt
+ issues(states:OPEN){totalCount} watchers{totalCount} primaryLanguage{name}
+ repositoryTopics(first:20){nodes{topic{name}}} licenseInfo{name spdxId}
+ owner{login avatarUrl __typename} defaultBranchRef{name target{... on Commit{oid message committedDate history{totalCount} author{name user{login avatarUrl}}}}}
+ refs(refPrefix:"refs/heads/",first:100){nodes{name}}
+ object(expression:"HEAD:"){... on Tree{entries{name type object{... on Blob{byteSize}}}}}
+ languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}
+ releases(first:5,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName name publishedAt url isPrerelease description
+  releaseAssets(first:50){nodes{name size downloadUrl downloadCount}}}}
+}}`;
+async function buildRepoFull(env, repo) {
+  const [owner, name] = repo.split("/");
+  // GraphQL 一次拿齐详情主体 + contributors 一次 = 2 调用（旧版 7 次并发，易触发 secondary rate limit）
+  if (env.GITHUB_TOKEN) {
+    try {
+      const [gr, contributors] = await Promise.all([
+        fetch("https://api.github.com/graphql", { method: "POST",
+          headers: { ...ghHeaders(env), "content-type": "application/json" },
+          body: JSON.stringify({ query: REPO_FULL_QUERY, variables: { owner, name } }) }),
+        ghJson(env, `/repos/${repo}/contributors?per_page=14`),
+      ]);
+      const gj = gr.ok ? await gr.json().catch(() => null) : null;
+      const g = gj && gj.data && gj.data.repository;
+      if (g) {
+        const branch = (g.defaultBranchRef && g.defaultBranchRef.name) || "main";
+        const head = g.defaultBranchRef && g.defaultBranchRef.target;
+        const langs = {};
+        for (const e of ((g.languages && g.languages.edges) || [])) langs[e.node.name] = e.size;
+        return { _cached_at: Date.now(),
+          repo: { name: g.name, full_name: g.nameWithOwner, html_url: g.url, description: g.description || "",
+            language: g.primaryLanguage ? g.primaryLanguage.name : null,
+            stargazers_count: g.stargazerCount || 0, forks_count: g.forkCount || 0,
+            topics: ((g.repositoryTopics && g.repositoryTopics.nodes) || []).map(x => x.topic.name),
+            updated_at: g.updatedAt, pushed_at: g.pushedAt,
+            license: g.licenseInfo ? { spdx_id: g.licenseInfo.spdxId || null } : null,
+            default_branch: branch, watchers_count: (g.watchers && g.watchers.totalCount) || 0,
+            open_issues_count: (g.issues && g.issues.totalCount) || 0, size: g.diskUsage || 0,
+            created_at: g.createdAt, homepage: g.homepageUrl || "", archived: !!g.isArchived, fork: !!g.isFork,
+            license_name: g.licenseInfo ? (g.licenseInfo.name || g.licenseInfo.spdxId) : null,
+            owner: g.owner ? { login: g.owner.login, avatar_url: g.owner.avatarUrl, type: g.owner.__typename } : null },
+          branches: ((g.refs && g.refs.nodes) || []).map(b => b.name),
+          contents: trimContents((((g.object && g.object.entries) || [])).map(x => ({
+            name: x.name, path: x.name, type: x.type === "tree" ? "dir" : "file",
+            size: (x.object && x.object.byteSize) || 0 }))),
+          latest_commit: head ? { sha: (head.oid || "").slice(0, 7),
+            message: String(head.message || "").split("\n")[0], date: head.committedDate,
+            author: head.author && head.author.user
+              ? { login: head.author.user.login, avatar_url: head.author.user.avatarUrl }
+              : { login: (head.author && head.author.name) || "", avatar_url: null } } : null,
+          commits_total: head && head.history ? head.history.totalCount : null,
+          contributors: (Array.isArray(contributors) ? contributors : []).map(c => ({ login: c.login, avatar_url: c.avatar_url, contributions: c.contributions })),
+          languages: langs,
+          releases: ((g.releases && g.releases.nodes) || []).map(rel => ({
+            tag_name: rel.tagName, name: rel.name, published_at: rel.publishedAt, html_url: rel.url,
+            zipball_url: `https://api.github.com/repos/${repo}/zipball/${encodeURIComponent(rel.tagName)}`,
+            prerelease: !!rel.isPrerelease, body: String(rel.description || "").slice(0, 4000),
+            assets: ((rel.releaseAssets && rel.releaseAssets.nodes) || []).map(a => ({
+              name: a.name, size: a.size, browser_download_url: a.downloadUrl, digest: null,
+              download_count: a.downloadCount || 0 })) })),
+        };
+      }
+      if (gj && gj.errors && gj.errors.some(e => e.type === "NOT_FOUND")) return { _status: 404 };
+    } catch (e) { /* 落到 REST 降级 */ }
+  }
+  const r = await ghJson(env, `/repos/${repo}`);
+  if (!r || r._status) return { _status: (r && r._status) || 502 };
+  const branch = r.default_branch || "main";
+  const [branches, contents, commits, contributors, languages, releases] = await Promise.all([
+    ghJson(env, `/repos/${repo}/branches?per_page=100`),
+    ghJson(env, `/repos/${repo}/contents?ref=${encodeURIComponent(branch)}`),
+    ghJson(env, `/repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1`),
+    ghJson(env, `/repos/${repo}/contributors?per_page=14`),
+    ghJson(env, `/repos/${repo}/languages`),
+    ghJson(env, `/repos/${repo}/releases?per_page=5`),
+  ]);
+  return { _cached_at: Date.now(),
+    repo: { ...trimRepo(r), default_branch: branch, watchers_count: r.subscribers_count || r.watchers_count || 0,
+      open_issues_count: r.open_issues_count || 0, size: r.size || 0, created_at: r.created_at,
+      homepage: r.homepage || "", archived: !!r.archived, fork: !!r.fork,
+      license_name: r.license ? (r.license.name || r.license.spdx_id) : null,
+      owner: r.owner ? { login: r.owner.login, avatar_url: r.owner.avatar_url, type: r.owner.type } : null },
+    branches: (Array.isArray(branches) ? branches : []).map(b => b.name),
+    contents: trimContents(contents),
+    latest_commit: trimCommit(Array.isArray(commits) ? commits[0] : null),
+    commits_total: totalFromLink(commits && commits._link),
+    contributors: (Array.isArray(contributors) ? contributors : []).map(c => ({ login: c.login, avatar_url: c.avatar_url, contributions: c.contributions })),
+    languages: (() => { const l = (languages && !languages._status) ? languages : {}; delete l._link; return l; })(),
+    releases: (Array.isArray(releases) ? releases : []).map(trimRelease),
+  };
+}
+async function refreshRepoFull(env, repo) {
+  const d = await buildRepoFull(env, repo);
+  if (!d || d._status) return d;
+  await env.KV.put("repo-full:v3:" + repo.toLowerCase(), JSON.stringify(d), { expirationTtl: 86400 * 7 }).catch(() => {});
+  const resp = json(d); resp.headers.set("cache-control", "public, max-age=600");
+  await caches.default.put(new Request("https://cache.lumina/repo-full-v3?repo=" + repo), resp).catch(() => {});
   return d;
 }
 const trimCommit = c => c ? {
@@ -168,7 +281,7 @@ function imgHostOk(host) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     setCors(req);
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
@@ -497,40 +610,35 @@ export default {
       await caches.default.put(cacheKey, resp.clone());
       return resp;
     }
-    // 详情聚合：仓库信息+分支+文件列表+最新提交+贡献者+语言+Release 列表（缓存 10 分钟）
+    // 详情聚合：KV 旧缓存兜底（7天）+ 1小时后后台刷新；无缓存才同步拉 GitHub（2 调用）
     if (url.pathname === "/api/repo-full") {
       const repo = url.searchParams.get("repo") || "";
       if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400);
-      const cacheKey = new Request("https://cache.lumina/repo-full-v2?repo=" + repo);
+      const cacheKey = new Request("https://cache.lumina/repo-full-v3?repo=" + repo);
       const hit = await caches.default.match(cacheKey);
       if (hit) return hit;
-      const r = await ghJson(env, `/repos/${repo}`);
-      if (!r || r._status) return json({ error: "github_" + (r && r._status) }, r && r._status === 404 ? 404 : 502);
-      const branch = r.default_branch || "main";
-      const [branches, contents, commits, contributors, languages, releases] = await Promise.all([
-        ghJson(env, `/repos/${repo}/branches?per_page=100`),
-        ghJson(env, `/repos/${repo}/contents?ref=${encodeURIComponent(branch)}`),
-        ghJson(env, `/repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1`),
-        ghJson(env, `/repos/${repo}/contributors?per_page=14`),
-        ghJson(env, `/repos/${repo}/languages`),
-        ghJson(env, `/repos/${repo}/releases?per_page=5`),
-      ]);
-      const resp = json({
-        repo: { ...trimRepo(r), default_branch: branch, watchers_count: r.subscribers_count || r.watchers_count || 0,
-          open_issues_count: r.open_issues_count || 0, size: r.size || 0, created_at: r.created_at,
-          homepage: r.homepage || "", archived: !!r.archived, fork: !!r.fork,
-          license_name: r.license ? (r.license.name || r.license.spdx_id) : null,
-          owner: r.owner ? { login: r.owner.login, avatar_url: r.owner.avatar_url, type: r.owner.type } : null },
-        branches: (Array.isArray(branches) ? branches : []).map(b => b.name),
-        contents: trimContents(contents),
-        latest_commit: trimCommit(Array.isArray(commits) ? commits[0] : null),
-        commits_total: totalFromLink(commits && commits._link),
-        contributors: (Array.isArray(contributors) ? contributors : []).map(c => ({ login: c.login, avatar_url: c.avatar_url, contributions: c.contributions })),
-        languages: (() => { const l = (languages && !languages._status) ? languages : {}; delete l._link; return l; })(),
-        releases: (Array.isArray(releases) ? releases : []).map(trimRelease),
-      });
-      resp.headers.set("cache-control", "public, max-age=600");
-      await caches.default.put(cacheKey, resp.clone());
+      const kv = await env.KV.get("repo-full:v3:" + repo.toLowerCase()).catch(() => null);
+      if (kv) {
+        let d = null; try { d = JSON.parse(kv); } catch {}
+        if (d && d.repo) {
+          if (Date.now() - (d._cached_at || 0) > 3600e3 && ctx && ctx.waitUntil)
+            ctx.waitUntil(refreshRepoFull(env, repo).catch(() => {}));
+          const resp = json(d);
+          resp.headers.set("cache-control", "public, max-age=600");
+          resp.headers.set("x-ace-cache", Date.now() - (d._cached_at || 0) > 3600e3 ? "stale" : "kv");
+          await caches.default.put(cacheKey, resp.clone()).catch(() => {});
+          return resp;
+        }
+      }
+      let d = await refreshRepoFull(env, repo);
+      if (!d || d._status) { // 限流时再等一拍重试一次，仍失败才报错（前端也会自动重试）
+        await new Promise(x => setTimeout(x, 1200));
+        d = await refreshRepoFull(env, repo);
+      }
+      if (!d || d._status) return json({ error: "github_" + ((d && d._status) || 502), retry: true },
+        d && d._status === 404 ? 404 : 502);
+      const resp = json(d); resp.headers.set("cache-control", "public, max-age=600");
+      resp.headers.set("x-ace-cache", "miss");
       return resp;
     }
     // 目录浏览（切分支/进子目录）：文件列表 + 该路径最新提交（缓存 10 分钟）
