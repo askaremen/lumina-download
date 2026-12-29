@@ -259,6 +259,10 @@ body.modal-open{overflow:hidden}
 .side-sub{color:var(--muted);font-size:12px;margin:12px 0 8px}
 .side-top{width:100%;margin-top:12px}
 @media(max-width:900px){.side{position:static;max-height:none;overflow:visible;padding-right:0}}
+
+/* search dedupe 20261229: top search appears only after main search scrolled away */
+.hsearch{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
+body.show-hsearch .hsearch{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -966,6 +970,10 @@ document.getElementById('fApply').onclick=()=>applyFilters(false);
 ['fLang','fStars','fUpdated'].forEach(id=>document.getElementById(id).onchange=()=>applyFilters(true));
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
+
+/* search dedupe: reveal header search when hero search leaves viewport */
+(()=>{const hero=document.querySelector('.hero .bigsearch')||$('#q');if(!hero||!('IntersectionObserver' in window)){document.body.classList.add('show-hsearch');return}
+new IntersectionObserver(es=>{es.forEach(e=>document.body.classList.toggle('show-hsearch',!e.isIntersecting))},{rootMargin:'-70px 0px 0px 0px'}).observe(hero)})();
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>search(c.dataset.q,false,false,c.textContent.trim().replace(/^[^\u4e00-\u9fffA-Za-z]+/,'')));
 $('#linkgo').onclick=()=>{const o=$('#linkout');o.innerHTML=relayRows($('#linkin').value);bindCopy(o)};
 
