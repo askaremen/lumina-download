@@ -1,0 +1,22 @@
+name = "lumina-download-api"
+main = "auth-worker.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+account_id = "ad0e81c7b771a33f04c5df70f0fae949"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "bf2944fa7dac4bd588a613162838b1f9"
+
+[ai]
+binding = "AI"
+
+[[services]]
+binding = "MAIL_RELAY"
+service = "lumina-api"
+environment = "production"
+
+routes = [
+  { pattern = "gh.guangyulumina.dpdns.org/api/*", zone_name = "guangyulumina.dpdns.org" },
+  { pattern = "gh.guangyulumina.dpdns.org/auth/*", zone_name = "guangyulumina.dpdns.org" }
+]
