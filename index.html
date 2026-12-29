@@ -1570,5 +1570,69 @@ const mo=new MutationObserver(sync);
 ids.forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['style']})});
 sync();})();
 </script>
+<script id="ace-back-guard">
+/* Ace 返回守卫：浏览器/手势返回先关最上层弹窗，其次回主页，首页再按一次才退出 */
+(function(){
+  if(window.__aceBackGuard)return;window.__aceBackGuard=1;
+  var SEL='.modal.open,.lightbox.open,.filter-panel.open,.phone-preview:not([hidden]),.lock-modal:not([hidden]),#searchForm:not([hidden]),#detailModal,#memberModal,#modal,#profileModal,#fbModal';
+  function visible(el){
+    if(!el||el.hidden)return false;
+    var s=getComputedStyle(el);
+    if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;
+    var r=el.getBoundingClientRect();return r.width>0&&r.height>0;
+  }
+  function overlays(){
+    return Array.prototype.filter.call(document.querySelectorAll(SEL),visible)
+      .sort(function(a,b){return (parseInt(getComputedStyle(a).zIndex)||0)-(parseInt(getComputedStyle(b).zIndex)||0);});
+  }
+  function closeTop(){
+    var list=overlays();if(!list.length)return false;
+    var el=list[list.length-1];
+    var closer=el.querySelector('[data-close],.modal-backdrop,[id$="Close"],.close-btn,.lb-close,button[aria-label*="关闭"]');
+    if(closer){closer.click();}
+    if(visible(el)){ /* 兜底：直接隐藏并清理状态 */
+      el.classList.remove('open');el.setAttribute('aria-hidden','true');
+      if(el.id==='searchForm'||el.classList.contains('phone-preview')||el.classList.contains('lock-modal'))el.hidden=true;
+      else el.style.display='none';
+    }
+    if(!overlays().length)document.body.classList.remove('modal-open');
+    if(location.hash.indexOf('#photo=')===0){try{history.replaceState({aceGuard:1},'',location.pathname+location.search);}catch(e){}}
+    return true;
+  }
+  function toast(msg){
+    if(typeof window.toast==='function'){try{window.toast(msg);return;}catch(e){}}
+    var t=document.createElement('div');t.textContent=msg;
+    t.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:9999;background:rgba(20,16,32,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)';
+    document.body.appendChild(t);setTimeout(function(){t.remove();},2200);
+  }
+  function push(){try{history.pushState({aceGuard:1},'',location.href);}catch(e){}}
+  function isHomeClean(){
+    if(location.pathname!=='/'&&location.pathname!=='/index.html')return false;
+    if(location.hash)return false;
+    var q=new URLSearchParams(location.search);
+    q.delete('lang');q.delete('ref');
+    return ![...q.keys()].length;
+  }
+  var exitTimer=null;
+  window.addEventListener('popstate',function(e){
+    if(e.state&&e.state.aceGuard)return; /* 前进到哨兵，忽略 */
+    if(closeTop()){push();return;}
+    if(!isHomeClean()){
+      if(location.pathname==='/'||location.pathname==='/index.html'){
+        try{history.replaceState({aceGuard:1},'',location.pathname);}catch(err){}
+        push();window.scrollTo({top:0,behavior:'smooth'});
+      }else{
+        location.replace('/');
+      }
+      return;
+    }
+    /* 首页：提示再按一次退出，2.5秒内不补哨兵，第二次返回自然离开 */
+    toast('再按一次返回退出本站');
+    clearTimeout(exitTimer);
+    exitTimer=setTimeout(function(){push();},2500);
+  });
+  if(!(history.state&&history.state.aceGuard))push();
+})();
+</script>
 </body>
 </html>
