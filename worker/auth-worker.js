@@ -124,6 +124,49 @@ function trimRepo(r) {
     license: r.license ? { spdx_id: r.license.spdx_id || null } : null,
     owner: r.owner ? { login: r.owner.login } : null };
 }
+
+// ---- GitHub 原页式详情：聚合代理 + 图片代理（国内直达，全部云端）----
+function ghHeaders(env, accept) {
+  const h = { "user-agent": "lumina-download", accept: accept || "application/vnd.github+json" };
+  if (env.GITHUB_TOKEN) h.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  return h;
+}
+async function ghJson(env, path) {
+  const r = await fetch("https://api.github.com" + path, { headers: ghHeaders(env) });
+  if (!r.ok) return { _status: r.status, _link: r.headers.get("link") || "" };
+  const d = await r.json().catch(() => null);
+  if (d && typeof d === "object") d._link = r.headers.get("link") || "";
+  return d;
+}
+const trimCommit = c => c ? {
+  sha: (c.sha || "").slice(0, 7), message: ((c.commit && c.commit.message) || "").split("\n")[0],
+  date: c.commit && c.commit.author ? c.commit.author.date : null,
+  author: c.author ? { login: c.author.login, avatar_url: c.author.avatar_url } :
+    { login: c.commit && c.commit.author ? c.commit.author.name : "", avatar_url: null },
+} : null;
+const trimContents = list => (Array.isArray(list) ? list : []).map(x => ({
+  name: x.name, path: x.path, type: x.type, size: x.size || 0,
+})).sort((a, b) => (a.type === "dir" ? 0 : 1) - (b.type === "dir" ? 0 : 1) || a.name.localeCompare(b.name));
+const trimRelease = rel => ({
+  tag_name: rel.tag_name, name: rel.name, published_at: rel.published_at, html_url: rel.html_url,
+  zipball_url: rel.zipball_url, prerelease: !!rel.prerelease,
+  body: String(rel.body || "").slice(0, 4000),
+  assets: (rel.assets || []).map(a => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url, digest: a.digest || null, download_count: a.download_count || 0 })),
+});
+function totalFromLink(link) {
+  const m = /[?&]page=(\d+)>;\s*rel="last"/.exec(link || "");
+  return m ? Number(m[1]) : null;
+}
+const IMG_HOSTS = [".githubusercontent.com", "github.com", "img.shields.io", "shields.io",
+  "badge.fury.io", "codecov.io", "coveralls.io", "travis-ci.com", "travis-ci.org",
+  "circleci.com", "ci.appveyor.com", "opengraph.githubassets.com", "github.githubassets.com",
+  "raw.githubusercontent.com", "avatars.githubusercontent.com", "camo.githubusercontent.com",
+  "user-images.githubusercontent.com", "private-user-images.githubusercontent.com"];
+function imgHostOk(host) {
+  host = host.toLowerCase();
+  return IMG_HOSTS.some(h => h.startsWith(".") ? host.endsWith(h) : host === h || host.endsWith("." + h));
+}
+
 export default {
   async fetch(req, env) {
     setCors(req);
@@ -435,6 +478,126 @@ export default {
       const cur = Number(await env.KV.get("member:" + email) || 0);
       if (until > cur) await env.KV.put("member:" + email, String(until));
       return json({ ok: true, applied: true, member_until: Math.max(until, cur) });
+    }
+    // 图片云端代理：README 图片/头像/徽章国内直达（白名单域名防 SSRF，边缘缓存 7 天）
+    if (url.pathname === "/api/img") {
+      const target = url.searchParams.get("u") || "";
+      let tu;
+      try { tu = new URL(target); } catch { return json({ error: "bad url" }, 400); }
+      if (tu.protocol !== "https:" || !imgHostOk(tu.hostname)) return json({ error: "host not allowed" }, 403);
+      const cacheKey = new Request("https://cache.lumina/img?u=" + encodeURIComponent(tu.href));
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+      const r = await fetch(tu.href, { headers: { "user-agent": "lumina-download", accept: "image/*" }, redirect: "follow" });
+      const ct = r.headers.get("content-type") || "";
+      if (!r.ok || !/^image\//.test(ct)) return json({ error: "not image", status: r.status }, 502);
+      const resp = new Response(r.body, { status: 200, headers: {
+        "content-type": ct, "cache-control": "public, max-age=604800, immutable",
+        "access-control-allow-origin": "*", "x-content-type-options": "nosniff" } });
+      await caches.default.put(cacheKey, resp.clone());
+      return resp;
+    }
+    // 详情聚合：仓库信息+分支+文件列表+最新提交+贡献者+语言+Release 列表（缓存 10 分钟）
+    if (url.pathname === "/api/repo-full") {
+      const repo = url.searchParams.get("repo") || "";
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400);
+      const cacheKey = new Request("https://cache.lumina/repo-full-v2?repo=" + repo);
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+      const r = await ghJson(env, `/repos/${repo}`);
+      if (!r || r._status) return json({ error: "github_" + (r && r._status) }, r && r._status === 404 ? 404 : 502);
+      const branch = r.default_branch || "main";
+      const [branches, contents, commits, contributors, languages, releases] = await Promise.all([
+        ghJson(env, `/repos/${repo}/branches?per_page=100`),
+        ghJson(env, `/repos/${repo}/contents?ref=${encodeURIComponent(branch)}`),
+        ghJson(env, `/repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1`),
+        ghJson(env, `/repos/${repo}/contributors?per_page=14`),
+        ghJson(env, `/repos/${repo}/languages`),
+        ghJson(env, `/repos/${repo}/releases?per_page=5`),
+      ]);
+      const resp = json({
+        repo: { ...trimRepo(r), default_branch: branch, watchers_count: r.subscribers_count || r.watchers_count || 0,
+          open_issues_count: r.open_issues_count || 0, size: r.size || 0, created_at: r.created_at,
+          homepage: r.homepage || "", archived: !!r.archived, fork: !!r.fork,
+          license_name: r.license ? (r.license.name || r.license.spdx_id) : null,
+          owner: r.owner ? { login: r.owner.login, avatar_url: r.owner.avatar_url, type: r.owner.type } : null },
+        branches: (Array.isArray(branches) ? branches : []).map(b => b.name),
+        contents: trimContents(contents),
+        latest_commit: trimCommit(Array.isArray(commits) ? commits[0] : null),
+        commits_total: totalFromLink(commits && commits._link),
+        contributors: (Array.isArray(contributors) ? contributors : []).map(c => ({ login: c.login, avatar_url: c.avatar_url, contributions: c.contributions })),
+        languages: (() => { const l = (languages && !languages._status) ? languages : {}; delete l._link; return l; })(),
+        releases: (Array.isArray(releases) ? releases : []).map(trimRelease),
+      });
+      resp.headers.set("cache-control", "public, max-age=600");
+      await caches.default.put(cacheKey, resp.clone());
+      return resp;
+    }
+    // 目录浏览（切分支/进子目录）：文件列表 + 该路径最新提交（缓存 10 分钟）
+    if (url.pathname === "/api/contents") {
+      const repo = url.searchParams.get("repo") || "";
+      const path = (url.searchParams.get("path") || "").replace(/^\/+/, "").slice(0, 300);
+      const ref = (url.searchParams.get("ref") || "").slice(0, 100);
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || path.includes("..")) return json({ error: "bad repo" }, 400);
+      const cacheKey = new Request(`https://cache.lumina/contents-v2?repo=${repo}&path=${encodeURIComponent(path)}&ref=${encodeURIComponent(ref)}`);
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+      const encPath = path.split("/").map(encodeURIComponent).join("/");
+      const [contents, commits] = await Promise.all([
+        ghJson(env, `/repos/${repo}/contents/${encPath}${ref ? "?ref=" + encodeURIComponent(ref) : ""}`),
+        ghJson(env, `/repos/${repo}/commits?per_page=1${ref ? "&sha=" + encodeURIComponent(ref) : ""}${path ? "&path=" + encodeURIComponent(path) : ""}`),
+      ]);
+      if (!Array.isArray(contents)) return json({ error: "not dir" }, 404);
+      const resp = json({ path, ref, contents: trimContents(contents),
+        latest_commit: trimCommit(Array.isArray(commits) ? commits[0] : null),
+        commits_total: totalFromLink(commits && commits._link) });
+      resp.headers.set("cache-control", "public, max-age=600");
+      await caches.default.put(cacheKey, resp.clone());
+      return resp;
+    }
+    // 文件查看：文本返回内容（截断 200KB），Markdown 返回渲染 HTML，图片走 /api/img
+    if (url.pathname === "/api/file") {
+      const repo = url.searchParams.get("repo") || "";
+      const path = (url.searchParams.get("path") || "").replace(/^\/+/, "").slice(0, 300);
+      const ref = (url.searchParams.get("ref") || "").slice(0, 100);
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !path || path.includes("..")) return json({ error: "bad repo" }, 400);
+      const cacheKey = new Request(`https://cache.lumina/file?repo=${repo}&path=${encodeURIComponent(path)}&ref=${encodeURIComponent(ref)}`);
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+      const encPath = path.split("/").map(encodeURIComponent).join("/");
+      const isMd = /\.(md|markdown)$/i.test(path);
+      const r = await fetch(`https://api.github.com/repos/${repo}/contents/${encPath}${ref ? "?ref=" + encodeURIComponent(ref) : ""}`,
+        { headers: ghHeaders(env, isMd ? "application/vnd.github.html+json" : "application/vnd.github.raw+json") });
+      if (!r.ok) return json({ error: "github_" + r.status }, r.status === 404 ? 404 : 502);
+      let resp;
+      if (isMd) {
+        resp = json({ path, kind: "html", html: (await r.text()).slice(0, 800000) });
+      } else {
+        const buf = await r.arrayBuffer();
+        const bytes = new Uint8Array(buf.slice(0, 8192));
+        const isBinary = bytes.includes(0);
+        resp = json({ path, kind: isBinary ? "binary" : "text", size: buf.byteLength,
+          text: isBinary ? "" : new TextDecoder().decode(buf.slice(0, 200000)),
+          truncated: buf.byteLength > 200000 });
+      }
+      resp.headers.set("cache-control", "public, max-age=600");
+      await caches.default.put(cacheKey, resp.clone());
+      return resp;
+    }
+    // 提交历史（最近 20 条，缓存 10 分钟）
+    if (url.pathname === "/api/commits") {
+      const repo = url.searchParams.get("repo") || "";
+      const ref = (url.searchParams.get("ref") || "").slice(0, 100);
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return json({ error: "bad repo" }, 400);
+      const cacheKey = new Request(`https://cache.lumina/commits?repo=${repo}&ref=${encodeURIComponent(ref)}`);
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+      const list = await ghJson(env, `/repos/${repo}/commits?per_page=20${ref ? "&sha=" + encodeURIComponent(ref) : ""}`);
+      if (!Array.isArray(list)) return json({ error: "github" }, 502);
+      const resp = json({ commits: list.map(trimCommit) });
+      resp.headers.set("cache-control", "public, max-age=600");
+      await caches.default.put(cacheKey, resp.clone());
+      return resp;
     }
     return json({ error: "not found" }, 404);
   },
