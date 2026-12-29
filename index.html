@@ -468,7 +468,7 @@ function favs(){try{return JSON.parse(localStorage.getItem('lumina-favs')||'[]')
 function isFav(f){return favs().some(r=>r.full_name===f)}
 async function translateNotes(scope){
   const els=[...scope.querySelectorAll('.note-zh[data-desc]')].filter(e=>e.dataset.desc&&!/[一-鿿]/.test(e.dataset.desc));
-  if(!els.length||!API_BASE)return;
+  if(!els.length)return;
   const texts=els.map(e=>e.dataset.desc);
   els.forEach(e=>e.removeAttribute('data-desc'));
   try{
@@ -518,8 +518,8 @@ function bindCards(scope){
         let html=await res.text();
         html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'')
           .replace(/https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//g,'https://cdn.jsdelivr.net/gh/$1/$2@$3/');
-        slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px">项目介绍（自动翻译成中文）· <a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a></p><div class="readme-body">'+html+'</div></div>';
-        translateReadme(slot.querySelector('.readme-body'));
+        slot.innerHTML='<div class="dl" style="padding:20px;overflow-x:auto"><p style="color:var(--muted);font-size:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tr-label">项目介绍（原文）</span><button class="btn btn-green tr-btn" type="button">🌐 翻译成中文</button><a href="https://github.com/'+full+'" target="_blank" rel="noopener">在 GitHub 查看</a></p><div class="readme-body">'+html+'</div></div>';
+        bindTranslateBtn(slot.querySelector('.tr-btn'),slot.querySelector('.readme-body'));
         slot.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
           e.preventDefault();
           const id=decodeURIComponent(a.getAttribute('href').slice(1));
@@ -1083,22 +1083,34 @@ setTimeout(checkFollowUpdates,3000);
 
 
 
-async function translateReadme(root){
-  if(!root||!API_BASE)return;
+async function translateReadme(root,btn){
+  if(!root)return;
+  if(root.dataset.translated==='1'){
+    root.querySelectorAll('[data-orig-html]').forEach(e=>{e.innerHTML=e.dataset.origHtml});
+    root.dataset.translated='';if(btn){btn.textContent='🌐 翻译成中文';const l=btn.parentElement.querySelector('.tr-label');if(l)l.textContent='项目介绍（原文）'}return;
+  }
   const els=[...root.querySelectorAll('p,li,h1,h2,h3,h4,td,th')].filter(e=>{
     const t=e.textContent.trim();
     return t.length>3&&t.length<600&&!/[\u4e00-\u9fff]/.test(t)&&!e.querySelector('code,pre')});
+  if(!els.length){if(btn)btn.textContent='已是中文 ✓';return}
+  if(btn){btn.disabled=true;btn.textContent='翻译中… 0/'+els.length}
+  let done=0,ok=0;
   for(let i=0;i<els.length;i+=15){
     const batch=els.slice(i,i+15);
     try{
       const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
         headers:{'content-type':'application/json'},
-        body:JSON.stringify({texts:batch.map(e=>e.textContent.trim())})},30000);
+        body:JSON.stringify({texts:batch.map(e=>e.textContent.trim())})},60000);
       const d=await r.json();
-      (d.texts||[]).forEach((zh,j)=>{if(zh&&/[\u4e00-\u9fff]/.test(zh))batch[j].textContent=zh});
+      (d.texts||[]).forEach((zh,j)=>{if(zh&&/[\u4e00-\u9fff]/.test(zh)){if(!batch[j].dataset.origHtml)batch[j].dataset.origHtml=batch[j].innerHTML;batch[j].textContent=zh;ok++}});
     }catch(e){break}
+    done+=batch.length;if(btn)btn.textContent='翻译中… '+Math.min(done,els.length)+'/'+els.length;
   }
+  if(btn)btn.disabled=false;
+  if(ok){root.dataset.translated='1';if(btn){btn.textContent='显示原文';const l=btn.parentElement.querySelector('.tr-label');if(l)l.textContent='项目介绍（中文翻译）'}}
+  else if(btn)btn.textContent='翻译失败，点重试';
 }
+function bindTranslateBtn(btn,root){if(btn)btn.onclick=()=>translateReadme(root,btn)}
 
 function toast(msg){
   const t=document.createElement('div');
@@ -1140,8 +1152,8 @@ async function loadDetailReadme(full){
     html=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'')
       .replace(/https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//g,'https://cdn.jsdelivr.net/gh/$1/$2@$3/');
     if(document.getElementById('dtTitle').textContent!==full)return;
-    box.innerHTML='<div class="readme-body">'+html+'</div>';
-    translateReadme(box.querySelector('.readme-body'));
+    box.innerHTML='<p style="margin:0 0 12px"><button class="btn btn-green tr-btn" type="button">🌐 翻译成中文</button> <span style="color:var(--muted);font-size:12px">默认显示原文，点按钮翻译</span></p><div class="readme-body">'+html+'</div>';
+    bindTranslateBtn(box.querySelector('.tr-btn'),box.querySelector('.readme-body'));
     box.querySelectorAll('.readme-body a[href^="#"]').forEach(a=>a.onclick=e=>{
       e.preventDefault();
       const id=decodeURIComponent(a.getAttribute('href').slice(1));
@@ -1186,7 +1198,7 @@ async function openDetail(full){
           +'<a class="btn" href="https://gh-proxy.org/'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" onclick="logDownload(\''+esc(full)+'\',\''+esc(a.name)+'\')">备用线路2（第三方）</a></div>').join('')
           :'<p style="color:var(--muted)">该版本没有附件，可下载源码 zip。</p>')
         :'<p style="color:var(--muted);margin-top:12px">该项目没有发布 Release，可复制 clone 命令获取源码。</p>');
-    body.innerHTML+='<h3 style="margin:20px 0 8px">📖 项目介绍（中文）</h3><div id="dtReadme" style="overflow-x:auto"><div class="status">加载介绍中…</div></div>';
+    body.innerHTML+='<h3 style="margin:20px 0 8px">📖 项目介绍</h3><div id="dtReadme" style="overflow-x:auto"><div class="status">加载介绍中…</div></div>';
     loadDetailReadme(full);
     const topic=(r.topics||[])[0];
     if(topic){
