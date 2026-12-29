@@ -493,7 +493,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
    +'<div class="repo-head"><img src="'+API_BASE+'/api/img?u='+encodeURIComponent('https://github.com/'+owner+'.png?size=44')+'" alt="" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'" style="width:22px;height:22px;border-radius:50%;flex:none;background:#21262d">'+'<a class="repo-name act-name" href="#" title="站内查看详情"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
-   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">🤖 AI一句话：'+esc(noteOf(r))+'</span></p>'
+   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">🤖 '+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
    +'<div class="meta">'
    +(r.language?'<span><i class="dot" style="background:'+(LANG[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'')
@@ -520,7 +520,7 @@ async function translateNotes(scope){
     const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
       headers:{'content-type':'application/json'},body:JSON.stringify({texts})},25000);
     const d=await r.json();
-    (d.texts||[]).forEach((zh,i)=>{if(zh&&zh!==texts[i])els[i].textContent='🤖 AI一句话：'+zh.replace(/[。.]$/,'')});
+    (d.texts||[]).forEach((zh,i)=>{if(zh&&zh!==texts[i])els[i].textContent=zh.replace(/[。.]$/,'')});
   }catch(e){}
 }
 function bindCards(scope){
@@ -1098,17 +1098,25 @@ async function translateReadme(root,btn){
   if(!els.length){if(btn)btn.textContent='已是中文 ✓';return}
   if(btn){btn.disabled=true;btn.textContent='翻译中… 0/'+els.length}
   let done=0,ok=0;
-  for(let i=0;i<els.length;i+=15){
-    const batch=els.slice(i,i+15);
-    try{
-      const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
-        headers:{'content-type':'application/json'},
-        body:JSON.stringify({texts:batch.map(e=>e.textContent.trim())})},60000);
-      const d=await r.json();
-      (d.texts||[]).forEach((zh,j)=>{if(zh&&/[\u4e00-\u9fff]/.test(zh)){if(!batch[j].dataset.origHtml)batch[j].dataset.origHtml=batch[j].innerHTML;batch[j].textContent=zh;ok++}});
-    }catch(e){break}
-    done+=batch.length;if(btn)btn.textContent='翻译中… '+Math.min(done,els.length)+'/'+els.length;
+  // 首屏优先:首批小(6)快速出字,其余20/批,4路并行,完成即增量显示
+  const batches=[];let idx=0;const first=Math.min(6,els.length);
+  batches.push(els.slice(0,first));idx=first;
+  while(idx<els.length){batches.push(els.slice(idx,idx+20));idx+=20}
+  let bi=0;
+  async function trWorker(){
+    while(bi<batches.length){
+      const batch=batches[bi++];
+      try{
+        const r=await fetchT(API_BASE+'/api/translate',{method:'POST',credentials:'include',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({texts:batch.map(e=>e.textContent.trim())})},60000);
+        const d=await r.json();
+        (d.texts||[]).forEach((zh,j)=>{if(zh&&/[\u4e00-\u9fff]/.test(zh)){if(!batch[j].dataset.origHtml)batch[j].dataset.origHtml=batch[j].innerHTML;batch[j].textContent=zh;ok++}});
+      }catch(e){}
+      done+=batch.length;if(btn)btn.textContent='翻译中… '+Math.min(done,els.length)+'/'+els.length;
+    }
   }
+  await Promise.all([trWorker(),trWorker(),trWorker(),trWorker()]);
   if(btn)btn.disabled=false;
   if(ok){root.dataset.translated='1';if(btn){btn.textContent='显示原文';const l=btn.parentElement.querySelector('.tr-label');if(l)l.textContent='项目介绍（中文翻译）'}}
   else if(btn)btn.textContent='翻译失败，点重试';
