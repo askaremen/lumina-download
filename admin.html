@@ -2,117 +2,302 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Ace双站后台</title><link rel="icon" href="favicon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 85% -100px,rgba(0,229,255,.13),transparent),#05080f;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 480px at 85% -120px,rgba(0,229,255,.14),transparent),radial-gradient(700px 400px at -10% 110%,rgba(63,185,80,.10),transparent),#05080f;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
 .layout{display:flex;min-height:100vh}
-.side{width:220px;flex:none;background:linear-gradient(180deg,#101722,#0a0e14);border-right:1px solid #1e2733;padding:26px 16px;position:sticky;top:0;height:100vh}
-.brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}.brand img{width:36px;height:36px;border-radius:9px}
-.brand b{font-size:17px}.brand span{display:block;color:#7d8590;font-size:12px;font-weight:400}
-.nav{margin-top:26px;display:flex;flex-direction:column;gap:6px}
-.nav button{background:none;border:none;color:#aeb6c2;text-align:left;padding:12px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}
-.nav button:hover{background:#161e2a;color:#fff}.nav button.on{background:linear-gradient(90deg,#238636,#2ea043);color:#fff}
-.side a{color:#7d8590;font-size:13px;text-decoration:none;display:block;margin-top:14px;padding:0 14px}.side a:hover{color:#3fb950}
-.main{flex:1;padding:30px 36px;max-width:1180px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:30px 0 14px;color:#c9d1d9}
+.side{width:228px;flex:none;background:linear-gradient(180deg,rgba(16,23,34,.92),rgba(10,14,20,.92));border-right:1px solid #1e2c3d;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center}.brand b{font-size:17px}.brand span{display:block;color:#7d8590;font-size:12px;font-weight:400}
+.nav{margin-top:24px;display:flex;flex-direction:column;gap:6px}
+.nav button{background:none;border:1px solid transparent;color:#aeb6c2;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap;transition:.15s}
+.nav button:hover{background:#141e2c;color:#fff}.nav button.on{background:linear-gradient(90deg,rgba(35,134,54,.9),rgba(46,160,67,.9));color:#fff;box-shadow:0 4px 18px rgba(46,160,67,.35)}
+.side .links{margin-top:auto}.side a{color:#7d8590;font-size:13px;text-decoration:none;display:block;padding:7px 14px}.side a:hover{color:#3fb950}
+.who{margin-top:14px;padding:12px 14px;border:1px solid #1e2c3d;border-radius:12px;font-size:13px;color:#aeb6c2;line-height:1.7;background:rgba(16,22,31,.7)}
+.who b{color:#fff}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f85149;margin-right:6px;vertical-align:1px}.dot.ok{background:#3fb950;box-shadow:0 0 8px #3fb950}
+.main{flex:1;padding:30px 36px;max-width:1220px;min-width:0}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:16px;margin:30px 0 14px;color:#c9d1d9}
 .sub{color:#7d8590;font-size:13px;margin:0 0 8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
-.card{background:linear-gradient(160deg,#141c28,#10161f);border:1px solid #223041;border-radius:16px;padding:18px}
-.card b{font-size:30px;color:#3fb950;display:block;line-height:1.15}.card span{color:#7d8590;font-size:13px}
-.panel{background:#10161f;border:1px solid #1e2733;border-radius:16px;padding:8px 18px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid #1a222e;text-align:left;white-space:nowrap}
-tr:last-child td{border-bottom:none}th{color:#7d8590;font-weight:600;font-size:13px}
-tr:hover td{background:#131b26}
+.card{background:linear-gradient(160deg,rgba(23,34,50,.9),rgba(16,22,31,.9));border:1px solid #24344a;border-radius:16px;padding:18px;transition:.15s}.card:hover{transform:translateY(-2px);border-color:#2f7ea6}
+.card b{font-size:30px;color:#3fb950;display:block;line-height:1.15}.card span{color:#7d8590;font-size:13px}.card.warn b{color:#e3b341}
+.panel{background:rgba(16,22,31,.88);border:1px solid #1e2c3d;border-radius:16px;padding:8px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 12px;border-bottom:1px solid #1a2635;text-align:left;white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:none}th{color:#7d8590;font-weight:600;font-size:13px}tr:hover td{background:#121c29}
 .bar{display:flex;align-items:flex-end;gap:6px;height:110px;padding:16px 4px 0}
-.bar div{flex:1;background:linear-gradient(180deg,#3fb950,#238636);border-radius:5px 5px 0 0;min-height:3px;position:relative}
+.bar div{flex:1;background:linear-gradient(180deg,#00e5ff,#238636);border-radius:5px 5px 0 0;min-height:3px;position:relative}
 .bar div:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;color:#3fb950}
 .barlab{display:flex;gap:6px;padding:6px 4px 12px}.barlab span{flex:1;text-align:center;color:#7d8590;font-size:11px}
-.act{display:flex;gap:12px;padding:13px 4px;border-bottom:1px solid #1a222e;font-size:14px;align-items:baseline}
+.act{display:flex;gap:12px;padding:13px 4px;border-bottom:1px solid #1a2635;font-size:14px;align-items:baseline}
 .act:last-child{border-bottom:none}.act time{color:#7d8590;font-size:12px;margin-left:auto;white-space:nowrap}
 .pill{background:#1c2b1f;color:#3fb950;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pill.grey{background:#1a2635;color:#7d8590}.pill.amber{background:#2b2410;color:#e3b341}.pill.red{background:#2b1414;color:#f85149}.pill.blue{background:#10222e;color:#00b8d9}
 .err{color:#f85149}.muted{color:#7d8590}
-.nav button{white-space:nowrap}.main{min-width:0}
+.btn{background:linear-gradient(90deg,#238636,#2ea043);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;transition:.15s}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:#141e2c;border:1px solid #2b4563;color:#c9d1d9}.btn.danger{background:#3a1717;border:1px solid #6e2a2a;color:#ff9c94}
+.btn.sm{padding:6px 12px;font-size:13px;min-height:34px;border-radius:8px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.gate{max-width:440px;margin:7vh auto;background:linear-gradient(160deg,rgba(23,34,50,.95),rgba(13,19,28,.95));border:1px solid #2b4563;border-radius:20px;padding:34px 32px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.gate h1{font-size:22px;text-align:center}.gate .sub{text-align:center;margin-bottom:22px}
+.gate label{display:block;font-size:13px;color:#7d8590;margin:14px 0 6px}
+.gate input{width:100%;background:#0a1018;border:1px solid #2b4563;border-radius:10px;color:#fff;padding:12px 14px;font-size:15px;outline:none}
+.gate input:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.15)}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1;background:#101722;border:1px solid #22344a;color:#aeb6c2;border-radius:10px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px}
+.tabs button.on{background:linear-gradient(90deg,#238636,#2ea043);color:#fff;border-color:transparent}
+.coderow{display:flex;gap:8px}.coderow input{flex:1}.coderow .btn{flex:none;padding:10px 14px;font-size:14px}
+.gate .btn.main{width:100%;margin-top:22px}
+.banner{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid #4a3a10;background:rgba(43,36,16,.55);border-radius:14px;padding:14px 18px;margin:16px 0;font-size:14px;line-height:1.7}
+.banner.blue{border-color:#17455c;background:rgba(16,34,46,.6)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.toolbar input[type=search]{flex:1;min-width:220px;background:#0a1018;border:1px solid #2b4563;border-radius:10px;color:#fff;padding:11px 14px;font-size:15px;outline:none}
+.toolbar input[type=search]:focus{border-color:#00e5ff}
+.chip{background:#101722;border:1px solid #22344a;color:#aeb6c2;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.on{background:linear-gradient(90deg,#238636,#2ea043);color:#fff;border-color:transparent}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#12241a;border:1px solid #2ea043;color:#b7f0c2;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}#toast.err2{background:#2b1414;border-color:#f85149;color:#ffb4ab}
 :focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
-.loginbox{border:1px solid #223041;background:#10161f;border-radius:16px;padding:20px;max-width:560px;line-height:1.9}
-.loginbox a{color:#3fb950;font-weight:700}
-.btn-retry{background:linear-gradient(90deg,#238636,#2ea043);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px;min-height:44px}
-@media(max-width:760px){.layout{flex-direction:column}.side{width:auto;height:auto;position:static;padding:18px 14px}.nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}.nav button{padding:10px 12px;font-size:14px;min-height:44px}.side a{display:inline-block;margin-top:10px;padding:8px 10px 8px 0}.main{padding:20px 16px}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
-</style></head><body><div class="layout">
+@media(max-width:760px){.layout{flex-direction:column}.side{width:auto;height:auto;position:static;padding:16px 14px}.nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}.nav button{padding:10px 12px;font-size:14px;min-height:44px}.side .links{display:flex;flex-wrap:wrap}.main{padding:20px 14px}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.gate{margin:4vh 14px;padding:26px 20px}}
+</style></head><body>
+<div id="gate" style="display:none"></div>
+<div class="layout" id="app" style="display:none">
 <aside class="side">
 <div class="brand"><img src="ace-logo-transparent.webp" alt="Ace" style="width:60px;height:38px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(56,150,255,.55))"><div><b>Ace后台</b><span>双站数据中心</span></div></div>
 <nav class="nav">
-<button class="on" data-v="all" aria-pressed="true">📊 双站总览</button>
-<button data-v="lumina" aria-pressed="false">🖼 Ace壁纸站</button>
-<button data-v="gh" aria-pressed="false">⬇ 开源下载站</button>
+<button class="on" data-v="all">📊 双站总览</button>
+<button data-v="users">👥 账号管理</button>
+<button data-v="lumina">🖼 Ace壁纸站</button>
+<button data-v="gh">⬇ 开源下载站</button>
 </nav>
+<div class="who" id="who">检测登录态…</div>
+<div class="links">
 <a href="./">→ 打开开源站</a>
-<a href="https://guangyulumina.dpdns.org/" target="_blank">→ 打开壁纸站</a>
+<a href="https://guangyulumina.dpdns.org/" target="_blank" rel="noopener">→ 打开壁纸站</a>
+<a href="#" id="refresh">↻ 刷新数据</a>
+<a href="#" id="logout">⏻ 退出登录</a>
+</div>
 </aside>
 <main class="main">
-<div id="view-all"><h1>双站总览</h1><p class="sub">两个网站的核心数据</p><div id="all-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
-<div id="view-lumina" style="display:none"><h1>Ace壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
-<div id="view-gh" style="display:none"><h1>Ace开源下载中转站</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body" role="status" aria-live="polite"><p class="muted">加载中…</p></div></div>
-</main></div><script>
+<div id="lm-banner"></div>
+<div id="view-all"><h1>双站总览</h1><p class="sub">两个网站的核心数据 · 真实数据</p><div id="all-body"><p class="muted">加载中…</p></div></div>
+<div id="view-users" style="display:none"><h1>账号管理</h1><p class="sub">双站账号合并（同邮箱 = 同一会员）· 开通/延期双站同步 · 禁用为下载站登录</p>
+<div class="toolbar"><input type="search" id="uq" placeholder="🔎 搜用户名 / 邮箱…" autocomplete="off">
+<button class="chip on" data-f="all">全部</button><button class="chip" data-f="member">👑 会员</button><button class="chip" data-f="claim">💰 待付款</button><button class="chip" data-f="disabled">🚫 已禁用</button></div>
+<div id="users-body"><p class="muted">加载中…</p></div></div>
+<div id="view-lumina" style="display:none"><h1>Ace壁纸站</h1><p class="sub">访问 · 注册 · 下载 · 上传 · 收入</p><div id="lm-body"><p class="muted">加载中…</p></div></div>
+<div id="view-gh" style="display:none"><h1>Ace开源下载中转站</h1><p class="sub">访问 · 搜索 · 下载 · 注册 · 会员</p><div id="gh-body"><p class="muted">加载中…</p></div></div>
+</main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
 const API=location.hostname==='gh.guangyulumina.dpdns.org'?'':'https://gh.guangyulumina.dpdns.org',LUM='https://guangyulumina.dpdns.org';
-let GH=null,LM=null,LMU=null,LMA=null;
+let GH=null,LM=null,LMU=null,LMA=null,GHU=null,ME=null,lmOk=false,filter='all',pollTimer=null;
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cards=a=>'<div class="cards">'+a.map(x=>'<div class="card"><b>'+esc(x[1]??0)+'</b><span>'+x[0]+'</span></div>').join('')+'</div>';
+const cards=a=>'<div class="cards">'+a.map(x=>'<div class="card'+(x[2]?' warn':'')+'"><b>'+esc(x[1]??0)+'</b><span>'+x[0]+'</span></div>').join('')+'</div>';
 const panel=inner=>'<div class="panel">'+inner+'</div>';
 const tbl=(h,r)=>panel('<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r+'</table>');
+const fmtT=t=>t?new Date(t).toLocaleString('zh-CN',{hour12:false}):'—';
+const fmtD=t=>t?new Date(t).toLocaleDateString('zh-CN'):'—';
+function toast(msg,bad){const t=$('toast');t.textContent=msg;t.className='show'+(bad?' err2':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='',3400)}
 function chart(days,key,label){
   const max=Math.max(1,...days.map(d=>d[key]||0));
   return '<h2>'+label+'</h2>'+panel('<div class="bar">'+days.map(d=>'<div data-v="'+(d[key]||0)+'" style="height:'+Math.max(3,(d[key]||0)/max*100)+'%"></div>').join('')
     +'</div><div class="barlab">'+days.map(d=>'<span>'+String(d.day).slice(5)+'</span>').join('')+'</div>');
 }
 document.querySelectorAll('.nav button').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.nav button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-pressed',x===t?'true':'false')});
-  ['all','lumina','gh'].forEach(v=>document.getElementById('view-'+v).style.display=v===t.dataset.v?'':'none');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===t));
+  ['all','users','lumina','gh'].forEach(v=>$('view-'+v).style.display=v===t.dataset.v?'':'none');
 });
+/* ---------- 登录门：已登录站长直接进，未登录站内登录不跳转 ---------- */
+function showGate(msg){
+  $('app').style.display='none';const g=$('gate');g.style.display='';
+  const saved=localStorage.getItem('ace-admin-email')||'';
+  const nonOwner=ME&&ME.user&&!ME.is_owner;
+  g.innerHTML='<div class="gate"><div style="text-align:center"><img src="ace-logo-transparent.webp" alt="Ace" style="width:110px;height:66px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(56,150,255,.6))"></div>'
+  +'<h1>Ace 双站后台</h1><p class="sub">'+(nonOwner?'当前登录的是普通账号 <b>'+esc(ME.user.email)+'</b>，请换站长账号登录':'站长专属 · 登录一次，90 天免登录')+'</p>'
+  +'<div class="tabs"><button id="tab-pw" class="on">密码登录</button><button id="tab-code">邮箱验证码</button></div>'
+  +'<label>站长邮箱</label><input id="g-email" type="email" autocomplete="username" placeholder="你的 QQ 邮箱" value="'+esc(saved)+'">'
+  +'<div id="g-pw-box"><label>密码</label><input id="g-pw" type="password" autocomplete="current-password" placeholder="下载站账号密码"></div>'
+  +'<div id="g-code-box" style="display:none"><label>验证码（发到邮箱，10 分钟有效）</label><div class="coderow"><input id="g-code" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位验证码"><button class="btn ghost" id="g-send">发送验证码</button></div></div>'
+  +(msg?'<p class="err" style="margin:14px 0 0">'+esc(msg)+'</p>':'')
+  +'<button class="btn main" id="g-login">进入后台</button>'
+  +(nonOwner?'<button class="btn ghost main" id="g-logout" style="margin-top:10px">退出当前账号</button>':'')
+  +'<p class="muted" style="text-align:center;font-size:12px;margin:16px 0 0">只有站长账号能管理，别人打开也进不来 🔒</p></div>';
+  let mode='pw';
+  const setMode=m=>{mode=m;$('tab-pw').classList.toggle('on',m==='pw');$('tab-code').classList.toggle('on',m==='code');
+    $('g-pw-box').style.display=m==='pw'?'':'none';$('g-code-box').style.display=m==='code'?'':'none'};
+  $('tab-pw').onclick=()=>setMode('pw');$('tab-code').onclick=()=>setMode('code');
+  $('g-send').onclick=async e=>{
+    const email=$('g-email').value.trim();if(!email)return toast('先填邮箱',1);
+    e.target.disabled=true;e.target.textContent='发送中…';
+    try{const r=await fetch(API+'/auth/login-code',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({email})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(d.error||'发送失败');
+      toast('验证码已发到邮箱 📩');let n=60;e.target.textContent=n+'s 后重发';
+      const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);e.target.disabled=false;e.target.textContent='发送验证码'}else e.target.textContent=n+'s 后重发'},1000);
+    }catch(err){toast(err.message,1);e.target.disabled=false;e.target.textContent='发送验证码'}
+  };
+  const doLogin=async()=>{
+    const email=$('g-email').value.trim();if(!email)return toast('先填邮箱',1);
+    const payload=mode==='pw'?{email,password:$('g-pw').value}:{email,code:$('g-code').value.trim()};
+    if(mode==='pw'&&!payload.password)return toast('先填密码',1);
+    if(mode==='code'&&!payload.code)return toast('先填验证码',1);
+    $('g-login').disabled=true;$('g-login').textContent='登录中…';
+    try{const r=await fetch(API+'/auth/login',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(d.error||'登录失败');
+      localStorage.setItem('ace-admin-email',email);
+      await boot(true);
+      if(!(ME&&ME.is_owner))showGate('这个账号不是站长账号，换站长邮箱登录');
+    }catch(err){showGate(err.message)}
+  };
+  $('g-login').onclick=doLogin;
+  g.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')doLogin()});
+  const lo=$('g-logout');if(lo)lo.onclick=async()=>{await fetch(API+'/auth/logout',{credentials:'include'});ME=null;showGate()};
+  (saved?(mode==='pw'?$('g-pw'):$('g-email')):$('g-email')).focus();
+}
+/* ---------- 数据 ---------- */
 async function loadGH(){
-  const r=await fetch(API+'/api/admin/stats',{credentials:'include',headers:{'x-admin-secret':localStorage.getItem('lumina-admin-secret')||''}});
-  if(!r.ok)throw 0; GH=await r.json();
+  const [rs,ru]=await Promise.all([fetch(API+'/api/admin/stats',{credentials:'include'}),
+    fetch(API+'/api/admin/users',{credentials:'include'})]);
+  if(!rs.ok)throw 0;GH=await rs.json();GHU=ru.ok?await ru.json():{users:[],total:0};
 }
 async function loadLM(){
   const rs=await fetch(LUM+'/api/admin/stats',{credentials:'include'});
-  if(!rs.ok)throw 0; LM=await rs.json();
+  if(!rs.ok)throw 0;LM=await rs.json();lmOk=true;
   const [ru,ra]=await Promise.all([fetch(LUM+'/api/admin/users?page=1&page_size=100',{credentials:'include'}),
     fetch(LUM+'/api/admin/activity?limit=50',{credentials:'include'})]);
-  LMU=ru.ok?await ru.json():{users:[],total:0}; LMA=ra.ok?await ra.json():{items:[]};
+  LMU=ru.ok?await ru.json():{users:[],total:0};LMA=ra.ok?await ra.json():{items:[]};
+}
+function claimBtns(c){
+  return '<div class="btnrow"><button class="btn sm" data-act="claim-approve" data-email="'+esc(c.email)+'">✅ 通过开通</button>'
+  +'<button class="btn sm danger" data-act="claim-reject" data-email="'+esc(c.email)+'">驳回</button></div>';
 }
 function ghHTML(){
   const t=GH.days[GH.days.length-1]||{};
-  let h=cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日搜索',t.search||0],['今日下载',t.download||0]]);
+  let h=cards([['注册用户',GH.totals.users],['在续会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims,GH.totals.pendingClaims>0],['今日访问',t.visit||0],['今日搜索',t.search||0],['今日下载',t.download||0]]);
+  if(GH.claimList.length)h+='<h2>💰 待处理付款申报（核对支付宝到账后点通过）</h2>'+tbl(['用户','邮箱','套餐','申报时间','操作'],
+    GH.claimList.map(c=>'<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.email)+'</td><td>'+(c.plan==='yearly'?'年度 ¥58':'月度 ¥7')+'</td><td>'+fmtT(c.ts)+'</td><td>'+claimBtns(c)+'</td></tr>').join(''));
   h+=chart(GH.days,'visit','近 14 天访问');
   h+='<h2>每日明细</h2>'+tbl(['日期','访问','搜索','下载','登录','注册','付款申报','反馈'],
     GH.days.map(x=>'<tr><td>'+x.day+'</td><td>'+x.visit+'</td><td>'+x.search+'</td><td>'+x.download+'</td><td>'+x.login+'</td><td>'+x.register+'</td><td>'+x.claim+'</td><td>'+x.feedback+'</td></tr>').join(''));
-  h+='<h2>谁注册了</h2>'+tbl(['用户名','邮箱'],GH.recentUsers.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.email)+'</td></tr>').join('')||'<tr><td colspan=2>暂无</td></tr>');
-  h+='<h2>待处理付款申报</h2>'+(GH.claimList.length?tbl(['用户','邮箱','套餐','时间'],
-    GH.claimList.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.email)+'</td><td>'+esc(c.plan)+'</td><td>'+new Date(c.ts).toLocaleString('zh-CN')+'</td></tr>').join('')):panel('<p class="muted" style="padding:10px 0">暂无，有人付款申报会显示在这里</p>'));
+  h+='<h2>最近注册</h2>'+tbl(['用户名','邮箱','注册时间','状态'],
+    GH.recentUsers.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.email)+'</td><td>'+fmtT(u.created)+'</td><td>'+(u.disabled?'<span class="pill red">已禁用</span>':'<span class="pill grey">正常</span>')+'</td></tr>').join('')||'<tr><td colspan=4>暂无</td></tr>');
   return h;
 }
 function lmHTML(){
+  if(!lmOk)return '<div class="banner">🖼 壁纸站还没登录站长账号，登录后这里自动显示。<button class="btn sm" onclick="window.open(\''+LUM+'\',\'_blank\')">打开壁纸站登录</button><span class="muted">登录完不用刷新，本页会自动检测</span></div>';
   const s=LM.site||{},t=LM.today||{},l7=LM.last7||{},f=LM.funnel||LM.days||[];
   let h=cards([['图片总数',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads],['近7天收入 ¥',l7.revenue]]);
   h+=chart(f,'pv','近 14 天 PV');
   h+='<h2>每日明细</h2>'+tbl(['日期','PV','UV','注册','登录','下载','上传','评论','订单','收入¥'],
     f.map(x=>'<tr><td>'+x.day+'</td><td>'+(x.pv||0)+'</td><td>'+(x.uv||0)+'</td><td>'+(x.registrations||0)+'</td><td>'+(x.logins||0)+'</td><td>'+(x.downloads||0)+'</td><td>'+(x.uploads||0)+'</td><td>'+(x.comments||0)+'</td><td>'+(x.orders||0)+'</td><td>'+(x.revenue||0)+'</td></tr>').join(''));
-  h+='<h2>谁注册了（共 '+(LMU.total??LMU.users.length)+' 人）</h2>'+tbl(['用户名','邮箱','注册时间','会员','上传','下载','评论','最近登录'],
-    LMU.users.map(u=>'<tr><td><b>'+esc(u.nickname||u.username)+'</b></td><td>'+esc(u.email)+'</td><td>'+(u.created?new Date(u.created).toLocaleDateString('zh-CN'):'')+'</td><td>'+(u.member_active?'<span class="pill">👑 剩'+u.vip_days_left+'天</span>':'—')+'</td><td>'+(u.uploads||0)+'</td><td>'+(u.downloads||0)+'</td><td>'+(u.comments||0)+'</td><td>'+(u.last_login?new Date(u.last_login).toLocaleString('zh-CN'):'')+'</td></tr>').join(''));
-  h+='<h2>最近活动</h2>'+panel(LMA.items.length?LMA.items.map(a=>'<div class="act"><b>'+esc(a.user||'游客')+'</b><span>'+esc(a.kind)+' '+esc(a.title||'')+'</span><time>'+(a.time?new Date(a.time).toLocaleString('zh-CN'):'')+'</time></div>').join(''):'<p class="muted" style="padding:10px 0">暂无</p>');
+  h+='<h2>最近活动</h2>'+panel(LMA.items.length?LMA.items.map(a=>'<div class="act"><b>'+esc(a.user||'游客')+'</b><span>'+esc(a.kind)+' '+esc(a.title||'')+'</span><time>'+fmtT(a.time)+'</time></div>').join(''):'<p class="muted" style="padding:10px 0">暂无</p>');
   return h;
 }
-async function init(){
-  const [g,l]=await Promise.allSettled([loadGH(),loadLM()]);
-  document.getElementById('gh-body').innerHTML=g.status==='fulfilled'?ghHTML():'<p class="err">请先回<a href="./">开源站</a>用站长QQ邮箱登录，再刷新。</p>';
-  document.getElementById('lm-body').innerHTML=l.status==='fulfilled'?lmHTML():'<p class="err">请先登录<a href="'+LUM+'" target="_blank">壁纸站</a>站长账号，再刷新。</p>';
-  let h='';
-  if(l.status==='fulfilled'){const s=LM.site||{},t=LM.today||{};
-    h+='<h2>🖼 Ace壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
-  if(g.status==='fulfilled'){const t=GH.days[GH.days.length-1]||{};
-    h+='<h2>⬇ Ace开源下载中转站</h2>'+cards([['注册用户',GH.totals.users],['会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims],['今日访问',t.visit||0],['今日下载',t.download||0]]);}
-  if(!h)h='<div class="loginbox"><p class="err" style="margin:0;font-weight:700">两个站都未登录站长账号</p>'
-    +'<p class="muted" style="margin:6px 0 0">1. 先到<a href="./" target="_blank" rel="noopener">开源下载站</a>用站长 QQ 邮箱登录；<br>2. 再到<a href="'+LUM+'" target="_blank" rel="noopener">Ace壁纸站</a>登录站长账号；<br>3. 回到本页点下面按钮重新检测。</p>'
-    +'<button class="btn-retry" onclick="location.reload()">已登录，重新检测</button></div>';
-  else if(l.status!=='fulfilled'||g.status!=='fulfilled')h+='<p class="muted">提示：'+(g.status!=='fulfilled'?'开源站未登录（到<a href="./" target="_blank" rel="noopener" style="color:#3fb950">开源站</a>登录后刷新）；':'')+(l.status!=='fulfilled'?'壁纸站未登录（到<a href="'+LUM+'" target="_blank" rel="noopener" style="color:#3fb950">壁纸站</a>登录后刷新）。':'')+'</p>';
-  document.getElementById('all-body').innerHTML=h;
+/* ---------- 账号管理（双站合并） ---------- */
+function mergedUsers(){
+  const map=new Map();
+  (GHU?GHU.users:[]).forEach(u=>map.set(u.email,{email:u.email,name:u.name,gh:true,lm:false,created:u.created,disabled:u.disabled,
+    member:u.member,days:u.member_days_left,until:u.member_until,claim:u.claim,is_owner:u.is_owner}));
+  (LMU?LMU.users:[]).forEach(u=>{const e=(u.email||'').toLowerCase();if(!e)return;
+    const cur=map.get(e)||{email:e,name:u.nickname||u.username,gh:false,created:u.created?Date.parse(u.created):null,disabled:false,claim:null};
+    cur.lm=true;cur.name=cur.name||u.nickname||u.username;
+    cur.uploads=u.uploads;cur.downloads=u.downloads;cur.last_login=u.last_login;
+    if(u.member_active&&(!cur.member||u.vip_days_left>cur.days)){cur.member=true;cur.days=u.vip_days_left}
+    map.set(e,cur)});
+  return [...map.values()].sort((a,b)=>(b.created||0)-(a.created||0));
 }
-init();
+function usersHTML(){
+  const q=($('uq').value||'').trim().toLowerCase();
+  let rows=mergedUsers();
+  if(q)rows=rows.filter(u=>u.email.includes(q)||(u.name||'').toLowerCase().includes(q));
+  if(filter==='member')rows=rows.filter(u=>u.member);
+  if(filter==='claim')rows=rows.filter(u=>u.claim);
+  if(filter==='disabled')rows=rows.filter(u=>u.disabled);
+  if(!rows.length)return panel('<p class="muted" style="padding:14px 0">没有符合的账号</p>');
+  return '<p class="sub">共 '+rows.length+' 个账号'+(lmOk?'':'（壁纸站未登录，只显示下载站账号）')+'</p>'
+  +tbl(['用户','邮箱','来源','会员','注册','操作'],rows.map(u=>{
+    const src=u.gh&&u.lm?'<span class="pill blue">双站</span>':u.gh?'<span class="pill grey">下载站</span>':'<span class="pill grey">壁纸站</span>';
+    const mem=u.member?'<span class="pill">👑 剩'+u.days+'天</span>':'<span class="pill grey">免费</span>';
+    const claim=u.claim?' <span class="pill amber">💰 待付款</span>':'';
+    const dis=u.disabled?' <span class="pill red">已禁用</span>':'';
+    let ops='<div class="btnrow">'
+      +'<button class="btn sm" data-act="grant" data-days="30" data-email="'+esc(u.email)+'">+30天</button>'
+      +'<button class="btn sm" data-act="grant" data-days="365" data-email="'+esc(u.email)+'">+365天</button>'
+      +'<button class="btn sm ghost" data-act="grant-custom" data-email="'+esc(u.email)+'">自定义</button>';
+    if(u.claim)ops+=claimBtns(u);
+    if(!u.is_owner)ops+=u.disabled
+      ?'<button class="btn sm ghost" data-act="enable" data-email="'+esc(u.email)+'"'+(u.gh?'':' disabled title="只在壁纸站注册"')+'>解禁</button>'
+      :'<button class="btn sm danger" data-act="disable" data-email="'+esc(u.email)+'"'+(u.gh?'':' disabled title="只在壁纸站注册，下载站无账号可禁"')+'>禁用</button>';
+    ops+='</div>';
+    return '<tr><td><b>'+esc(u.name||'—')+'</b>'+(u.is_owner?' <span class="pill">站长</span>':'')+claim+dis+'</td><td>'+esc(u.email)+'</td><td>'+src+'</td><td>'+mem+'</td><td>'+fmtD(u.created)+'</td><td>'+ops+'</td></tr>';
+  }).join(''));
+}
+async function userAction(act,email,days){
+  const r=await fetch(API+'/api/admin/user-action',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},
+    body:JSON.stringify({action:act,email,days})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'操作失败');
+  return d;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const act=b.dataset.act,email=b.dataset.email;
+  try{
+    if(act==='grant'){if(!confirm('给 '+email+' 开通/延长会员 '+b.dataset.days+' 天？（双站同步）'))return;
+      toast((await userAction('grant',email,+b.dataset.days)).message)}
+    else if(act==='grant-custom'){const v=prompt('给 '+email+' 开通/延长多少天？','30');if(v===null)return;
+      const days=parseInt(v,10);if(!days||days<1||days>3650)return toast('天数需为 1–3650',1);
+      toast((await userAction('grant',email,days)).message)}
+    else if(act==='disable'){if(!confirm('禁用 '+email+'？禁用后下载站无法登录（可随时解禁）'))return;
+      toast((await userAction('disable',email)).message)}
+    else if(act==='enable')toast((await userAction('enable',email)).message);
+    else if(act==='claim-approve'){if(!confirm('确认已收到 '+email+' 的付款并开通会员？'))return;
+      toast((await userAction('claim-approve',email)).message)}
+    else if(act==='claim-reject'){if(!confirm('驳回 '+email+' 的付款申报？'))return;
+      toast((await userAction('claim-reject',email)).message)}
+    else return;
+    await refresh();
+  }catch(err){toast(err.message,1)}
+});
+$('uq').addEventListener('input',()=>$('users-body').innerHTML=usersHTML());
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));filter=c.dataset.f;
+  $('users-body').innerHTML=usersHTML();
+});
+function render(){
+  $('who').innerHTML='<b>'+esc(ME.user.name||'站长')+'</b><br>'+esc(ME.user.email)
+    +'<br><span class="dot ok"></span>下载站已连接<br><span class="dot'+(lmOk?' ok':'')+'"></span>壁纸站'+(lmOk?'已连接':'未登录');
+  $('lm-banner').innerHTML=lmOk?'':'<div class="banner blue">🖼 壁纸站还没登录，壁纸站数据和账号暂时看不到。<button class="btn sm" onclick="window.open(\''+LUM+'\',\'_blank\')">打开壁纸站登录</button><span class="muted">登录完回来，本页会自动检测，不用刷新</span></div>';
+  let h='';
+  if(lmOk){const s=LM.site||{},t=LM.today||{};
+    h+='<h2>🖼 Ace壁纸站</h2>'+cards([['图片',s.images],['注册用户',s.users],['在续会员',s.vip_active],['今日PV',t.pv],['今日下载',t.downloads]]);}
+  const t=GH.days[GH.days.length-1]||{};
+  h+='<h2>⬇ Ace开源下载中转站</h2>'+cards([['注册用户',GH.totals.users],['在续会员',GH.totals.members],['待处理付款',GH.totals.pendingClaims,GH.totals.pendingClaims>0],['今日访问',t.visit||0],['今日下载',t.download||0]]);
+  if(GH.claimList.length)h+='<h2>💰 待处理付款（点通过即开通，双站同步）</h2>'+tbl(['用户','邮箱','套餐','申报时间','操作'],
+    GH.claimList.map(c=>'<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.email)+'</td><td>'+(c.plan==='yearly'?'年度 ¥58':'月度 ¥7')+'</td><td>'+fmtT(c.ts)+'</td><td>'+claimBtns(c)+'</td></tr>').join(''));
+  $('all-body').innerHTML=h;
+  $('gh-body').innerHTML=ghHTML();
+  $('lm-body').innerHTML=lmHTML();
+  $('users-body').innerHTML=usersHTML();
+}
+async function refresh(){
+  lmOk=false;
+  const [g,l]=await Promise.allSettled([loadGH(),loadLM()]);
+  if(g.status!=='fulfilled'){await boot();return}
+  render();
+  clearInterval(pollTimer);
+  if(!lmOk)pollTimer=setInterval(async()=>{ // 壁纸站登录后自动检测，无感
+    try{await loadLM();clearInterval(pollTimer);render();toast('壁纸站已连接 ✅')}catch(e){}
+  },3000);
+}
+async function boot(afterLogin){
+  try{const r=await fetch(API+'/api/me',{credentials:'include'});ME=await r.json()}catch(e){ME=null}
+  if(!ME||!ME.user||!ME.is_owner){showGate();return}
+  $('gate').style.display='none';$('app').style.display='';
+  if(afterLogin)toast('欢迎回来，站长 👋');
+  await refresh();
+}
+$('refresh').onclick=e=>{e.preventDefault();refresh();toast('已刷新')};
+$('logout').onclick=async e=>{e.preventDefault();if(!confirm('退出后台登录？'))return;
+  await fetch(API+'/auth/logout',{credentials:'include'});ME=null;showGate()};
+boot();
 </script></body></html>
