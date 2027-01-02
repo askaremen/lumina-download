@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://gh.guangyulumina.dpdns.org/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0d1117">
-<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="ace-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png"><link rel="preload" as="image" href="ace-logo-transparent.webp" fetchpriority="high"><link rel="apple-touch-icon" href="ace-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ace开源下载中转站">
 <meta property="og:locale" content="zh_CN">
@@ -262,18 +262,92 @@ body.modal-open{overflow:hidden}
 /* search dedupe 20261229: top search appears only after main search scrolled away */
 .hsearch{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
 body.show-hsearch .hsearch{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+
+/* ===== Ace opt 20270102: compact hero / silk motion / dedupe / perf ===== */
+html{scroll-behavior:smooth}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(1100px 500px at 85% -120px,rgba(0,229,255,.14),transparent 60%),
+ radial-gradient(900px 480px at 8% -80px,rgba(0,230,118,.12),transparent 60%),
+ linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);
+ background-size:auto,auto,44px 44px,44px 44px}
+header{backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+.hero-in{padding:34px 16px 26px}
+.hero h1{font-size:clamp(28px,4.2vw,42px)}
+.hero p{margin:10px auto 20px;font-size:15.5px;max-width:820px}
+.bigsearch{max-width:820px;gap:10px}
+.bigsearch input{height:54px;border-radius:999px;padding:0 24px 0 50px;font-size:16px;
+ background:rgba(8,18,34,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2300e5ff' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 18px center;
+ transition:border-color .2s,box-shadow .25s}
+.bigsearch .btn-lg{border-radius:999px;padding:0 34px;font-size:16px}
+.trust{display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;margin-top:16px;color:#7fe7b2;font-size:13px;font-weight:600}
+.hot{margin-top:14px}
+.chip{transition:transform .16s,border-color .16s,box-shadow .16s,color .16s}
+.chip:hover{transform:translateY(-1px)}
+.chip:active,.btn:active{transform:scale(.97)}
+.btn{transition:transform .14s,background .15s,border-color .15s,box-shadow .18s}
+/* tabs: one swipeable row, sticky under header */
+.wrap>*{min-width:0}
+main>div:first-child{min-width:0;position:sticky;top:74px;z-index:20;padding:8px 0;background:rgba(5,8,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:0 0 14px 14px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;transition:background .18s,color .18s,border-color .18s}
+.tab:hover{color:#fff;background:rgba(0,229,255,.10)}
+#filters select{min-height:38px;flex:1 1 140px;min-width:0;max-width:220px}
+/* cards: stagger in, offscreen skip render */
+@keyframes aceUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.repo{animation:aceUp .45s cubic-bezier(.22,.8,.32,1) both;content-visibility:auto;contain-intrinsic-size:auto 230px}
+.repo:nth-child(2){animation-delay:.04s}.repo:nth-child(3){animation-delay:.08s}
+.repo:nth-child(4){animation-delay:.12s}.repo:nth-child(5){animation-delay:.16s}
+.repo:nth-child(6){animation-delay:.2s}.repo:nth-child(7){animation-delay:.24s}
+.repo:nth-child(8){animation-delay:.28s}
+.repo:hover{transform:translateY(-2px)}
+.note-zh{display:block;border-radius:10px!important;padding:7px 12px!important;line-height:1.55;
+ background:linear-gradient(92deg,rgba(0,200,83,.15),rgba(0,229,255,.08));border:1px solid rgba(0,230,118,.32)!important}
+.trend .note-zh{background:none;border:0!important;padding:0!important}
+.actions{align-items:center}
+.actions .btn{min-height:38px;justify-content:center}
+.actions .gh-small{margin-left:auto;padding:6px 2px}
+.meta svg{color:#f5c542}
+.topic{transition:background .15s,color .15s,transform .15s}
+.topic:hover{transform:translateY(-1px)}
+/* loading skeleton shimmer */
+.status{position:relative}
+.status::after{content:"";display:block;width:min(420px,80%);height:12px;margin:16px auto 0;border-radius:99px;
+ background:linear-gradient(90deg,rgba(0,229,255,.08),rgba(0,229,255,.28),rgba(0,229,255,.08));
+ background-size:200% 100%;animation:aceShimmer 1.3s linear infinite}
+@keyframes aceShimmer{to{background-position:-200% 0}}
+/* modal pop */
+@keyframes acePop{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
+#modal>div,#memberModal>div,#profileModal>div,#detailModal>div,#fbModal>div{animation:acePop .28s cubic-bezier(.22,.8,.32,1)}
+.trend li{transition:background .15s,padding-left .15s;border-radius:8px}
+.trend li:not(:first-child):hover{background:rgba(0,229,255,.06)}
+#loadMore{border-radius:999px;transition:transform .16s,border-color .16s,box-shadow .16s}
+#loadMore:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 0 16px rgba(0,229,255,.25)}
+@media(max-width:760px){
+ .hero-in{padding:24px 14px 20px}
+ .hero p{font-size:14px}
+ .bigsearch input{height:50px;padding-left:44px}
+ .bigsearch .btn-lg{padding:0 22px}
+ .trust{gap:6px 14px;font-size:12.5px}
+ main>div:first-child{top:60px}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .actions .act-dl{grid-column:1/-1;min-height:44px;font-size:15px}
+ .actions .gh-small{grid-column:1/-1;margin:0;text-align:center}
+ .repo{contain-intrinsic-size:auto 300px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="./">
-    <img src="ace-logo-transparent.webp" alt="Ace" style="width:60px;height:38px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(56,150,255,.55))">
+    <img src="ace-logo-transparent.webp" alt="Ace" fetchpriority="high" decoding="async" style="width:60px;height:38px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(56,150,255,.55))">
     Ace开源下载中转站
   </a>
   <div class="hsearch"><input id="hq" type="search" aria-label="搜索 GitHub 项目" placeholder="搜索 GitHub 项目…" autocomplete="off" enterkeyhint="search"></div>
   <nav>
-    <a href="#discover">发现</a>
-    <a href="#trending">榜单</a>
     <a href="#linktool">链接工具</a>
     <a href="https://guangyulumina.dpdns.org/?ref=ghsearch" target="_blank" rel="noopener">Ace壁纸</a>
     <a href="#" id="memberBtn" style="color:#3fb950;font-weight:600">👑 会员</a>
@@ -296,21 +370,7 @@ body.show-hsearch .hsearch{opacity:1;visibility:visible;transform:none;pointer-e
       <button class="chip" data-q="ai tools">AI 工具</button>
       <button class="chip" data-q="download manager">下载工具</button>
     </div>
-    <div class="hot">分类：
-      <button class="chip" data-q="ai tools">🤖 AI 工具</button>
-      <button class="chip" data-q="windows app">🪟 Windows 软件</button>
-      <button class="chip" data-q="developer tools">🛠 开发工具</button>
-      <button class="chip" data-q="media player">🎬 影音工具</button>
-      <button class="chip" data-q="android app">📱 安卓应用</button>
-      <button class="chip" data-q="pdf tools">📄 PDF 工具</button>
-      <button class="chip" data-q="local llm">🧠 本地大模型</button>
-      <button class="chip" data-q="stable diffusion">🎨 AI 绘图</button>
-      <button class="chip" data-q="macos app">🍎 macOS 软件</button>
-      <button class="chip" data-q="network tools">🌐 网络工具</button>
-      <button class="chip" data-q="system utilities">🧰 系统工具</button>
-      <button class="chip" data-q="productivity app">⚡ 效率工具</button>
-      <button class="chip" data-q="open source game">🎮 开源游戏</button>
-    </div>
+    <div class="trust"><span>✓ 官方下载</span><span>✓ 加速线路</span><span>✓ 绿色中文备注</span><span>✓ 站内看详情</span></div>
     <div class="hot" id="history"></div><datalist id="suggest"></datalist>
   </div>
 </section>
@@ -322,7 +382,6 @@ body.show-hsearch .hsearch{opacity:1;visibility:visible;transform:none;pointer-e
       <select id="fLang" class="btn" aria-label="编程语言筛选"><option value="">全部语言</option><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Rust</option><option>Go</option><option>C++</option><option>Java</option><option>C#</option></select>
       <select id="fStars" class="btn" aria-label="星标数筛选"><option value="">星标不限</option><option value="1000">★ 1000+</option><option value="10000">★ 1万+</option><option value="50000">★ 5万+</option></select>
       <select id="fUpdated" class="btn" aria-label="更新时间筛选"><option value="">更新不限</option><option value="30">近30天更新</option><option value="180">近半年更新</option><option value="365">近一年更新</option></select>
-      <button class="btn" id="fApply">筛选搜索</button>
     </div>
     <div id="results"><div class="status">加载榜单中…</div></div>
     <div style="text-align:center;padding:18px 0"><button class="btn" id="loadMore" style="display:none;padding:10px 36px;font-size:15px">加载更多 ↓</button><p id="pageInfo" role="status" aria-live="polite" style="color:var(--muted);font-size:12px;margin-top:8px"></p></div>
@@ -431,7 +490,7 @@ body.show-hsearch .hsearch{opacity:1;visibility:visible;transform:none;pointer-e
       <div id="payPanel" style="display:none;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px">
         <p id="payTitle" style="font-weight:700;margin-bottom:10px"></p>
         <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-          <img src="alipay-qr.png" alt="支付宝收款码" style="width:150px;border-radius:10px;flex:none">
+          <img src="alipay-qr.png" alt="支付宝收款码" loading="lazy" decoding="async" width="150" height="150" style="width:150px;border-radius:10px;flex:none">
           <p style="line-height:2;margin:0;font-size:14px;flex:1;min-width:200px">1️⃣ 支付宝扫收款码付款<br>
           2️⃣ 付款备注填你的注册邮箱<br>
           3️⃣ 付完点下方按钮，通知站长开通<br>
@@ -558,7 +617,7 @@ function repoCard(r){REPO_MAP[r.full_name]=r;
   return '<article class="repo" data-full="'+esc(r.full_name)+'">'
    +'<div class="repo-head"><img src="'+API_BASE+'/api/img?u='+encodeURIComponent('https://github.com/'+owner+'.png?size=44')+'" alt="" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'" style="width:22px;height:22px;border-radius:50%;flex:none;background:#21262d">'+'<a class="repo-name act-name" href="#" title="站内查看详情"><span class="owner">'+esc(owner)+'</span> / '+esc(name)+'</a><span class="public">Public</span></div>'
    +(r.description?'<p class="repo-desc">'+esc(r.description)+'</p>':'')
-   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">🤖 '+esc(noteOf(r))+'</span></p>'
+   +'<p style="margin:8px 0"><span class="public note-zh" '+(NOTES[r.full_name]?'':'data-desc="'+esc(r.description||'')+'"')+' style="color:#3fb950;border-color:#238636;font-size:13px;padding:2px 10px">📌 '+esc(noteOf(r))+'</span></p>'
    +(topics?'<div class="topics">'+topics+'</div>':'')
    +'<div class="meta">'
    +(r.language?'<span><i class="dot" style="background:'+(LANG[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'')
@@ -853,7 +912,7 @@ function renderBoard(){
   bindCards($('#results'));
 }
 function renderTrend(){
-  const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,8);
+  const items=clean((trendingData&&trendingData.repos)||allRepos()).slice(0,5);
   if(!items.length)return;
   const when=trendingData?((trendingData.live?'🟢 实时':'')+' 更新于 '+new Date(trendingData.updated_at).toLocaleTimeString('zh-CN',{hour12:false})):'';
   $('#trend').innerHTML='<li style="color:var(--muted);font-size:12px">'+when+' · 近7天新项目</li>'
@@ -964,7 +1023,7 @@ function applyFilters(fromChange){
   if(!parts.length){if(!fromChange)toast('先输入关键词，或选一个筛选条件');return}
   const label=[lang,stars?('★'+stars+'+'):'' ,upd?('近'+upd+'天更新'):''].filter(Boolean).join(' · ');
   search(parts.join(' '),!!catQ,false,catQ?LAST.display:(base||label||'筛选结果'));}
-document.getElementById('fApply').onclick=()=>applyFilters(false);
+/* 筛选改为选择即生效，无需再点按钮 */
 ['fLang','fStars','fUpdated'].forEach(id=>document.getElementById(id).onchange=()=>applyFilters(true));
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#q').value)});
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#hq').value)});
@@ -1244,7 +1303,7 @@ document.getElementById('fbSend').onclick=async e=>{
 
 
 function track(type){try{fetch(API_BASE+'/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type}),keepalive:true})}catch(e){}}
-track('visit');
+if(window.requestIdleCallback)requestIdleCallback(()=>track('visit'),{timeout:2000});else setTimeout(()=>track('visit'),1200);
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&/releases\/download|gh-proxy/.test(a.href||''))track('download')});
 
 /* GitHub 原页式详情：文件/分支/提交/README(图片云端代理)/Release/贡献者/语言 */
@@ -1553,7 +1612,9 @@ function syncFavs(){
 }
 checkMe();
 renderHistory();
-window.addEventListener('scroll',()=>{document.getElementById('backTop').style.display=scrollY>600?'':'none'});
+window.addEventListener('scroll',()=>{document.getElementById('backTop').style.display=scrollY>600?'':'none'},{passive:true});
+/* 按 / 快速聚焦搜索（学 GitHub） */
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(document.body.classList.contains('show-hsearch')?$('#hq'):$('#q')).focus()}});
 document.getElementById('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 (function(){const q=new URLSearchParams(location.search).get('q');
   if(q){search(q,false,false,cleanDisplay(q));
